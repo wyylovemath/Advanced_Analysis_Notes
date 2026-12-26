@@ -1,0 +1,398 @@
+\chapter{Change of Variables}
+\section{Linear Transformation}
+
+\begin{question}
+If \(y=2x\) in \(\mathbb{R}^n\), which factor, \(2^n\) or \(2^{-n}\),
+occurs when we rewrite \(\int_{\mathbb{R}^n}f(2x)\,dx\) in terms of \(y\)?
+\end{question}
+
+\begin{theorem}[Linear change of variables]
+Let \(A\) be a nonsingular real \(n\times n\) matrix. If
+\(E\in\mathcal{M}_n\), then \(AE\in\mathcal{M}_n\) and
+\(m(AE)=|\det A|\,m(E)\). For nonnegative measurable \(f\) on \(AE\),
+or \(f\in L^1(AE)\),
+\[
+    \int_{AE}f(y)\,dy=|\det A|\int_E f(Ax)\,dx.
+\]
+\end{theorem}
+
+\begin{proof}
+First suppose that \(E\) is Borel. Since \(A^{-1}\) is continuous,
+\(AE\) is Borel. Every nonsingular matrix is a product of elementary
+matrices, so we consider three cases.
+
+\begin{enumerate}
+\item \emph{Interchanging two coordinates.}
+For \(n=2\), let \(A=\begin{pmatrix}0&1\\1&0\end{pmatrix}\).
+Then \(A(x,y)=(y,x)\), so \((x,y)\in AE\) if and only if \((y,x)\in E\).
+By Tonelli's theorem,
+\begin{align*}
+    m_2(AE)
+    &=\int_{\mathbb{R}^2}\chi_{AE}\,dm_2
+     =\int_{\mathbb{R}}\left(\int_{\mathbb{R}}\chi_{AE}(x,y)\,dy\right)dx\\
+    &=\int_{\mathbb{R}}\left(\int_{\mathbb{R}}\chi_E(y,x)\,dy\right)dx
+     =\int_{\mathbb{R}}\left(\int_{\mathbb{R}}\chi_E(y,x)\,dx\right)dy\\
+    &=\int_{\mathbb{R}^2}\chi_E\,dm_2=m_2(E).
+\end{align*}
+Here \(\det A=-1\). In general, fix the other \(n-2\) coordinates,
+apply the two-dimensional argument to \(x^i,x^j\), and integrate over
+the remaining coordinates. Thus \(m(AE)=m(E)=|\det A|\,m(E)\).
+
+\item \emph{Multiplying \(x^i\) by \(c\ne0\).}
+For \(n=2\), take \(A=\begin{pmatrix}1&0\\0&c\end{pmatrix}\).
+Then \(A(x,y)=(x,cy)\), and
+\[
+    t\in(AE)_x \iff (x,t)\in AE \iff (x,t/c)\in E
+    \iff t/c\in E_x \iff t\in cE_x.
+\]
+Hence \((AE)_x=cE_x\). By Cavalieri's principle,
+\[
+    m_2(AE)=\int_{\mathbb{R}}m_1((AE)_x)\,dx
+    =|c|\int_{\mathbb{R}}m_1(E_x)\,dx=|c|m_2(E).
+\]
+In general, write
+\[
+    \widehat{x^i}:=(x^1,\ldots,x^{i-1},x^{i+1},\ldots,x^n),\qquad
+    E_{\widehat{x^i}}
+    :=\{t:(x^1,\ldots,x^{i-1},t,x^{i+1},\ldots,x^n)\in E\}.
+\]
+Then \((AE)_{\widehat{x^i}}=cE_{\widehat{x^i}}\), so
+\begin{align*}
+    m_n(AE)
+    &=\int_{\mathbb{R}^{n-1}}m_1((AE)_{\widehat{x^i}})\,d\widehat{x^i}\\
+    &=\int_{\mathbb{R}^{n-1}}|c|\,m_1(E_{\widehat{x^i}})\,d\widehat{x^i}
+     =|c|m_n(E)=|\det A|\,m_n(E).
+\end{align*}
+
+\item \emph{Replacing \(x^i\) by \(x^i+cx^j\), \(i\ne j\).}
+For \(n=2\), take \(A=\begin{pmatrix}1&c\\0&1\end{pmatrix}\).
+Then \(A(x,y)=(x+cy,y)\), and
+\[
+    t\in(AE)^y \iff (t,y)\in AE \iff (t-cy,y)\in E
+    \iff t-cy\in E^y \iff t\in E^y+cy.
+\]
+Hence \((AE)^y=E^y+cy\). Translation invariance and Cavalieri's
+principle give
+\[
+    m_2(AE)=\int_{\mathbb{R}}m_1((AE)^y)\,dy
+           =\int_{\mathbb{R}}m_1(E^y)\,dy=m_2(E).
+\]
+Here \(\det A=1\). In general, fix \(\widehat{x^i}\). Then \(cx^j\)
+is constant and \((AE)_{\widehat{x^i}}=E_{\widehat{x^i}}+cx^j\).
+Thus
+\[
+    m_n(AE)=\int_{\mathbb{R}^{n-1}}m_1((AE)_{\widehat{x^i}})\,d\widehat{x^i}
+    =\int_{\mathbb{R}^{n-1}}m_1(E_{\widehat{x^i}})\,d\widehat{x^i}=m_n(E).
+\]
+\end{enumerate}
+By multiplicativity of the determinant, this proves the formula for Borel sets.
+
+For general measurable \(E\), choose Borel \(B,N\) such that
+\((E\setminus B)\cup(B\setminus E)\subseteq N\) and \(m(N)=0\).
+Since \(A\) is one-to-one,
+\[
+    (AE\setminus AB)\cup(AB\setminus AE)
+    =A\bigl((E\setminus B)\cup(B\setminus E)\bigr)\subseteq AN.
+\]
+By the Borel case, \(m(AN)=|\det A|\,m(N)=0\).
+Hence \(AE\in\mathcal{M}_n\) and
+\(m(AE)=m(AB)=|\det A|\,m(B)=|\det A|\,m(E)\).
+
+For the integral formula, apply the preceding result to \(A^{-1}\).
+For every measurable \(F\), \(A^{-1}F\) is measurable and
+\[
+    m_n(A^{-1}F)=|\det(A^{-1})|\,m_n(F)=\frac{m_n(F)}{|\det A|}.
+\]
+For \(t\in\mathbb{R}\), set \(F_t:=\{y\in AE:f(y)>t\}\). Then
+\[
+    \{x\in E:f(Ax)>t\}=\{x\in E:Ax\in F_t\}=E\cap A^{-1}F_t
+    \in\mathcal{M}_n.
+\]
+Thus \(f\circ A\) is measurable. For \(f=\chi_F\),
+\(\chi_F(Ax)=\chi_{A^{-1}F}(x)\), so
+\begin{align*}
+    |\det A|\int_E\chi_F(Ax)\,dx
+    &=|\det A|\int_E\chi_{A^{-1}F}(x)\,dx
+     =|\det A|\,m(E\cap A^{-1}F)\\
+    &=m\bigl(A(E\cap A^{-1}F)\bigr)
+     =m(AE\cap F)=\int_{AE}\chi_F(y)\,dy.
+\end{align*}
+Apply linearity, simple approximation, MCT, and finally the
+decomposition \(f=f^+-f^-\).
+\end{proof}
+
+\section{Change of Variables Theorem}
+
+\begin{definition}
+A one-to-one map \(\Phi\) from an open set \(U\subseteq\mathbb{R}^n\)
+onto an open set \(V\subseteq\mathbb{R}^n\) is a
+\emph{\(C^1\)-diffeomorphism} if both \(\Phi\) and \(\Phi^{-1}\) are
+continuously differentiable. In this case, set \(J(x):=|\det D\Phi(x)|\).
+\end{definition}
+
+\begin{remark}
+By the chain rule, \(D\Phi^{-1}(\Phi(x))D\Phi(x)=I\).
+Hence \(D\Phi(x)\) is invertible and \(J(x)>0\).
+\end{remark}
+
+\begin{lemma}
+Suppose \(T:E\to\mathbb{R}^n\), where \(E\subseteq\mathbb{R}^n\), satisfies
+\[
+    |T(x)-T(y)|_\infty\le L|x-y|_\infty
+    \qquad (x,y\in E),
+\]
+where \(|x|_\infty:=\max_i|x_i|\). Then \(m^*(TS)\le L^n m^*(S)\)
+for every \(S\subseteq E\).
+\end{lemma}
+
+\begin{proof}
+Define
+\[
+    m^*_{\mathrm{cube}}(S):=
+    \inf\left\{\sum_{j=1}^{\infty}v(Q_j):
+    S\subseteq\bigcup_{j=1}^{\infty}Q_j,\quad Q_j\text{ are cubes}\right\}.
+\]
+\emph{Claim.} \(m^*_{\mathrm{cube}}(S)=m^*(S)\).
+Since every cube is a rectangle, \(m^*(S)\le m^*_{\mathrm{cube}}(S)\).
+Conversely, let \(\{R_j\}_{j=1}^{\infty}\) be a rectangle covering of \(S\).
+Fix \(j\) and \(h>0\). Consider the grid of cubes
+\[
+    Q_{k_1,\ldots,k_n}=\prod_{i=1}^n[k_i h,(k_i+1)h),
+    \qquad k_i\in\mathbb{Z}.
+\]
+If the \(i\)-th side of \(R_j\) has length \(b_i\) and meets \(N_i\)
+grid intervals, then \(N_i h\le b_i+2h\). Hence
+\[
+    \sum_{Q\cap R_j\ne\emptyset}v(Q)
+    =(N_1h)\cdots(N_nh)
+    \le\prod_{i=1}^n(b_i+2h)\longrightarrow v(R_j)
+    \quad\text{as }h\downarrow0.
+\]
+Given \(\varepsilon>0\), for each \(j\) we can therefore cover \(R_j\)
+by finitely many cubes \(Q_{j,1},\ldots,Q_{j,n_j}\) with
+\(\sum_{k=1}^{n_j}v(Q_{j,k})<v(R_j)+\varepsilon/2^j\).
+Together they cover \(S\), so
+\[
+    m^*_{\mathrm{cube}}(S)
+    \le\sum_{j=1}^{\infty}\sum_{k=1}^{n_j}v(Q_{j,k})
+    \le\sum_{j=1}^{\infty}v(R_j)+\varepsilon.
+\]
+Taking the infimum over rectangle coverings and then letting
+\(\varepsilon\downarrow0\) proves the claim.
+
+Now let \(Q\) be a cube of side \(h\). By the Lipschitz condition,
+\(T(E\cap Q)\) is contained in a cube \(\prod_{i=1}^n[a_i,a_i+Lh]\).
+For every \(\delta>0\), its outer measure is at most \((Lh+\delta)^n\).
+Letting \(\delta\downarrow0\) gives \(m^*(T(E\cap Q))\le L^n v(Q)\).
+For every cube covering \(\{Q_j\}\) of \(S\),
+\[
+    m^*(TS)\le\sum_j m^*(T(E\cap Q_j))\le L^n\sum_j v(Q_j).
+\]
+Taking the infimum over these coverings proves the lemma.
+\end{proof}
+
+\begin{theorem}[Change of variables]
+Let \(\Phi:U\to V\) be a \(C^1\)-diffeomorphism.
+For every measurable \(E\subseteq U\) and nonnegative measurable \(f\)
+on \(V\),
+\[
+    \int_{\Phi(E)}f(y)\,dy=\int_E f(\Phi(x))J(x)\,dx.
+\]
+The same formula holds for signed \(f\) when the integrals with \(|f|\)
+in place of \(f\) are finite.
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1. Local estimate.}
+Fix \(a\in U\) and set
+\[
+    A:=D\Phi(a),\qquad T(x):=A^{-1}\bigl(\Phi(x)-\Phi(a)\bigr).
+\]
+Then \(DT(a)=I\). Given \(0<\delta<1\), choose an open rectangle
+\(a\in R\subseteq U\) such that
+\[
+    \sup_{z\in R}\sup_{v\ne0}
+    \frac{|(DT(z)-I)v|_\infty}{|v|_\infty}\le\delta.
+\]
+For \(x,y\in R\), the segment from \(y\) to \(x\) lies in \(R\), and
+\[
+    T(x)-T(y)-(x-y)
+    =\int_0^1\bigl[DT(y+t(x-y))-I\bigr](x-y)\,dt.
+\]
+Taking the sup norm gives
+\[
+    |T(x)-T(y)-(x-y)|_\infty\le\delta|x-y|_\infty,
+\]
+so
+\[
+    (1-\delta)|x-y|_\infty\le |T(x)-T(y)|_\infty
+    \le(1+\delta)|x-y|_\infty.
+\]
+Apply the lemma to \(T\) with constant \(1+\delta\) and to \(T^{-1}\)
+on \(T(R)\) with constant \((1-\delta)^{-1}\). For Borel \(S\subseteq R\),
+\(T(S)\) is Borel, and we obtain
+\[
+    (1-\delta)^n m(S)\le m(T(S))\le(1+\delta)^n m(S).
+\]
+Since \(\Phi(S)=A(T(S))+\Phi(a)\), the linear formula gives
+\(m(\Phi(S))=|\det A|\,m(T(S))=J(a)m(T(S))\). Hence
+\begin{equation}
+    (1-\delta)^n J(a)m(S)\le m(\Phi(S))\le(1+\delta)^n J(a)m(S).
+    \tag{*}\label{eq:cov-local}
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 2. Removing the dependence on \(a\).}
+Since \(J\) is continuous and \(J(a)>0\), shrink \(R\) so that
+\(1-\delta\le J(x)/J(a)\le1+\delta\) on \(R\). Then
+\[
+    (1-\delta)m(S)\le\int_S\frac{J(x)}{J(a)}\,dx\le(1+\delta)m(S).
+\]
+Substituting into \eqref{eq:cov-local} gives
+\begin{equation}
+    \frac{(1-\delta)^n}{1+\delta}\int_S J\,dm
+    \le m(\Phi(S))\le
+    \frac{(1+\delta)^n}{1-\delta}\int_S J\,dm.
+    \tag{**}\label{eq:cov-uniform}
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 3. From the local estimate to the global formula.}
+Choose a countable covering \(\{Q_j\}\) of \(U\) by open rectangles with
+rational endpoints on which \eqref{eq:cov-uniform} holds. For Borel
+\(E\subseteq U\), set
+\[
+    S_j:=E\cap\left(Q_j\setminus\bigcup_{i<j}Q_i\right).
+\]
+Then \(E=\bigsqcup_j S_j\), and injectivity gives
+\(\Phi(E)=\bigsqcup_j\Phi(S_j)\). Summing \eqref{eq:cov-uniform} gives
+\[
+    \frac{(1-\delta)^n}{1+\delta}\int_E J\,dm
+    \le m(\Phi(E))\le
+    \frac{(1+\delta)^n}{1-\delta}\int_E J\,dm.
+\]
+Letting \(\delta\downarrow0\), we obtain
+\begin{equation}
+    m(\Phi(E))=\int_E J\,dm.
+    \tag{\(\dagger\)}\label{eq:cov-volume}
+\end{equation}
+
+If \(N\subseteq U\) is a Borel null set, \eqref{eq:cov-volume} gives
+\(m(\Phi(N))=0\). Thus, by Borel representatives, \(\Phi(E)\) is
+measurable and \eqref{eq:cov-volume} holds for every measurable
+\(E\subseteq U\). The same argument applies to \(\Phi^{-1}\), so the
+preimage of a measurable set is measurable as well.
+For \(f=\chi_F\), apply \eqref{eq:cov-volume} to \(E\cap\Phi^{-1}(F)\).
+Then apply linearity, simple approximation, MCT, and finally
+\(f=f^+-f^-\).
+\end{proof}
+
+\section{Polar Coordinates and Radial Integration}
+
+\begin{definition}[Polar coordinates]
+Define
+\[
+    \Phi(r,\theta)=(r\cos\theta,r\sin\theta),
+    \qquad r>0,\quad 0<\theta<2\pi.
+\]
+\end{definition}
+
+\begin{remark}
+The image of \(\Phi\) omits the ray \(\{(x,0):x\ge0\}\). This ray has
+measure zero. Since
+\[
+    D\Phi(r,\theta)=
+    \begin{pmatrix}
+        \cos\theta & -r\sin\theta\\
+        \sin\theta &  r\cos\theta
+    \end{pmatrix},
+    \qquad J(r,\theta)=|r|=r,
+\]
+the change of variables theorem gives, for nonnegative measurable
+or integrable \(f\),
+\[
+    \int_{\mathbb{R}^2}f\,dm_2
+    =\int_{\Phi((0,\infty)\times(0,2\pi))}f\,dm_2
+    =\int_0^{2\pi}\int_0^\infty f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta.
+\]
+\end{remark}
+
+\begin{proposition}[Radial integration formula]
+For nonnegative measurable \(h:[0,\infty)\to[0,\infty]\),
+\[
+    \int_{\mathbb{R}^n}h(|x|)\,dx
+    =n\omega_n\int_0^\infty h(r)r^{n-1}\,dr,
+\]
+where \(\omega_n:=m_n(B_1(0))\) is the volume of the unit ball in
+\(\mathbb{R}^n\).
+\end{proposition}
+
+\begin{proof}
+\emph{Claim.} Every sphere has \(n\)-dimensional measure zero.
+For \(r>0\) and \(0<\varepsilon<r\), set
+\[
+    A_\varepsilon:=B_{r+\varepsilon}(0)\setminus B_{r-\varepsilon}(0)
+    =\{x\in\mathbb{R}^n:r-\varepsilon\le |x|<r+\varepsilon\}.
+\]
+Then \(\partial B_r(0)\subseteq A_\varepsilon\), so
+\begin{align*}
+    m_n(\partial B_r(0))
+    &\le m_n(A_\varepsilon)
+     =m_n(B_{r+\varepsilon}(0))-m_n(B_{r-\varepsilon}(0))\\
+    &=\omega_n\bigl((r+\varepsilon)^n-(r-\varepsilon)^n\bigr)
+      \longrightarrow0 \qquad(\varepsilon\downarrow0).
+\end{align*}
+The origin also has measure zero. For \(h=\chi_{(a,b]}\), \(0\le a<b\),
+we therefore have
+\[
+    \int_{\mathbb{R}^n}h(|x|)\,dx
+    =\omega_n(b^n-a^n)=n\omega_n\int_a^b r^{n-1}\,dr.
+\]
+By linearity, the formula holds for step functions. On each bounded
+radius interval, the two measures agree on intervals \((a,b]\) and on
+\(\{0\}\). By the \(\pi\)-\(\lambda\) lemma and exhaustion, they agree on
+all Borel sets. Borel representatives extend the identity to Lebesgue
+measurable sets, since the preimage under \(x\mapsto|x|\) of a Borel
+null set is null by the Borel case. Finally, apply simple approximation
+and MCT to \(h\).
+\end{proof}
+
+\begin{example}[Gaussian integral]
+Let \(I:=\int_{\mathbb{R}}e^{-t^2}\,dt\). Since \(e^{-t^2}\le e^{-|t|}\)
+for \(|t|\ge1\), we have \(0<I<\infty\). Now
+\[
+    I^2
+    =\left(\int_{\mathbb{R}}e^{-t_1^2}\,dt_1\right)
+     \left(\int_{\mathbb{R}}e^{-t_2^2}\,dt_2\right)
+    =\int_{\mathbb{R}}\left(\int_{\mathbb{R}}
+      e^{-(t_1^2+t_2^2)}\,dt_2\right)dt_1.
+\]
+By Tonelli's theorem and polar coordinates,
+\[
+    I^2=\int_{\mathbb{R}^2}e^{-|x|^2}\,dx
+       =2\pi\int_0^\infty re^{-r^2}\,dr=\pi.
+\]
+Hence \(I=\sqrt{\pi}\). Define the Gamma function by
+\[
+    \Gamma(a):=\int_0^\infty s^{a-1}e^{-s}\,ds,\qquad a>0.
+\]
+For the \(n\)-dimensional Gaussian integral
+\(I_n:=\int_{\mathbb{R}^n}e^{-|x|^2}\,dx\), repeated application of
+Tonelli's theorem gives
+\[
+    I_n=\underbrace{\sqrt{\pi}\cdots\sqrt{\pi}}_{n\text{ times}}
+       =(\sqrt{\pi})^n=\pi^{n/2}.
+\]
+On the other hand, applying radial integration with \(h(r)=e^{-r^2}\)
+and substituting \(s=r^2\) gives
+\[
+    I_n=n\omega_n\int_0^\infty e^{-r^2}r^{n-1}\,dr
+       =\frac{n\omega_n}{2}\Gamma\left(\frac n2\right).
+\]
+Since integration by parts gives
+\(\Gamma(1+n/2)=(n/2)\Gamma(n/2)\), the volume of the unit ball is
+\[
+    \omega_n=\frac{\pi^{n/2}}{\Gamma(1+n/2)}.
+\]
+\end{example}
+

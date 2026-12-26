@@ -1,0 +1,759 @@
+\chapter{Lebesgue measure on $\mathbb{R}^n$}
+
+\section{Outer Measure and Measurability}
+
+\begin{definition}[Rectangles and their volumes]
+By a \emph{rectangle}, we mean a set
+\[
+    Q=\prod_{i=1}^n [a_i,b_i),
+    \qquad -\infty<a_i\le b_i<\infty.
+\]
+The \emph{volume} of \(Q\) is defined by
+\(v(Q):=\prod_{i=1}^n(b_i-a_i)\), with \(v(\emptyset)=0\).
+\end{definition}
+
+\begin{definition}[Outer measure]
+Let \(A\subseteq\mathbb{R}^n\). Define the \emph{outer measure} of \(A\) by
+\[
+    m^*(A):=\inf\left\{
+        \sum_{j=1}^{\infty} v(Q_j)
+        \;\middle|\;
+        A\subseteq\bigcup_{j=1}^{\infty}Q_j,\quad
+        Q_j \text{ are rectangles}
+    \right\}.
+\]
+\end{definition}
+
+\begin{remark}
+By the density of \(\mathbb{Q}\) in \(\mathbb{R}\), every subset of
+\(\mathbb{R}^n\) can be covered by countably many rectangles with rational
+endpoints. Thus the infimum defining \(m^*(A)\) is taken over a nonempty
+family.
+\end{remark}
+
+\begin{proposition}[Properties of outer measure]
+\leavevmode
+\begin{enumerate}
+    \item \(m^*(\emptyset)=0\).
+    \item If \(A\subseteq B\subseteq\mathbb{R}^n\), then
+          \(m^*(A)\le m^*(B)\).
+    \item \(\displaystyle
+          m^*\left(\bigcup_{k=1}^{\infty}A_k\right)
+          \le \sum_{k=1}^{\infty}m^*(A_k)\).
+    \item For every rectangle \(Q\), \(m^*(Q)=v(Q)\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+    \item The empty set can be covered by a rectangle of volume zero.
+
+    \item Every covering of \(B\) also covers \(A\).
+
+    \item If \(\sum_k m^*(A_k)=\infty\), there is nothing to prove.
+          Otherwise, fix \(\varepsilon>0\). For each \(k\), choose a
+          covering of \(A_k\) with total volume less than
+          \(m^*(A_k)+\varepsilon/2^k\).
+          Together these coverings form a countable covering of
+          \(\bigcup_k A_k\). Hence
+          \[
+              m^*\left(\bigcup_{k=1}^{\infty}A_k\right)
+              \le \sum_{k=1}^{\infty}m^*(A_k)+\varepsilon.
+          \]
+          Let \(\varepsilon\downarrow 0\).
+
+    \item Since \(Q\) covers itself, \(m^*(Q)\le v(Q)\).
+          Conversely, let \(Q=\prod_{i=1}^n[a_i,b_i)\) be nonempty,
+          and let \(\{Q_j\}_{j=1}^{\infty}\) be any rectangle covering
+          of \(Q\). Choose \(\delta>0\) smaller than the shortest side
+          of \(Q\) and set
+          \[
+              K_\delta:=\prod_{i=1}^n[a_i,b_i-\delta],
+          \]
+          which is compact. Given \(\varepsilon>0\), enlarge each
+          \(Q_j\) to an open rectangle \(U_j\) with
+          \(v(U_j)<v(Q_j)+\varepsilon/2^j\).
+          By compactness, finitely many of these open rectangles,
+          say \(U_{j_1},\ldots,U_{j_r}\), cover \(K_\delta\).
+
+          Extend each face of \(K_\delta\) and of the \(U_{j_k}\) to
+          a coordinate hyperplane. The resulting grid partitions
+          \(K_\delta\) into finitely many cells with disjoint interiors.
+          The interior of each cell lies entirely in some \(U_{j_k}\).
+          Let \(\mathcal{C}_k\) be the collection of cells whose interiors
+          lie in \(U_{j_k}\). Then
+          \(\sum_{C\in\mathcal{C}_k}v(C)\le v(U_{j_k})\), and hence
+          \[
+              v(K_\delta)
+              \le \sum_{k=1}^{r}\sum_{C\in\mathcal{C}_k}v(C)
+              \le \sum_{k=1}^{r}v(U_{j_k})
+              \le \sum_{j=1}^{\infty}v(Q_j)+\varepsilon.
+          \]
+          Letting \(\delta\downarrow 0\) and \(\varepsilon\downarrow 0\)
+          gives \(v(Q)\le\sum_j v(Q_j)\). Taking the infimum over all
+          such coverings gives \(v(Q)\le m^*(Q)\). \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{definition}[Measurability]
+A set \(E\subseteq\mathbb{R}^n\) is \emph{measurable} if, for every
+\(A\subseteq\mathbb{R}^n\),
+\[
+    m^*(A)=m^*(A\cap E)+m^*(A\setminus E).
+\]
+Denote the collection of all measurable sets by \(\mathcal{M}\), and
+define \(m(E):=m^*(E)\) for \(E\in\mathcal{M}\).
+\end{definition}
+
+\begin{theorem}
+\(\mathcal{M}\) is a \(\sigma\)-algebra containing all Borel sets.
+The set function \(m\) on \(\mathcal{M}\) is a complete measure, i.e.,
+every subset of a set of measure zero belongs to \(\mathcal{M}\).
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1.} We first prove that every rectangle is measurable.
+Let \(E\) be a rectangle, let \(A\subseteq\mathbb{R}^n\), and let
+\(\{Q_j\}_{j=1}^{\infty}\) be any rectangle covering of \(A\).
+Cut each \(Q_j\) along the faces of \(E\) into pieces \(P_{j,k}\)
+inside \(E\) and pieces \(R_{j,\ell}\) outside \(E\). Then
+\[
+    v(Q_j)=\sum_k v(P_{j,k})+\sum_\ell v(R_{j,\ell}),
+\]
+and
+\[
+    A\cap E\subseteq\bigcup_{j,k}P_{j,k},
+    \qquad
+    A\setminus E\subseteq\bigcup_{j,\ell}R_{j,\ell}.
+\]
+It follows that
+\[
+    m^*(A\cap E)+m^*(A\setminus E)
+    \le \sum_{j=1}^{\infty}v(Q_j).
+\]
+Taking the infimum over all such coverings gives
+\(m^*(A\cap E)+m^*(A\setminus E)\le m^*(A)\).
+The reverse inequality follows from subadditivity.
+
+\medskip
+\noindent\textbf{Step 2.} \emph{Finite unions.}
+Let \(E,F\in\mathcal{M}\). Cut \(A\) first by \(E\), and then cut
+\(A\setminus E\) by \(F\). This gives
+\[
+    m^*(A)=m^*(A\cap E)+m^*((A\setminus E)\cap F)
+           +m^*(A\setminus(E\cup F)).
+\]
+The first two pieces cover \(A\cap(E\cup F)\). By subadditivity,
+\[
+    m^*(A)\ge m^*(A\cap(E\cup F))+m^*(A\setminus(E\cup F)).
+\]
+The reverse inequality again follows from subadditivity. Hence
+\(E\cup F\in\mathcal{M}\).
+
+\medskip
+\noindent\textbf{Step 3.} \emph{Countable unions.}
+Let \(\{E_j\}_{j=1}^{\infty}\subseteq\mathcal{M}\) be pairwise disjoint,
+and set \(E:=\bigcup_{j=1}^{\infty}E_j\). As in Step~2, for every
+\(N\in\mathbb{N}\),
+\[
+    m^*(A)\ge\sum_{j=1}^{N}m^*(A\cap E_j)+m^*(A\setminus E).
+\]
+Let \(N\to\infty\). By subadditivity,
+\(m^*(A\cap E)\le\sum_{j=1}^{\infty}m^*(A\cap E_j)\), so
+\(E\in\mathcal{M}\). Taking \(A=E\) also gives countable additivity.
+
+Closure under complementation follows directly from the definition.
+For a general sequence \(\{E_j\}\subseteq\mathcal{M}\), replace
+\(E_j\) by \(E_j\setminus\bigcup_{i<j}E_i\). These sets are measurable
+by Step~2 and closure under complementation. They are pairwise disjoint
+and have the same union as the original sequence.
+Since \(\emptyset\in\mathcal{M}\), it follows that \(\mathcal{M}\) is a
+\(\sigma\)-algebra. Every open set is a countable union of rectangles
+with rational endpoints. By Step~1, all Borel sets belong to \(\mathcal{M}\).
+
+For completeness, suppose \(m^*(N)=0\). For every \(A\subseteq\mathbb{R}^n\),
+we have \(m^*(A\cap N)=0\) and \(m^*(A\setminus N)\le m^*(A)\).
+Together with subadditivity, this gives \(N\in\mathcal{M}\).
+Every subset of \(N\) also has outer measure zero and is therefore
+measurable.
+\end{proof}
+
+\begin{proposition}
+Let \(a\in\mathbb{R}^n\) and \(r>0\). For every \(A\subseteq\mathbb{R}^n\),
+\[
+    m^*(a+rA)=r^n m^*(A).
+\]
+Moreover, \(E\in\mathcal{M}\) if and only if \(a+rE\in\mathcal{M}\).
+\end{proposition}
+
+\begin{proof}
+Transforming a covering of \(A\) by \(x\mapsto a+rx\) gives
+\(m^*(a+rA)\le r^n m^*(A)\). Applying the same inequality to the
+inverse map gives the reverse inequality.
+
+For measurability, let \(E\in\mathcal{M}\). Given \(A\subseteq\mathbb{R}^n\),
+set \(B:=(A-a)/r\). Then
+\begin{align*}
+    m^*(A)
+    &=r^n m^*(B) \\
+    &=r^n m^*(B\cap E)+r^n m^*(B\setminus E) \\
+    &=m^*((A-a)\cap rE)+m^*((A-a)\setminus rE) \\
+    &=m^*(A\cap(a+rE))+m^*(A\setminus(a+rE)).
+\end{align*}
+Hence \(a+rE\in\mathcal{M}\). Conversely, if \(a+rE\in\mathcal{M}\),
+apply the same result with the inverse map to get
+\(E=-a/r+(1/r)(a+rE)\in\mathcal{M}\).
+\end{proof}
+
+\begin{remark}
+For every positive integer \(n\), we now have a measure space
+\((\mathbb{R}^n,\mathcal{M}_n,m_n)\). The subscript \(n\) indicates the
+dimension. If \(A_k\in\mathcal{M}_n\) and \(A_k\uparrow A\), set
+\(A_0=\emptyset\) and \(D_j:=A_j\setminus A_{j-1}\) for \(j\ge 1\).
+Then the \(D_j\) are pairwise disjoint,
+\(A_k=\bigcup_{j=1}^k D_j\), and \(A=\bigcup_{j=1}^{\infty}D_j\).
+By countable additivity,
+\[
+    m_n(A)
+    =\sum_{j=1}^{\infty}m_n(D_j)
+    =\lim_{k\to\infty}\sum_{j=1}^{k}m_n(D_j)
+    =\lim_{k\to\infty}m_n(A_k).
+\]
+This is \emph{continuity from below}.
+\end{remark}
+
+\section{Measurable Functions to \texorpdfstring{\(\overline{\mathbb{R}}\)}{the Extended Real Line}}
+
+Let \(E\in\mathcal{M}_n\), let \(\overline{\mathbb{R}}=[-\infty,\infty]\),
+and let \(f:E\to\overline{\mathbb{R}}\) be an extended real-valued function.
+
+\begin{definition}[Measurable function]
+\(f\) is \emph{measurable} on \(E\) if
+\(\{x\in E:f(x)>a\}\in\mathcal{M}_n\) for every \(a\in\mathbb{R}\).
+If \(E\) is Borel and all these sets are Borel, then \(f\) is
+\emph{Borel measurable}.
+\end{definition}
+
+\begin{definition}[Almost everywhere]
+A statement holds \emph{almost everywhere} (a.e.) on \(E\) if the set
+of all points in \(E\) where it fails is contained in a set of measure zero.
+\end{definition}
+
+\begin{proposition}
+If \(f\) is measurable, then \(\{f\ge a\}\), \(\{f<a\}\), and
+\(\{a<f<b\}\) are measurable for all \(a,b\in\mathbb{R}\).
+\end{proposition}
+
+\begin{proof}
+Use
+\[
+    \{f\ge a\}=\bigcap_{k=1}^{\infty}\{f>a-1/k\},\qquad
+    \{f<a\}=E\setminus\{f\ge a\},\qquad
+    \{a<f<b\}=\{f>a\}\cap\{f<b\}.
+\]
+\end{proof}
+
+\begin{proposition}
+If the \(f_j\) are measurable and \(f_j\uparrow f\) pointwise, then
+\(f\) is measurable.
+\end{proposition}
+
+\begin{proof}
+For every \(a\in\mathbb{R}\),
+\[
+    \{f>a\}=\bigcup_{j=1}^{\infty}\{f_j>a\}. \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+The same arguments in the preceding two propositions work for Borel sets
+on a Borel domain.
+\end{remark}
+
+\begin{definition}[Simple function]
+A measurable real-valued function \(\varphi\) on \(E\) taking only
+finitely many values \(c_1,\ldots,c_s\) is called \emph{simple}.
+If these values are distinct, then the sets
+\(A_i:=\{x\in E:\varphi(x)=c_i\}\) are measurable and form a partition
+of \(E\). Hence
+\[
+    \varphi=\sum_{i=1}^{s}c_i\chi_{A_i}.
+\]
+\end{definition}
+
+\begin{theorem}[Simple approximation]
+If \(f:E\to[0,\infty]\) is measurable, then there exist nonnegative
+simple functions \(\varphi_k\) on \(E\) such that
+\(\varphi_k\uparrow f\) everywhere on \(E\).
+\end{theorem}
+
+\begin{proof}
+For \(k\ge 1\), partition \([0,k)\) into intervals of length \(2^{-k}\).
+Define
+\[
+    \varphi_k(x):=
+    \begin{cases}
+        j2^{-k}, & j2^{-k}\le f(x)<(j+1)2^{-k},
+                   \quad j=0,\ldots,k2^k-1,\\
+        k,       & f(x)\ge k.
+    \end{cases}
+\]
+Each piece is measurable by the preceding propositions, so \(\varphi_k\)
+is simple. By construction, \(0\le\varphi_k\le f\).
+
+Fix \(x\in E\). If \(f(x)<k\), then \(f(x)\) lies in an interval
+\([j2^{-k},(j+1)2^{-k})\). Bisect this interval. If \(f(x)\) lies in
+the left half, then
+\(\varphi_{k+1}(x)=j2^{-k}=\varphi_k(x)\).
+If it lies in the right half, then
+\(\varphi_{k+1}(x)=(2j+1)2^{-(k+1)}>\varphi_k(x)\).
+If \(f(x)\ge k\), then \(\varphi_k(x)=k\). For \(f(x)\ge k+1\),
+\(\varphi_{k+1}(x)=k+1\). For \(k\le f(x)<k+1\), the number \(k\)
+is itself a partition point at level \(k+1\), so
+\(\varphi_{k+1}(x)\ge k=\varphi_k(x)\).
+Thus \(\varphi_{k+1}\ge\varphi_k\).
+
+If \(f(x)=\infty\), then \(\varphi_k(x)=k\to\infty\).
+If \(f(x)<\infty\), then for all \(k>f(x)\),
+\[
+    0\le f(x)-\varphi_k(x)<2^{-k}.
+\]
+Hence \(\varphi_k(x)\uparrow f(x)\).
+\end{proof}
+
+\section{Integration}
+
+\begin{definition}[Integral of a nonnegative simple function]
+Let \(\varphi=\sum_{i=1}^{s}c_i\chi_{A_i}\), where \(c_i\ge 0\) are
+finite and the \(A_i\) form a measurable partition of \(E\).
+For a measurable \(S\subseteq E\), define
+\[
+    \int_S\varphi\,dm_n:=\sum_{i=1}^{s}c_i\,m_n(S\cap A_i),
+    \qquad 0\cdot\infty:=0.
+\]
+\end{definition}
+
+\begin{remark}
+Suppose the same function also has the representation
+\(\varphi=\sum_{j=1}^{t}d_j\chi_{B_j}\).
+Subdivide both partitions by forming all intersections \(A_i\cap B_j\).
+On each nonempty intersection, \(c_i=d_j\). By finite additivity,
+\begin{align*}
+    \sum_{i=1}^{s}c_i\,m_n(S\cap A_i)
+    &=\sum_{i=1}^{s}\sum_{j=1}^{t}c_i\,m_n(S\cap A_i\cap B_j)\\
+    &=\sum_{j=1}^{t}\sum_{i=1}^{s}d_j\,m_n(S\cap A_i\cap B_j)\\
+    &=\sum_{j=1}^{t}d_j\,m_n(S\cap B_j).
+\end{align*}
+Hence the integral is independent of the partition.
+\end{remark}
+
+\begin{definition}[Integral of a nonnegative measurable function]
+For measurable \(f:E\to[0,\infty]\) and measurable \(S\subseteq E\),
+define
+\[
+    \int_S f\,dm_n
+    :=\sup\left\{\int_S\varphi\,dm_n
+        \;\middle|\; \varphi\text{ is simple on }E,\quad
+        0\le\varphi\le f\right\}.
+\]
+\end{definition}
+
+\begin{remark}
+If \(f\) is simple, we may take \(\varphi=f\) in the supremum.
+Every other admissible \(\varphi\) has
+\(\int_S\varphi\,dm_n\le\int_S f\,dm_n\) by the simple-function
+formula. Hence the two definitions agree.
+\end{remark}
+
+\begin{theorem}[Monotone Convergence Theorem]
+Let \(0\le f_k\uparrow f\) on \(E\), where the \(f_k\) are measurable.
+Then
+\[
+    \lim_{k\to\infty}\int_E f_k\,dm_n=\int_E f\,dm_n.
+\]
+\end{theorem}
+
+\begin{proof}
+Let \(L\) be the limit on the left. Since \(f_k\uparrow f\), the integrals
+increase and \(L\le\int_E f\,dm_n\).
+
+For a simple function \(0\le\varphi\le f\) and a number \(0<c<1\),
+consider
+\[
+    S_k:=\{x\in E:f_k(x)\ge c\varphi(x)\}.
+\]
+If \(\varphi=\sum_{i=1}^{s}a_i\chi_{A_i}\), then
+\[
+    S_k=\bigcup_{i=1}^{s}\bigl(A_i\cap\{f_k\ge ca_i\}\bigr),
+\]
+so \(S_k\) is measurable. Since \(f_{k+1}\ge f_k\), we have
+\(S_k\subseteq S_{k+1}\).
+Fix \(x\in E\). If \(\varphi(x)=0\), then \(x\in S_k\) for every \(k\).
+If \(\varphi(x)>0\), then \(f(x)\ge\varphi(x)>c\varphi(x)\), so
+\(f_k(x)\ge c\varphi(x)\) for all sufficiently large \(k\).
+Therefore \(S_k\uparrow E\).
+
+Since \(c\varphi\chi_{S_k}\le f_k\), we have
+\[
+    L\ge\int_E f_k\,dm_n
+    \ge c\sum_{i=1}^{s}a_i\,m_n(A_i\cap S_k).
+\]
+By continuity from below,
+\[
+    c\sum_{i=1}^{s}a_i\,m_n(A_i\cap S_k)
+    \longrightarrow c\sum_{i=1}^{s}a_i\,m_n(A_i\cap E)
+    =c\int_E\varphi\,dm_n.
+\]
+Let \(c\uparrow 1\) and take the supremum over all such \(\varphi\).
+This gives \(L\ge\int_E f\,dm_n\).
+\end{proof}
+
+\begin{corollary}
+If \(0\le\varphi_k\uparrow f\) are simple approximations, then their
+integrals increase to the integral of \(f\).
+If \(f,g\) are nonnegative measurable functions, then
+\[
+    \int_E(f+g)\,dm_n=\int_E f\,dm_n+\int_E g\,dm_n.
+\]
+Indeed, approximate \(f\) and \(g\) by nonnegative simple functions and
+apply the Monotone Convergence Theorem to their sums.
+Iterating the identity for finite sums and applying the same theorem
+to the partial sums of a series of nonnegative measurable functions gives
+\[
+    \int_E\sum_{j=1}^{\infty}g_j\,dm_n
+    =\sum_{j=1}^{\infty}\int_E g_j\,dm_n.
+\]
+\end{corollary}
+
+\begin{proposition}[Null sets and integrals]
+For a nonnegative measurable function \(f\),
+\(\int_E f\,dm_n=0\) if and only if \(f=0\) a.e.\ on \(E\).
+Changing its values on a null set, while keeping them nonnegative,
+preserves measurability and the integral.
+\end{proposition}
+
+\begin{proof}
+Consider \(E_k:=\{x\in E:f(x)>1/k\}\). Then
+\((1/k)\chi_{E_k}\le f\), so
+\[
+    \frac{1}{k}m_n(E_k)\le\int_E f\,dm_n.
+\]
+If the integral is zero, every \(E_k\) is null. Since
+\(\{f>0\}=\bigcup_{k=1}^{\infty}E_k\), it follows that \(f=0\) a.e.
+Conversely, if \(f=0\) a.e., then every simple function
+\(0\le\varphi\le f\) has integral zero. Taking the supremum gives
+\(\int_E f\,dm_n=0\).
+
+For the second statement, suppose \(g=f\) on \(E\setminus N\), where
+\(m_n(N)=0\), and \(g\ge 0\). Each set \(\{g>a\}\) differs from
+\(\{f>a\}\) only on \(N\), so \(g\) is measurable by completeness.
+Put \(h=0\) where \(f=g\) and \(h=|f-g|\) elsewhere.
+Then \(h\) is measurable and vanishes off \(N\), so
+\(\int_E h\,dm_n=0\) by the first statement.
+Since \(g\le f+h\) and \(f\le g+h\), their integrals are equal.
+\end{proof}
+
+\begin{definition}[Integrability]
+For measurable \(f:E\to\overline{\mathbb{R}}\), set
+\(f^+:=\max\{f,0\}\) and \(f^-:=\max\{-f,0\}\).
+They are nonnegative and measurable. If at least one of the integrals
+\(\int_E f^+\,dm_n\) and \(\int_E f^-\,dm_n\) is finite, define
+\[
+    \int_E f\,dm_n:=\int_E f^+\,dm_n-\int_E f^-\,dm_n.
+\]
+We say that \(f\) is \emph{integrable}, or \(f\in L^1(E)\), if
+\(\int_E |f|\,dm_n<\infty\).
+\end{definition}
+
+\begin{remark}
+Since \(|f|=f^++f^-\), the integrability of \(f\) is equivalent to
+the finiteness of both \(\int_E f^+\,dm_n\) and \(\int_E f^-\,dm_n\).
+\end{remark}
+
+\begin{example}
+Let \(E=[0,1)^2\) and \(T:=\{(x,y)\in E:y<x\}\).
+Since \(T\) is the intersection of \(E\) with an open half-plane,
+it is a Borel set.
+
+For \(k\ge 1\), set \(h:=2^{-k}\) and
+\(I_i:=[ih,(i+1)h)\) for \(0\le i<2^k\).
+If \((x,y)\in I_i\times I_j\) and \(j<i\), then
+\[
+    y<(j+1)h\le ih\le x.
+\]
+Hence
+\[
+    T_k:=\bigcup_{0\le j<i<2^k}I_i\times I_j\subseteq T.
+\]
+Each square in \(T_k\) is divided into four squares in \(T_{k+1}\),
+so \(T_k\subseteq T_{k+1}\).
+If \((x,y)\in T\), choose \(k\) such that \(2^{-k}<x-y\).
+Then \(x\) and \(y\) cannot lie in the same interval \(I_i\), so
+\((x,y)\in T_k\). Hence \(\chi_{T_k}\uparrow\chi_T\) on \(E\).
+By the Monotone Convergence Theorem,
+\[
+    \int_E\chi_T\,dm_2
+    =\lim_{k\to\infty}m_2(T_k)
+    =\lim_{k\to\infty}\frac{2^k(2^k-1)}{2}\,2^{-2k}
+    =\lim_{k\to\infty}\frac{1-2^{-k}}{2}
+    =\frac12.
+\]
+\end{example}
+
+\section{Approximation of Measurable Sets}
+
+\begin{proposition}
+Let \(E\in\mathcal{M}\). Given \(\varepsilon>0\), there is an open set
+\(G\supseteq E\) such that \(m(G\setminus E)<\varepsilon\).
+If \(m(E)<\infty\), there is a compact set \(K\subseteq E\) such that
+\(m(E\setminus K)<\varepsilon\).
+\end{proposition}
+
+\begin{proof}
+For the first statement, suppose first that \(m(E)<\infty\).
+Cover \(E\) by rectangles of total volume less than
+\(m(E)+\varepsilon/2\). Enlarge them slightly to open rectangles,
+increasing the total volume by less than \(\varepsilon/2\).
+Let \(G\) be the union of these open rectangles. Then \(E\subseteq G\)
+and \(m(G\setminus E)=m(G)-m(E)<\varepsilon\).
+
+In general, apply the finite-measure case to \(E\cap[-N,N]^n\)
+with error \(\varepsilon/2^N\) for each \(N\ge 1\).
+The union of the resulting open sets works by subadditivity.
+
+For the second statement, let \(m(E)<\infty\). Choose a closed cube
+\(Q\) with \(m(E\setminus Q)<\varepsilon/2\).
+Approximate \(Q\setminus E\) from outside by an open set
+\(U\supseteq Q\setminus E\) with
+\(m(U\setminus(Q\setminus E))<\varepsilon/2\).
+Set \(K:=Q\setminus U\). Then \(K\subseteq E\), \(K\) is compact, and
+\[
+    m(E\setminus K)
+    \le m(E\setminus Q)+m(U\setminus(Q\setminus E))
+    <\frac{\varepsilon}{2}+\frac{\varepsilon}{2}
+    =\varepsilon. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Borel representatives]
+For every \(E\in\mathcal{M}\), there exist Borel sets \(B,N\) such that
+\[
+    (E\setminus B)\cup(B\setminus E)\subseteq N,
+    \qquad m(N)=0.
+\]
+Furthermore, every measurable function is equal almost everywhere to
+a Borel-measurable function.
+\end{corollary}
+
+\begin{proof}
+For each \(k\ge 1\), choose an open set \(G_k\supseteq E\) with
+\(m(G_k\setminus E)<1/k\). Let \(B:=\bigcap_{k=1}^{\infty}G_k\).
+Then \(B\) is Borel, \(E\subseteq B\), and \(m(B\setminus E)\le 1/k\)
+for every \(k\). Hence \(m(B\setminus E)=0\).
+Applying the same argument to \(B\setminus E\) gives a Borel set
+\(N\supseteq B\setminus E\) of measure zero.
+\end{proof}
+
+\section{Sections and Fubini's Theorem}
+
+\begin{definition}[Section]
+Let \(E\subseteq\mathbb{R}^a\times\mathbb{R}^b\). For fixed
+\(x\in\mathbb{R}^a\), the \emph{section} of \(E\) at \(x\) is
+\[
+    E_x:=\{y\in\mathbb{R}^b:(x,y)\in E\}.
+\]
+Similarly, for fixed \(y\in\mathbb{R}^b\), define
+\(E^y:=\{x\in\mathbb{R}^a:(x,y)\in E\}\).
+\end{definition}
+
+\begin{question}
+If \(E\) is measurable, is \(E_x\) measurable for every \(x\)?
+Can we find \(m_{a+b}(E)\) from \(m_b(E_x)\)?
+\end{question}
+
+\begin{lemma}[\(\pi\)-\(\lambda\) lemma]
+Let \(\mathcal{P}\) be a collection of subsets of \(S\) containing \(S\)
+and closed under finite intersections. If a collection \(\mathcal{L}\)
+of subsets of \(S\) contains \(\mathcal{P}\) and is closed under relative
+complements in \(S\) and countable disjoint unions, then
+\(\sigma(\mathcal{P})\subseteq\mathcal{L}\).
+\end{lemma}
+
+\begin{proposition}[Cavalieri's principle]
+If \(E\in\mathcal{M}_{a+b}\), then \(E_x\) is measurable for a.e.\
+\(x\in\mathbb{R}^a\). Set
+\[
+    g_E(x):=
+    \begin{cases}
+        m_b(E_x), & E_x\in\mathcal{M}_b,\\
+        0,        & \text{otherwise}.
+    \end{cases}
+\]
+Then \(g_E:\mathbb{R}^a\to[0,\infty]\) is measurable and
+\[
+    m_{a+b}(E)=\int_{\mathbb{R}^a}g_E(x)\,dm_a(x).
+\]
+\end{proposition}
+
+\begin{proof}
+\textbf{Step 1. Bounded Borel sets.}
+Fix bounded half-open rectangles \(X\subseteq\mathbb{R}^a\) and
+\(Y\subseteq\mathbb{R}^b\), and let \(S=X\times Y\).
+For fixed \(x\in\mathbb{R}^a\), the map \(i_x(y):=(x,y)\) is continuous.
+Hence \(E_x=i_x^{-1}(E)\) is Borel whenever \(E\subseteq S\) is Borel.
+
+Let \(\mathcal{L}\) consist of the Borel sets \(E\subseteq S\) for which
+\(g_E\) is Borel measurable and
+\(\int_{\mathbb{R}^a}g_E\,dm_a=m_{a+b}(E)\). Set
+\[
+    \mathcal{P}:=\{A\times B:A\subseteq X,\ B\subseteq Y
+                         \text{ are half-open rectangles}\}.
+\]
+Since \(\sigma(\mathcal{P})=\mathcal{B}(S)\), we check the hypotheses
+of the \(\pi\)-\(\lambda\) lemma.
+
+\begin{enumerate}[label=(\roman*)]
+\item \(S=X\times Y\in\mathcal{P}\), and \(\mathcal{P}\) is closed
+under finite intersections (including the empty rectangle).
+If \(E=A\times B\in\mathcal{P}\), then \(E_x=B\) for \(x\in A\) and
+\(E_x=\emptyset\) otherwise. Thus \(g_E=m_b(B)\chi_A\) is Borel and
+\[
+    \int_{\mathbb{R}^a}g_E\,dm_a
+    =m_b(B)m_a(A)=v(B)v(A)=v(A\times B)=m_{a+b}(E).
+\]
+Hence \(\mathcal{P}\subseteq\mathcal{L}\).
+
+\item \emph{Relative complementation.}
+Let \(E\in\mathcal{L}\). For \(x\in X\),
+\((S\setminus E)_x=Y\setminus E_x\), and for \(x\notin X\) the section
+is empty. Hence \(g_{S\setminus E}=m_b(Y)\chi_X-g_E\) is Borel.
+Both terms have finite integral since \(X,Y\) are bounded. Therefore
+\[
+    \int_{\mathbb{R}^a}g_{S\setminus E}\,dm_a
+    =m_{a+b}(S)-m_{a+b}(E)=m_{a+b}(S\setminus E).
+\]
+Thus \(S\setminus E\in\mathcal{L}\).
+
+\item \emph{Disjoint unions.}
+Let \(E_j\in\mathcal{L}\) be pairwise disjoint and set \(E=\bigcup_j E_j\).
+For each \(x\), the sections \((E_j)_x\) are disjoint and have union \(E_x\).
+Thus \(g_E=\sum_j g_{E_j}\). The partial sums are Borel and increase to
+\(g_E\), so \(g_E\) is Borel. By MCT and countable additivity,
+\[
+    \int_{\mathbb{R}^a}g_E\,dm_a
+    =\sum_j\int_{\mathbb{R}^a}g_{E_j}\,dm_a
+    =\sum_j m_{a+b}(E_j)=m_{a+b}(E).
+\]
+\end{enumerate}
+The \(\pi\)-\(\lambda\) lemma now gives \(\mathcal{B}(S)\subseteq\mathcal{L}\).
+
+\medskip
+\noindent\textbf{Step 2. Arbitrary Borel sets.}
+For Borel \(E\), set
+\[
+    E_k:=E\cap\bigl([-k,k)^a\times[-k,k)^b\bigr).
+\]
+Then \(E_k\uparrow E\) and \((E_k)_x\uparrow E_x\) for every \(x\).
+By continuity from below, \(g_{E_k}\uparrow g_E\), so \(g_E\) is Borel.
+By MCT and Step~1,
+\[
+    \int_{\mathbb{R}^a}g_E\,dm_a
+    =\lim_{k\to\infty}\int_{\mathbb{R}^a}g_{E_k}\,dm_a
+    =\lim_{k\to\infty}m_{a+b}(E_k)=m_{a+b}(E).
+\]
+
+\medskip
+\noindent\textbf{Step 3. General measurable sets.}
+Choose Borel sets \(B,N\) such that
+\[
+    (E\setminus B)\cup(B\setminus E)\subseteq N,
+    \qquad m_{a+b}(N)=0.
+\]
+By Step~2, \(\int_{\mathbb{R}^a}g_N\,dm_a=0\). Since \(g_N\ge0\),
+the set \(Z:=\{g_N>0\}\) satisfies \(m_a(Z)=0\). For \(x\notin Z\),
+\[
+    (E_x\setminus B_x)\cup(B_x\setminus E_x)
+    =\bigl((E\setminus B)\cup(B\setminus E)\bigr)_x
+    \subseteq N_x,\qquad m_b(N_x)=0.
+\]
+Hence \(E_x\) is measurable and \(m_b(E_x)=m_b(B_x)\). Thus \(g_E=g_B\)
+off \(Z\). By completeness, \(g_E\) is measurable, and
+\[
+    \int_{\mathbb{R}^a}g_E\,dm_a
+    =\int_{\mathbb{R}^a}g_B\,dm_a
+    =m_{a+b}(B)=m_{a+b}(E). \qedhere
+\]
+\end{proof}
+
+\begin{example}
+Let \(T=\{(x,y)\in[0,1)^2:y<x\}\). For \(0\le x<1\), \(T_x=[0,x)\),
+and otherwise \(T_x=\emptyset\). Hence \(g_T(x)=x\chi_{[0,1)}(x)\).
+By Cavalieri's principle,
+\[
+    m_2(T)=\int_{\mathbb{R}}g_T\,dm_1=\int_0^1 x\,dx=\frac12,
+\]
+which agrees with the calculation by squares.
+\end{example}
+
+\begin{theorem}[Tonelli's theorem]
+Let \(f\ge0\) be measurable on \(\mathbb{R}^a\times\mathbb{R}^b\). Then
+\begin{align*}
+    \int_{\mathbb{R}^{a+b}}f\,dm_{a+b}
+    &=\int_{\mathbb{R}^a}
+      \left(\int_{\mathbb{R}^b}f(x,y)\,dm_b(y)\right)dm_a(x)\\
+    &=\int_{\mathbb{R}^b}
+      \left(\int_{\mathbb{R}^a}f(x,y)\,dm_a(x)\right)dm_b(y).
+\end{align*}
+The inner integrals may be assigned the value zero on the exceptional
+null sets where the sections are not measurable.
+\end{theorem}
+
+\begin{proof}
+By Cavalieri's principle, the assertion holds for \(\chi_E\), and hence
+by linearity for nonnegative simple functions. Choose nonnegative simple
+functions \(\varphi_k\uparrow f\). Outside a countable union of exceptional
+null sets, all sections \(\varphi_k(x,\cdot)\) are measurable and increase
+to \(f(x,\cdot)\). By MCT,
+\begin{align*}
+    &\int_{\mathbb{R}^a}
+      \left(\int_{\mathbb{R}^b}f(x,y)\,dm_b(y)\right)dm_a(x)\\
+    &\quad=\int_{\mathbb{R}^a}\lim_{k\to\infty}
+      \left(\int_{\mathbb{R}^b}\varphi_k(x,y)\,dm_b(y)\right)dm_a(x)\\
+    &\quad=\lim_{k\to\infty}\int_{\mathbb{R}^a}
+      \left(\int_{\mathbb{R}^b}\varphi_k(x,y)\,dm_b(y)\right)dm_a(x)\\
+    &\quad=\lim_{k\to\infty}\int_{\mathbb{R}^{a+b}}\varphi_k\,dm_{a+b}
+     =\int_{\mathbb{R}^{a+b}}f\,dm_{a+b}.
+\end{align*}
+Interchanging \(x\) and \(y\) gives the other equality.
+\end{proof}
+
+\begin{theorem}[Fubini's theorem]
+If \(f\) is measurable and
+\(\int_{\mathbb{R}^{a+b}}|f|\,dm_{a+b}<\infty\), then the sections
+\(f(x,\cdot)\) and \(f(\cdot,y)\) are integrable for a.e.\ \(x\) and
+a.e.\ \(y\), respectively. The equalities in Tonelli's theorem hold
+with finite values.
+\end{theorem}
+
+\begin{example}
+For \(0<x,y<1\), let \(f(x,y)=(x^2-y^2)/(x^2+y^2)^2\). Then
+\[
+    \int_0^1\left(\int_0^1 f(x,y)\,dy\right)dx
+    =\frac{\pi}{4}\ne-\frac{\pi}{4}
+    =\int_0^1\left(\int_0^1 f(x,y)\,dx\right)dy.
+\]
+To check the integrability hypothesis, consider \(0<y<x/2\).
+There \(x^2-y^2\ge 3x^2/4\) and \((x^2+y^2)^2\le25x^4/16\), so
+\(f(x,y)\ge12/(25x^2)\). By Tonelli's theorem,
+\begin{align*}
+    \int_{(0,1)^2}f^+\,dm_2
+    &=\int_0^1\left(\int_0^1 f^+(x,y)\,dy\right)dx\\
+    &\ge\int_0^1\left(\int_0^{x/2} f^+(x,y)\,dy\right)dx\\
+    &\ge\int_0^1\left(\int_0^{x/2}\frac{12}{25x^2}\,dy\right)dx
+     =\frac{6}{25}\int_0^1\frac{dx}{x}=\infty.
+\end{align*}
+Since \(f(y,x)=-f(x,y)\), we also have \(\int_{(0,1)^2}f^-\,dm_2=\infty\).
+Hence \(\int_{(0,1)^2}|f|\,dm_2=\infty\).
+\end{example}
+

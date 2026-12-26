@@ -1,0 +1,1282 @@
+\chapter{Lebesgue Integration}
+
+\section{Definition and Basic Properties}
+
+\subsection{Intuition}
+
+\noindent\textbf{Intuition:} Let $\mathbb{Q}= \{q_k\}_{k=1}^\infty$. Consider a sequence $\{f_n\}_{n=1}^\infty$ of functions given by
+\[
+f_n(x):= \begin{cases}
+    1&\text{,if }x=q_k \text{ for }1\leq k\leq n\\
+    0&\text{,otherwise}
+\end{cases}
+\]
+which is a step function, so it is Riemann integrable. But $\{f_n\}\to f$ pointwise on $[0,1]$ where $f$ denotes the Dirichlet function, which is \textit{not} Riemann integral on $[0,1]$.
+
+This shows a shortcoming of the Riemann integral, that is, a uniformly bounded sequence of Riemann integrable functions on a closed bounded interval may converge pointwise to a function that is \textit{not} Riemann integrable. We'll see that the Lebesgue integral does \textit{not} suffer from this shortcoming.
+
+\noindent\textbf{Method:} We define the Lebesgue integral in four steps:
+\begin{itemize}
+    \item for simple functions over a set of finite measure,
+    \item for bounded measurable functions over a measurable set of finite measure,
+    \item for nonnegative measurable functions, and
+    \item for general measurable functions.
+\end{itemize}
+
+\noindent\textbf{Convention:} From now on, unless explicitly mentioned otherwise, "integral" and "integration" means "Lebesgue integral" respectively "Lebesgue integration".
+
+\subsection{Simple Integration}
+
+\begin{definition}{Integrals of Simple Functions}\\
+Let $\psi$ be a simple function defined on a set $E$ of finite measure. We define the \textit{integral of $\psi$ over $E$} by
+\[
+\int_E \psi= \sum_{i=1}^n a_i\cdot m(E_i)
+\]
+where $\psi$ has the canonical representation $\psi= \sum_{i=1}^n a_i\cdot \chi_{E_i}$
+\end{definition}
+
+\begin{lemma}{Well-defined-ness of Integrals of Simple Functions Lemma}\\
+Let $\{E_i\}_{i=1}^n$ be a finite disjoint collection of measurable subsets of a set $E$ of finite measure and let $a_i\in \mathbb{R}$. If $\varphi= \sum_{i=1}^n a_i\cdot \chi_{E_i}$ on $E$, then
+\[
+\int_E\varphi= \sum_{i=1}^n a_i\cdot m(E_i)
+\]
+\end{lemma}
+
+
+\begin{proof}
+    Let $\{\lambda_j\}_{j=1}^m$ be the distinct values taken by $\varphi$ and $\forall 1\leq j\leq m$, define
+    \[
+    A_j:= \{x\in E\mid \varphi(x)=\lambda_j\}
+    \]
+    Then by def, we have:
+    \begin{equation*}
+        \int_E \varphi= \sum_{j=1}^m \lambda_j \cdot m(A_j) \tag{*}
+    \end{equation*}
+    $\forall 1\leq j\leq m$, define $I_j:= \{ i\in \{1,\cdots, n\} \mid a_i=\lambda_j\}$. Then $\{1,\cdots, n\}= \bigsqcup_{j=1}^m I_j$. By the Properties of Measurability Prop.3, we have: $\forall 1\leq j\leq m$,
+    \begin{equation*}
+        m(A_j)= \sum_{i\in I_j} m(E_i) \tag{**}
+    \end{equation*}
+    Hence,
+    \begin{align*}
+        \sum_{i=1}^n a_i\cdot m(E_i)= \sum_{j=1}^m (\sum_{i\in I_j} a_i\cdot m(E_i))= \sum_{j=1}^m \lambda_j (\sum_{i\in I_j} m(E_i)) \xlongequal{(**)} \sum_{j=1}^m \lambda_j \cdot m(A_j) \xlongequal{(*)} \int_E\varphi
+    \end{align*}
+\end{proof}
+
+\begin{proposition}{Linearity of Simple Integration Proposition}\\
+Let $\varphi$ and $\psi$ be simple functions defined on a set $E$ of finite measure. Then $\forall \alpha, \beta \in \mathbb{R}$,
+\[
+\int_E (\alpha \varphi+ \beta\psi)= \alpha \int_E \varphi+\beta \int_E \psi
+\]
+\end{proposition}
+
+\begin{proof}
+    By the def of simple functions, we may choose a finite disjoint collection $\{E_i\}_{i=1}^n$ of measurable subsets of $E$, s.t.: $E=\bigsqcup_{i=1}^n E_i$ and $\varphi,\psi$ are constant on each $E_i$. By the Well-defined-ness of Integrals of Simple Functions Lemma,
+    \[
+    \int_E\varphi= \sum_{i=1}^n a_i \cdot m(E_i) \text{ and } \int_E\psi =\sum_{i=1}^n b_i\cdot m(E_i)
+    \]
+    Note that $\alpha\varphi+\beta\psi$ takes the constant value $\alpha a_i+ \beta b_i$ on $E_i$. Hence, again by the Well-defined-ness of Integrals of Simple Functions Lemma,
+    \[
+    \int_E (\alpha \varphi+\beta \psi)= \sum_{i=1}^n (\alpha a_i+\beta b_i) \cdot m(E_i)= \alpha \sum_{i=1}^n a_i\cdot m(E_i)+ \beta\sum_{i=1}^n b_i\cdot m(E_i) =\alpha \int_E \varphi +\beta\int_E \psi
+    \]
+\end{proof}
+
+\noindent\textbf{Remark:} Note that by linearity,
+\[
+\int_E (\sum_{i=1}^n a_i\cdot \chi_{E_i})= \sum_{i=1}^n a_i(\int_E\chi_{E_i})= \sum_{i=1}^n a_i\cdot m(E_i)
+\]
+In this process, it was not used the condition that $E_i\cap E_j=\emptyset$ at all. Hence, the restriction in the statement of the Well-defined-ness of Integrals of Simple Functions Lemma that the collection $\{E_i\}_{i=1}^n$ be disjoint is unnecessary.
+
+\begin{proposition}{Monotonicity of Simple Integration Proposition}\\
+Let $\varphi$ and $\psi$ be simple functions defined on a set $E$ of finite measure. If $\varphi\leq \psi$ on $E$, then
+\[
+\int_E\varphi\leq \int_E\psi
+\]
+\end{proposition}
+
+
+\begin{proof}
+    Define $\eta:= \psi-\varphi$ on $E$. Since
+    \[
+    \int_E\eta := \sum_{i=1}^n a_i^\eta \cdot m(E_i):= \sum_{i=1}^n (a_i^\psi- a_i^\varphi) \cdot m(E_i)\geq 0
+    \]
+    then by linearity,
+    \[
+    \int_E\psi- \int_E\varphi=\int_E(\psi-\varphi)= \int_E\eta \geq 0
+    \]
+\end{proof}
+
+\subsection{Bounded Integration}
+
+\begin{definition}{Lower and Upper Lebesgue Integrals}\\
+Let $f$ be a real-valued function defined on a set $E$ of finite measure. We define the \textit{lower} and \textit{upper Lebesgue integral}, respectively, of $f$ over $E$ to be 
+\[
+\underline{\int}_Ef:=\sup\{ \int_E \varphi\mid \varphi \text{ simple and }\varphi\leq f\text{ on }E\} \text{ and } \overline{\int}_Ef:=\inf\{ \int_E\psi \mid \psi \text{ simple and } f\leq \psi \text{ on }E\}
+\]
+\end{definition}
+
+\begin{definition}{Integrals of Bounded Measurable Functions}\\
+Let $f$ be a bounded function on a bounded function on a domain $E$ of finite measure.
+\begin{itemize}
+    \item $f$ is said to be (\textit{Lebesgue}) \textit{integrable over $E$} if its upper and lower Lebesgue integrals over $E$ are equal.
+    \item If $f$ is Lebesgue integrable, then the \textit{integral of $f$ over $E$} is defined to be the common value of the upper and lower Lebesgue integrals, denoted as $\int_Ef$.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}{Riemann-Lebesgue Consistency of Bounded Functions Theorem}\\
+Let $f$ be a bounded function defined on the closed bounded interval $I:=[a,b]$. If $f$ is Riemann integrable over $[a,b]$, then it is Lebesgue integrable over $[a,b]$ and the two integrals are equal.
+\end{theorem}
+
+\begin{proof}
+    Since each step function is a simple function, then
+    \begin{align*}
+        \sup \{(R)\int_I \varphi \mid \varphi \text{ step, }\varphi\leq f\} &\leq \sup\{ \int_I\varphi \mid \varphi \text{ simple, }\varphi\leq f\} \leq \inf \{\int_I \psi \mid \psi \text{ simple, }f\leq \psi\}\\
+        &\leq \inf\{ (R) \int_I \psi \mid \psi \text{ step, }f\leq \psi\}
+    \end{align*}
+    By the Riemann integrability of $f$, the leftmost end and the rightmost end are equal. Moreover, by def,
+    \[
+    (R)\int_If =\int_If
+    \]
+\end{proof}
+
+\noindent\textbf{Remark:} The converse may fail: Let $f$ be the Dirichlet function on $[0,1]$. Then
+\[
+\int_{[0,1]} f=\int_{[0,1]}1\cdot \chi_{\mathbb{Q}\cap [0,1]}=0
+\]
+
+\begin{theorem}{Integrability of Bounded Measurable Functions Theorem}\\
+A bounded measurable function $f$ on a measurable set $E$ of finite measure is (Lebesgue) integrable iff $f$ is measurable.
+\end{theorem}
+
+\begin{proof}
+    \begin{itemize}
+        \item ($\Leftarrow$): By the Simple Approximation Lemma, $\exists$ simple functions $\varphi_n$ and $\psi_n$ defined on $E$, s.t.: on $E$,
+    \[
+    \varphi_n \leq f\leq \psi_n \text{ and } 0\leq \psi_n-\varphi_n\leq 1/n
+    \]
+    By the linearity and monotonicity of simple integration,
+    \[
+    0\overset{\text{mono.}}{\leq} \int_E \psi_n- \int_E\varphi_n \overset{\text{l.}}{=} \int_E(\psi_n-\varphi_n) \leq \frac{1}{n} \cdot m(E)
+    \]
+    Hence,
+    \begin{align*}
+        0\leq \inf\{ \int_E\psi\mid \psi\text{ simple, }f\leq \psi\}- \sup\{ \int_E\varphi\mid \varphi \text{ simple, } \varphi\leq f\} \leq \int_E\psi_n-\int_E\varphi_n \leq \frac{1}{n} \cdot m(E)
+    \end{align*}
+        \item ($\Rightarrow$) will be proved later.
+    \end{itemize}
+\end{proof}
+
+\begin{theorem}{Linearity and Monotonicity of Bounded Integration Theorem}\\
+Let $f$ and $g$ be bounded measurable functions on a set $E$ of finite measure.
+\begin{enumerate}
+    \item $\forall \alpha,\beta\in \mathbb{R}$, $\int_E(\alpha f+\beta g)= \alpha \int_Ef +\beta\int_Eg$.
+    \item If $f\leq g$ on $E$, then $\int_Ef\leq \int_Eg$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    \begin{enumerate}
+        \item Since a linear combination of measurable bounded functions is bounded and measurable, then by the Integrability of Bounded Measurable Functions Thm, $\alpha f+\beta g$ is integrable over $E$.
+
+        For the case of $\beta=0$, if $\alpha=0$, then we're trivially done. If $\alpha\neq 0$, then $\psi$ is a simple function iff $\alpha \psi$ is a simple function. Hence, if $\alpha >0$, then
+        \begin{align*}
+            \int_E \alpha f&= \inf\{ \int_E\psi\mid \psi \text{ simple, } \alpha f\leq \psi\}= \inf\{ \int_E\psi\mid \psi \text{ simple, }\varphi/\alpha\leq f\}\\
+            &= \alpha\cdot \inf\{ \int_E\psi/\alpha \mid \psi/\alpha \text{ simple, } f\leq \psi/\alpha\} =\alpha\int_Ef
+        \end{align*}
+        and if $\alpha>0$, then
+        \begin{align*}
+            \int_E \alpha f&= \inf\{ \int_E\psi\mid \psi \text{ simple, }  \alpha f \leq \varphi\}= \alpha\cdot \sup\{ \int_E\psi/\alpha \mid \psi/\alpha \text{ simple, } \psi/\alpha \leq f\} =\alpha\int_Ef
+        \end{align*}
+        Then it suffices to prove the case of $\alpha=\beta=1$. Let $\psi_1$ and $\psi_2$ be simple functions on $E$, s.t.: $f\leq \psi_1$ and $g\leq \psi_2$ on $E$. Then $\psi_1+\psi_2$ is a simple function on $E$, s.t.: $f+g\leq \psi_1+\psi_2$ on $E$. Hence,
+        \[
+        \int_E(f+g)= \inf\{ \int_E\psi\mid \psi \text{simple, }f+g\leq \psi\} \leq \int_E(\psi_1+\psi_2)= \int_E\psi_1+\int_E\psi_2 \xrightarrow{\inf} \int_Ef+\int_Eg
+        \]
+        Similarly, we have $\int_E(f+g) \geq \int_Ef+\int_Eg$. Therefore, we're done.
+
+        \item Define $h:= g-f\geq0$ on $E$. By $1$,
+        \[
+        \int_Eg-\int_Ef\overset{1}{=} \int_E(g-f)= \int_Eh= \sup\{\int_E\varphi\mid \varphi \text{ simple, }f\leq \psi/\alpha\} \geq \int_E0=0
+        \]
+    \end{enumerate}
+\end{proof}
+
+\begin{corollary}{1 of Linearity and Monotonicity of Bounded Integration Theorem}\\
+Let $f$ be a bounded measurable function on set $E$ of finite measure. If $A$ and $B$ are disjoint measurable subsets of $E$, then
+\[
+\int_{A\sqcup B} f=\int_Af+\int_Bf
+\]
+\end{corollary}
+
+\begin{proof}
+    By the def of characteristics functions, $f\cdot \chi_A$ and $f\cdot \chi_B$ are bounded measurable functions on $E$, so they are integrable. Since $A$ and $B$ are disjoint, then
+    \[
+    f\cdot \chi_{A\sqcup B}= f\cdot \chi_A+f\cdot \chi_B
+    \]
+    Hence,
+    \[
+    \int_{A\sqcup B}f=\int_Ef\cdot \chi_{A\sqcup B}= \int_Ef\cdot \chi_A +\int_Ef \cdot \chi_B= \int_Af+\int_Bf
+    \]
+\end{proof}
+
+\begin{corollary}{2 of Linearity and Measurability of Bounded Integration Theorem}\\
+Let $f$ be a bounded measurable function on a set $E$ of finite measure. Then
+\[
+|\int_Ef|\leq \int_E|f|
+\]
+\end{corollary}
+
+\begin{proof}
+    The function $|f|$ is bounded and measurable, so it is integrable. Since $-|f|\leq f\leq |f|$ on $E$, then
+    \[
+    -\int_E|f| =\int_E(-|f|) \leq \int_Ef\leq \int_E |f|
+    \]
+\end{proof}
+
+
+\begin{lemma}{Uniform Convergence and Bounded Integration Lemma}\\
+Let $\{f_n\}_{n=1}^\infty$ be a sequence of bounded measurable functions on a set $E$ of finite measure. If $\{f_n\}\to f$ uniformly on $E$, then
+\[
+\lim_{n\to \infty} \int_Ef_n= \int_Ef
+\]
+\end{lemma}
+
+\begin{proof}
+    Since the convergence is uniform and each $f_n$ is bounded, then the limit function $f$ is bounded. Since the convergence is uniform (hence pointwise) and each $f_n$ is measurable, then the limit function $f$ is measurable. Hence, $f$ is integrable.
+
+    $\forall \epsilon>0,\exists$ index $N$, s.t.: 
+    \begin{align*}
+        |f-f_n|<\epsilon/m(E) \text{ on }E,\forall n\geq N \tag{*}
+    \end{align*}
+    By the Linearity and Monotonicity of Bounded Integration Thm and its coro.2, we have: $\forall n\geq N$,
+    \[
+    |\int_Ef-\int_Ef_n| \xlongequal{\text{l.}} |\int_E(f-f_n)| \overset{\text{coro.2}}{\leq} \int_{E} |f-f_n| \overset{(*)}{<} (\epsilon/m(E)) \cdot m(E)=\epsilon
+    \]
+\end{proof}
+
+\noindent\textbf{Remark:} \begin{itemize}
+    \item We summarize the basic properties of the bounded integration: Let $f$ and $g$ be bounded measurable functions on measurable $E$ with $m(E)< \infty$.
+    \begin{enumerate}
+        \item \textit{Linearity:} $\alpha f+\beta g$ is measurable on $E$ and $\int_E (\alpha f+\beta g)= \alpha \int_E f+ \beta\int _Eg$.
+        \item \textit{Monotonicity:} $f\leq g \Rightarrow \int_Ef \leq \int_Eg$.
+        \item $A,B\subseteq E$ are measurable and disjoint $\Rightarrow \int_{A\cup B}f= \int_Af+\int_Bf$.
+        \item \textit{Triangle inequality:} $|\int_Ef|\leq \int_E|f|$.
+        \item If $\{ f_n\}_{n=1}^\infty$ is a sequence of bounded measurable functions on $E$, and $f_n \to f$ uniformly, then $\int_E f_n\to \int_Ef$.
+    \end{enumerate}
+    \item How about pointwise convergence?
+
+$\forall n\in \mathbb{N}_+$, define $f_n$ on $[0,1]$ by
+\[
+f_n(x):= \begin{cases}
+    n^2x &\text{,if }x\in [0,1/n]\\
+    -n^2x+2n &\text{,if }x\in [1/n,2/n]\\
+    0&\text{,otherwise}
+\end{cases}
+\]
+
+Then $\int_{[0,1]}f_n=1,\forall n$ and $\{f_n\}\to f\equiv 0$ pointwise on $[0,1]$. Hence, $\lim_{n\to \infty}\int_{[0,1]}f_n\neq \int_{[0,1]}f$.
+
+However, we can fix it by restricting $f_n$:
+\end{itemize}
+
+
+
+\begin{theorem}{Bounded Convergence Theorem}\\
+Let $\{f_n\}_{n=1}^\infty$ be a sequence of measurable functions on a set $E$ of finite measure. Suppose $\{f_n\}_{n=1}^\infty$ is uniformly poinwise bounded on $E$, that is, $\exists M\geq 0$, s.t.: $\forall n, |f_n|\leq M$ on $E$. If $\{f_n\} \to f$ pointwise on $E$, then
+\[
+\lim_{n\to\infty} \int_Ef_n= \int_Ef
+\]
+\end{theorem}
+
+\begin{proof}
+    Since the convergence is pointwise and each $f_n$ is measurable. Since it's clear that $|f|\leq M$ on $E$, then $f$ is integrable.
+
+    Let $A\subseteq E$ be any measurable subset. $\forall n$,
+    \[
+    \int_Ef_n-\int_Ef= \int_E(f_n-f)= \int_A(f_n-f)+\int_{E\setminus A} (f_n-f) =\int_A(f_n-f)+ \int_{E\setminus A}(-f)
+    \]
+    Hence, by the coro.2 of Linearity and Monotonicity of Bounded Integration,
+    \begin{equation*}
+        |\int_Ef_n-\int_Ef|\leq \int_A|f_n-f|+ 2M\cdot m(E\setminus A) \tag{*}
+    \end{equation*}
+    $\forall \epsilon>0$, since $m(E)<\infty$ and $f$ is real-valued, then we can apply the Egoroff's Thm to get: $\exists$ measurable $A\subseteq E$, s.t.: $\{f_n\}\to f$ uniformly on $A$ and $m(E\setminus A)<\epsilon/4M$. Hence, by the Uniform Convergence and Bounded Integration Lemma, $\exists$ index $N$, s.t.: $\forall n\geq N$,
+    \begin{equation*}
+        |f_n-f|<\frac{\epsilon}{2\cdot m(E)} \text{ on }A \tag{**}
+    \end{equation*}
+    Therefore, $\forall n\geq N$,
+    \[
+    |\int_Ef_n-\int_Ef| \overset{(*)(**)}{\leq} \frac{\epsilon}{2\cdot m(E)} \cdot m(A)+ 2M\cdot m(E\setminus A) \leq \frac{\epsilon}{2} +2M\cdot \frac{\epsilon}{4M}=\epsilon
+    \]
+\end{proof}
+
+
+\subsection{Nonnegative Integration}
+
+\begin{definition}{Integrals of Bounded Functions over Infinite Measure Domain}\\
+Let $f$ be a bounded measurable function on a set $E$ of infinite measure, such that $f$ has finite support, i.e.: $f$ vanishes outside a set of finite measure, or more precisely, $\exists E_0 \subseteq E$, s.t.: $m(E_0)<\infty$ and $f\equiv 0$ on $E\setminus E_0$. We define the \textit{integral of $f$ over $E$} by
+\[
+\int_Ef := \int_{E_0}f
+\]
+\end{definition}
+
+\begin{proposition}{Well-defined-ness of Integrals of Bounded Functions over Infinite Measure Domain Proposition}\\
+Let $f$ be a bounded measurable function on a set $E$ of infinite measure. If $\exists E_1,E_2 \subseteq E$, s.t.: $m(E_i)<\infty$ and $f\equiv0$ on $E\setminus E_i,\forall i=1,2$.
+\end{proposition}
+
+\begin{proof}
+    Define $E_0:= E_1\cup E_2$, with finite measure. Then by the coro.1 of Linearity and Monotonicity of Bounded Integration Thm,
+    \[
+    \int_{E_0}f\xlongequal{1} \int_{E_1}f+ \int_{E_0\setminus E_1}f= \int_{E_1}f+ 0=\int _{E_1}f
+    \]
+    Similarly, $\int_{E_0}f=\int_{E_2}f$. Hence, we're done.
+\end{proof}
+
+\begin{definition}{Integrals of Nonnegative Functions}\\
+Let $f$ be a nonnegative function on $E$. We define the \textit{integral of $f$ over $E$} by
+\begin{align*}
+    \int_Ef:= \sup\{ \int_Eh\mid h \text{ bounded, measurable, having finte support, and } 0\leq h\leq f \text{ on }E\}
+\end{align*}
+\end{definition}
+
+\begin{proposition}{Well-defined-ness of Integrals of Nonnegative Functions Proposition}\\
+Let $f$ be a nonnegative function on $E$. There is a bounded measurable function $h$ that vanishes outside a set of finite measure and is such that $0\leq h\leq f$ on $E$.
+\end{proposition}
+
+\begin{proof}
+    Fix $n\in \mathbb{N}_+$. Define $h:=\min\{ f,n\} \cdot \chi_{E\cap [-n,n]}$, which can be checked that $h$ is the desired function.
+\end{proof}
+
+\begin{theorem}{Chebychev's Inequality}\\
+Let $f$ be a nonnegative measurable function on $E$. Then $\forall \lambda>0$,
+\[
+m(\{x\in E\mid f(x)\geq \lambda\}) \leq \frac{1}{\lambda} \cdot \int_Ef
+\]
+\end{theorem}
+
+\begin{proof}
+    Denote $E_\lambda:= \{x\in E\mid f(x)\geq \lambda\}$. We first suppose $m(E_\lambda)=\infty,\forall n\in \mathbb{N}_+$, define
+    \[
+    E_{\lambda,n} := E_\lambda \cap [-n,n] \text{ and }\psi_n:= \lambda \cdot \chi_{E_{\lambda,n}}
+    \]
+    Then $\psi_n$ is bounded measurable function vanishing outside $E_{\lambda,n}$ of finite measure, with the properties:
+    \[
+    \lambda \cdot m(E_{\lambda,n})= \int_E\psi_n \text{ and } 0\leq \psi_n\leq f \text{ on }E,\forall n
+    \]
+    By the Continuity of Lebesgue Measure Thm.1 and by the def of integrals of functions nonnegative functions,
+    \[
+    \infty =\lambda \cdot m(E_\lambda)= \lambda \cdot m(\bigcup_{n=1}^\infty E_{\lambda,n}) \xlongequal{1} \lambda \cdot \lim_{n\to \infty} m(E_{\lambda, n})= \lim_{n\to \infty} \int_E \psi_n\overset{\text{def}}{\leq} \int_Ef
+    \]
+    Hence, $m(E_\lambda)= \frac{1}{\lambda} \cdot \int_Ef=\infty$.
+
+    For the case of $m(E_\lambda)<\infty$, define $h:= \lambda \cdot \chi_{E_\lambda}$, which is bounded and measurable, vanishes outside $E_\lambda$ of finite measure, and is such that $0\leq h\leq f$ on $E$. Hence, by def,
+    \[
+    \lambda \cdot m(E_\lambda)= \int_Eh\overset{\text{def}}{\leq}  \int_Ef
+    \]
+\end{proof}
+
+\begin{corollary}{of Chebychev's Inequality}\\
+Let $f$ be a nonnegative measurable function on $E$. Then $\int_Ef=0$ iff $f=0$ a.e. on $E$.
+\end{corollary}
+
+\begin{proof}
+    \begin{itemize}
+        \item ($\Rightarrow$): $\forall n$, by Chebychev's Inequality, we have:
+        \[
+        m(\{ x\in E\mid f(x)\geq 1/n\})=0
+        \]
+        Hence, by the Extension of Length Function Thm,
+        \[
+        m(\{x\in E\mid f(x)>0\})=m(\bigcup_{n=1}^\infty \{x\in E\mid f(x)\geq 1/n\}) \xlongequal{\text{Thm}} \sum_{n=}^\infty m(\{ x\in E\mid f(x)\geq 1/n\})=0
+        \]
+
+        \item ($\Leftarrow$): Let $\varphi$ be a simple function and $h$ a bounded measurable function vanishing outside a set of finite measure, such that $0\leq \varphi\leq h\leq f$ on $E$. Then $\varphi=0$ a.e. on $E$ and hence $\int_E\varphi=0$. Then by def $\int_Eh=0$. Therefore, by def, $\int_Ef=0$.
+    \end{itemize}
+\end{proof}
+
+\begin{theorem}{Linearity and Monotonicity of Nonnegative Integration Theorem}\\
+Let $f$ and $g$ be nonnegative measurable functions on $E$.
+\begin{enumerate}
+    \item $\forall \alpha,\beta>0, \int_E(\alpha f+\beta g)= \alpha\int _Ef+ \beta\int_Eg$.
+    \item If $f\leq g$ on $E$, then $\int_Ef\leq \int_Eg$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    \begin{enumerate}
+        \item Note that $0\leq h\leq f$ on $E$ iff $0\leq \alpha h\leq \alpha f$ on $E$. Hence, by def and the linearity of bounded integration, $\int_E\alpha f=\alpha\int_Ef$. Thus, it suffices to prove the case of $\alpha=\beta=1$. Let $h$ and $k$ be bounded measurable functions vanishing outside a set of finite measure, s.t.: $0\leq h\leq f$ and $0\leq k\leq g$ on $E$. Then $0\leq h+k\leq f+g$ on $E$ and $h+k$ is also a bounded measurable function vanishing outside a set of finite measure. Hence, by def and the linearity of bounded integration,
+        \[
+        \int_Eh+ \int_Ek \xlongequal{\text{l.}} \int_E(h+k) \overset{\text{def}}{\leq} \int_E (f+g)
+        \]
+        Therefore, $\int_Ef+\int_Eg \leq \int_E(f+g)$. For the reverse inequality, let $l$ be a bounded measurable function vanishing outside a set of finite measure such that $0\leq l\leq f+g$ on $E$. Then we define the functions $h$ and $k$ on $E$ by
+        \[
+        h:= \min\{f,l\} \text{ and }k:= l-h
+        \]
+        $\forall x\in E$, if $l(x)\leq f(x)$, then $k(x)=0\leq g(x)$, and if $f(x)<l(x)$, then $k(x)=l(x)- f(x)\leq g(x)$, by the choice of $l$. Hence, $0\leq h\leq f$ and $0\leq k\leq g$ on $E$. Moreover, $h$ and $k$ are bounded measurable, vanish outside a set of finite measure, and are such that $l=h+k$ on $E$. Therefore, by def and the linearity of bounded integration,
+        \[
+        \int_El \xlongequal{\text{l.}} \int_Eh +\int_Ek \overset{\text{def}}{\leq} \int_Ef+\int_Eg
+        \]
+        which by def implies that $\int_E(f+g)\leq \int_Ef+\int_E g$.
+
+        \item Let $h$ be a bounded measurable function vanishing a set of finite measure such that $0\leq h\leq f\leq g$ on $E$. Then by def,
+        \[
+        \int_Ef\leq \int_Eg
+        \]
+        Therefore, we're done.
+    \end{enumerate}
+\end{proof}
+
+\begin{theorem}{Additivity over Domains of Nonnegative Integration Theorem}\\
+Let $f$ be a nonnegative measurable function on $E$. If $A$ and $B$ are disjoint measurable subsets of $E$, then
+\[
+\int_{A\sqcup B}f=\int_Af+\int_Bf
+\]
+In particular, if $E_0$ is a subset of $E$ having zero measure, then
+\[
+\int_Ef=\int_{E\setminus E_0}f
+\]
+\end{theorem}
+
+\begin{proof}
+    By the linearity of nonnegative integration,
+    \[
+    \int_{A\sqcup B}f=\int_Ef\cdot \chi_{A\sqcup B}= \int_Ef\cdot (\chi_A+\chi_B) \xlongequal{\text{l.}} \int_Ef \cdot \chi_A+ \int_Ef\cdot \chi_B= \int_Af +\int_Bf
+    \]
+    For the particular part, by the coro of Chebychev's inequality, $\int_{E_0}f =0$. Then we're done.
+\end{proof}
+
+\begin{lemma}{Fatou's Lemma}\\
+Let $\{f_n\}_{n=1}^\infty$ be a sequence of nonnegative measurable functions on $E$. If $\{ f_n\}\to f$ pointwise a.e. on $E$, then 
+\[
+\int_Ef \leq \liminf_{n\to \infty} \int_Ef_n
+\]
+\end{lemma}
+
+\begin{proof}
+    By the particular part of the Additivity over Domains of Nonnegative Integration Thm, we may assume the point wise convergence is on all of $E$. Since each of $f_n$ is nonnegative and measurable, then so is $f$. Let $h$ be a bounded measurable function vanishing outside a set of finite measure such that $0\leq h\leq f$ on $E$. Consider $M\geq 0$, s.t.: $|h|\leq M$ on $E$. Define
+    \[
+    E_0:= \{x\in E\mid h(x)\neq 0\}
+    \]
+    By the choice of $h$, $m(E_0) <\infty$. $\forall n\in \mathbb{N}_+$, define a function $h_n$ on $E$ by
+    \[
+    h_n:=\min\{ h,f_n\} \text{ on }E
+    \]
+    By the Operations on Measurable Functions Thm, $h$ is measurable. Moreover, $h_n$ satisfies the properties: $0\leq h_n\leq M$ on $E_0$ and $h_n\equiv 0$ on $E\setminus E_0$. $\forall x\in E$, since $\{ f_n(x)\} \to f(x)$, then $\{ h_n(x)\} \to \min\{ h(x),f(x)\}$. Since $h\leq f$, then $\{h_n\} \to h$ pointwise on $E$. Hence, by the Bounded Convergence Thm,
+    \[
+    \lim_{n\to \infty} \int_Eh_n= \lim_{n\to \infty}\int_{E_0} h_n \xlongequal{\text{Thm}} \int_Eh
+    \]
+    Since $h_n \leq f_n,\forall n$, then
+    \[
+    \int_Eh=\lim_{n\to\infty} \int_E h_n\leq \liminf_{n\to \infty} \int_Ef_n
+    \]
+\end{proof}
+
+\noindent\textbf{Remark:} Following the assumption of the Bounded Convergence Thm, we give an equivalent version of Fatou's Lemma:
+
+\begin{proposition}{Equivalent Proposition of Fatou's Lemma}\\
+The followings are equivalent:
+\begin{enumerate}
+    \item The Fatou's Lemma holds.
+    \item For any sequence $\{f_n\}_{n=1}^\infty$ of nonnegative measurabl functions that converges to $f$ pointwise on $E$, if there is $M\geq 0$ such that $\int_Ef_n\leq M,\forall n$, then $\int_Ef\leq M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    \begin{itemize}
+        \item ($1\Rightarrow2$): Obvious.
+        \item ($2\Rightarrow1$): Consider the function $g_n:= \inf_{k\geq n} f_k$, which is nonnegative and measurable and is such that $g_n\leq f_k,\forall k\geq n$, and that
+        \begin{equation*}
+            g_n\nearrow \liminf_{k\to \infty} f_k=\lim_{k\to \infty} f_k=f \tag{*}
+        \end{equation*}
+        By the monotonicity of nonnegative integration, $\int_E g_n\leq \int_Ef_k, \forall k\geq n$. Hence,
+        \[
+        \int_Eg_n\leq \inf_{k\geq n} \int_Ef_k
+        \]
+        Define $M:= \liminf_{k\to \infty} \int_Ef_k$. Then $\forall n, \int_Eg_n \leq M$. Hence, by $2$, 
+        \[
+        \int_Ef \xlongequal{(*)}\int_E (\lim_{n\to \infty} g_n) \leq M
+        \]
+    \end{itemize}
+\end{proof}
+
+\noindent\textbf{Example:} \begin{itemize}
+    \item Let $E=(0,1]$. $\forall n\in \mathbb{N}_+$, define $f_n:= n\cdot \chi_{(0,1/n)}$. Then $\{f_n\}\to f\equiv0$ pointwise on $E$.
+    \[
+    \int_Ef=0<1=\liminf_{n\to \infty} \int_Ef_n
+    \]
+    \item Let $E=\mathbb{R}$. $\forall n\in \mathbb{N}_+$, define $g_n:= \chi_{(n,n+1)}$. Then $\{g_n\}\to g\equiv0$ pointwise on $E$.
+    \[
+    \int_Eg=0<1\liminf_{n\to \infty} \int_Eg_n
+    \]
+\end{itemize}
+The above two examples show that the inequality in Fatou's Lemma may be strict, while the inequality in Fatou's Lemma is an equality if the sequence $\{f_n\}_{n=1}^\infty$ is increasing:
+
+\begin{theorem}{Monotone Convergence Theorem}\\
+Let $\{f_n\}_{n=1}^\infty$ be an increasing sequence of nonnegative measurable functions on $E$. If $\{f_n\} \to f$ pointwise a.e. on $E$, then
+\[
+\int_E f= \lim_{n\to \infty} \int_E f_n
+\]
+\end{theorem}
+
+\begin{proof}
+    By the Fatou's Lemma, $\int_Ef \leq \liminf_{n\to \infty} \int_Ef_n$. Since $f_n\leq f$ a.e. on $E,\forall n$, then by the monotonicity of nonnegative integration and the particular part of Additivity over Domains of Nonnegative Integration Thm, $\int_Ef_n \leq \int_Ef,\forall n$. Therefore,
+    \[
+    \limsup_{n\to \infty} \int_Ef_n\leq \int_Ef
+    \]
+\end{proof}
+
+\noindent\textbf{Remark:} Monotone Convergence Thm may fail for decreasing sequences of functions: Let $E= [0,\infty)$ and define $f_n:= \chi_{[n,\infty)}$. Then $f\equiv0$. But
+\[
+\int_Ef=0\neq \infty =\lim_{n\to \infty} \infty= \lim_{n\to \infty}\int_Ef_n
+\]
+
+\begin{corollary}{1 of Monotone Convergence Theorem}\\
+Let $\{u_n\}_{n=1}^\infty$ be a sequence of nonnegative measurable functions on $E$. If $f=\sum_{n=1}^\infty u_n$ pointwise a.e. on $E$, then
+\[
+\int_Ef=\sum_{n=1}^\infty \int_E u_n
+\]
+\end{corollary}
+
+\begin{proof}
+    It's immediately from applying the Monotone Convergence Thm with $f_n:= \sum_{k=1}^n u_k$ and the linearity of nonnegative integration.
+\end{proof}
+
+\begin{corollary}{2 of Monotone Convergence Theorem: Generalization of Fatou's Theorem}\\
+If $\{f_n\}_{n=1}^\infty$ is a sequence of nonnegative measurable functions on $E$, then
+\[
+\int_E \liminf_{n\to \infty} f_n \leq \liminf_{n\to \infty} \int_Ef_n
+\]
+\end{corollary}
+
+\begin{proof}
+    Define $g_n:= \inf_{k\geq n}f_n$. Then
+    \[
+    g_n\nearrow \liminf_{k\to \infty} f_k
+    \]
+    Hence, by Monotone Convergence Thm, $\lim_{n\to \infty} \int_Eg_n= \int_E\liminf_{k\to \infty} f_k$. Since $g_n \leq f_n$ on $E$, then by monotonicity of nonnegative integration=, we're done.
+\end{proof}
+
+
+\begin{definition}{Integrable Nonnegative Measurable Functions}\\
+A nonnegative measurable function $f$ on a measurable set $E$ is said to be \textit{integrable} over $E$ if $\int_Ef <\infty$.
+\end{definition}
+
+
+\begin{proposition}{Finiteness of Integrable Nonnegative Measurable Functions Proposition}\\
+Let the nonnegative function $f$ be integrable over $E$. Then $f$ is finite a.e. on $E$.
+\end{proposition}
+
+\begin{proof}
+    $\forall n\in \mathbb{N}_+$, the Chebychev's Inequality and the Monotonicity of Outer Measure Prop imply that
+    \[
+    m(\{x\in E\mid f(x)=\infty\})\leq m(\{x\in E\mid f(x)\geq n\}) \leq \frac{1}{n} \cdot \int_Ef
+    \]
+    Since $\int_Ef<\infty$, then $m(\{ x\in E\mid f(x)=\infty\})=0$.
+\end{proof}
+
+\begin{proposition}{Simple Approximation for Integrable Nonnegative Functions Proposition}\\
+Let the function $f$ be integrable and nonnegative on $E$ and let $\epsilon>0$. There is a simple function $\eta$ on $E$ that vanishes outside a set finite measure, $0\leq \eta\leq f$ on $E$ and that
+\[
+\int_E|f-\eta|<\epsilon
+\]
+\end{proposition}
+
+\begin{proof}
+    By the def of integrals of nonnegative functions, $\exists$ bounded measurable function $g$, s.t.: $g$ vanishes outside a set of finite measure and that 
+    \begin{equation*}
+        \int_Ef- \int_Eg<\epsilon/2 \tag{*}
+    \end{equation*}
+    Then by the def of integrals of bounded functions, $\exists$ simple $\eta$, s.t.: $\eta$ vanishes outside the set same as $g$, $0\leq \eta \leq g$ on $E$ and that 
+    \begin{equation*}
+        \int_Eg-\int_E\eta <\epsilon/2 \tag{**}
+    \end{equation*}
+    Hence, since $0\leq \eta\leq g\leq f$, then by linearity,
+    \[
+    \int_E |f-\eta|= \int_E(f-\eta) \xlongequal{\text{l.}} \int_Ef- \int_E\eta = \int_Ef-\int_Eg +\int_E g-\int_E\eta<\epsilon
+    \]
+\end{proof}
+
+\begin{lemma}{Beppo Levi's Lemma}\\
+Let $\{f_n\}_{n=1}^\infty$ be an increasing sequence of nonnegative measurable functions on $E$. If the sequence of $\{ \int_Ef_n\}_{n=1}^\infty$ integrals is bounded, then $\{f_n\}_{n=1}^\infty$ converges pointwise on $E$ to a measurable function $f$ that is finite a.e. on $E$ and
+\[
+\lim_{n\to \infty} \int_Ef_n= \int_Ef<\infty
+\]
+\end{lemma}
+
+\begin{proof}
+    Define the extended real-valued nonnegative function $f$ on $E$ by
+    \[
+    f(x):= \lim_{n\to \infty} f_n(x),\forall x\in E
+    \]
+    By the Monotone Convergence Thm, $\{\int_Ef_n\}\to \int_Ef$. Since $\{\int_Ef _n\}$ is bounded, then $\int_Ef<\infty$. Hence, by the Finiteness of Integrable Nonnegative Measure Functions Prop, we're done.
+\end{proof}
+
+\subsection{General Lebesgue Integrals}
+
+\definition{Integrals of General Measurable Functions}\\
+A measurable function $f$ on $E$ is said to be \textit{integrable} over $E$ if $|f|$ is integrable over $E$, i.e.: $\int_E|f| < \infty$. When this is so, we define the \textit{integral} of $f$ over $E$ by
+\[
+\int_E f := \int_E f^+ - \int_E f^-.
+\]
+
+
+\begin{proposition}
+\textit{Well-defined-ness of General Lebesgue Integrals}. Let $f$ be a measurable function on $E$. Then $f^+$ and $f^-$ are integrable over $E$ iff $|f|$ is integrable over $E$.
+\end{proposition}
+
+\begin{proof}
+($\Leftarrow$): It's immediately from the fact that $|f| = f^+ + f^-$ and the linearity of nonnegative integration.
+
+\noindent ($\Rightarrow$): Since $0\le f^+\le|f|$ and $0\le f^-\le|f|$, then by the monotonicity of nonnegative integration, so we're done.
+\end{proof}
+
+\begin{theorem}
+\textit{Integral Comparison Test}. Let $f$ be a measurable function on $E$. Suppose that there is a nonnegative function $g$ that is integrable over $E$ and dominates $f$ in the sense that $|f|\le g$ on $E$. Then $f$ is integrable over $E$, and
+\[
+\Big|\int_E f\Big| \leq \int_E|f|.
+\]
+\end{theorem}
+
+\begin{proof}
+By def and the monotonicity of nonnegative functions, $f$ is integrable. Moreover,
+\[
+\Big|\int_E f\Big| := \Big|\int_E f^+ - \int_E f^-\Big| \leq \int_E f^+ + \int_E f^- = \int_E|f|.
+\]
+\end{proof}
+
+\begin{proposition}
+\textit{Finiteness of Integrable Functions}. If $f$ is integrable over $E$, then $f$ is finite a.e. on $E$.
+\end{proposition}
+
+\begin{proof}
+By the Chebyshev's inequality, since $\int_E|f| < \infty$, then
+\[
+m\big(\big\{x\in E \mid |f(x)| = \infty\big\}\big) \leq m\big(\big\{x\in E \mid |f(x)|\ge n\big\}\big) \leq \frac{1}{n}\int_E|f| \xrightarrow{n\to\infty} 0.
+\]
+\end{proof}
+
+\begin{corollary}
+\textit{of Finiteness of Integrable Functions Proposition}: Excision Property of Integrable Functions. Let $f$ be integrable over $E$. If $F\subseteq E$ is of measure zero, then
+\[
+\int_E f = \int_{E\setminus F} f
+\]
+\end{corollary}
+
+\begin{proof}
+Since $m(F) = 0$, then $\int_F f\le\int_F|f| = 0$ and $\int_F f\ge -\int_F|f| = 0$, so $\int_F f = 0$. Hence,
+\[
+\int_E f = \int_{E\setminus F} f + \int_F f = \int_{E\setminus F} f + 0 = \int_{E\setminus F} f
+\]
+\end{proof}
+
+\noindent\textbf{Remark}: \begin{itemize}
+    \item Let $f\geq 0$ be an extended real-valued and measurable function and let $A\subseteq E$ be of measure zero. Then here is a question: what is $\int_Af$? The answer is $0$, since
+    $$\int_Af := \sup \{\int_Ah: h \text{ has finite support}\} =0$$
+    
+    \item Note that $\infty - \infty$ is undefined, so for general measurable functions $f, g$ defined on $E$, we can \textit{not} well-definedly define $f + g$. The preceding prop and its coro give us a solution:
+
+\noindent Consider $A := \{x\in E \mid f(x), g(x) < \infty\}$. By the Finiteness of Integrable Functions Proposition, $m(E\setminus A) = 0$ and then by the excision property of integrable functions we can define:
+\[
+\int_E\big(f + g\big) := \int_A\big(f + g\big).
+\]
+\end{itemize}
+
+\begin{theorem}
+\textit{Linearity and Monotonicity of Integration}. Let the functions $f$ and $g$ be integrable over $E$.
+\begin{enumerate}
+\item $\forall\ \alpha, \beta\in\mathbb{R}$, $\alpha f + \beta g$ is integrable over $E$ and $\int_E\big(\alpha f + \beta g\big) = \alpha\int_E f + \beta\int_E g$.
+\item If $f\le g$ on $E$, then $\int_E f\le\int_E g$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{1.} Since: if $\alpha > 0$, then $\big(\alpha f\big)^+ = \alpha f^+$ and $\big(\alpha f\big)^- = \alpha f^-$, while if $\alpha < 0$, then $\big(\alpha f\big)^+ = -\alpha f^+$ and $\big(\alpha f\big)^- = -\alpha f^-$, then: by the linearity of nonnegative integration, we have $\int_E\alpha f = \alpha\int_E f$. Hence, it suffices to prove the case of $\alpha = \beta = 1$:
+
+\noindent By the linearity of nonnegative integration, $|f| + |g|$ is integrable over $E$. Since $|f + g|\le|f| + |g|$ on $E$, then by the Integral Comparison Test, $f + g$ is integrable over $E$. By the preceding remark, under the excision property of integral functions, we may assume that $f$ and $g$ are finite on $E$. Note that on $E$,
+\[
+\big(f + g\big)^+ - \big(f + g\big)^- = f + g = \big(f^+ - f^-\big) + \big(g^+ - g^-\big) = f^+ - f^- + g^+ - g^-
+\]
+Hence, since each of the above six functions takes real values on $E$, then on $E$,
+\[
+\big(f + g\big)^+ + f^- + g^- = \big(f + g\big)^- + f^+ + g^+
+\]
+Then by the linearity of nonnegative integration,
+\[
+\int_E\big(f + g\big)^+ + \int_E f^- + \int_E g^- = \int_E\big(f + g\big)^- + \int_E f^+ + \int_E g^+ \quad (*)
+\]
+Since $f, g$ and $\big(f + g\big)$ are integrable over $E$, then each of the above six integrals is finite, so we can rearrange these integrals to get:
+\[
+\int_E\big(f + g\big) := \int_E\big(f + g\big)^+ - \int_E\big(f + g\big)^- \stackrel{(*)}{=\!=\!=} \Big(\int_E f^+ - \int_E f^-\Big) + \Big(\int_E g^+ - \int_E g^-\Big) := \int_E f + \int_E g.
+\]
+
+\noindent\textbf{2.} Again, assume that $g$ and $f$ are finite on $E$. Define $h := g - f$ on $E$. By 1. and monotonicity of nonnegative integration,
+\[
+\int_E g - \int_E f \stackrel{1.}{=\!=\!=} \int_E\big(g - f\big) = \int_E h \stackrel{\text{mono.}}{\geq} 0.
+\]
+\end{proof}
+
+\begin{theorem}
+\textit{Additivity over Domains of Integration}. Let $f$ be integrable over $E$. Assume $A$ and $B$ are disjoint measurable subsets of $E$. Then
+\[
+\int_{A\cup B} f = \int_A f + \int_B f.
+\]
+\end{theorem}
+
+\begin{proof}
+Note that $|f\cdot\chi_A|\le|f|$ and $|f\cdot\chi_B|\le|f|$ on $E$. Hence, by the Integral Comparison Test, $f\cdot\chi_A$ and $f\cdot\chi_B$ are integrable over $E$. Thus, by the linearity of integration, the function
+\[
+f\cdot\chi_{A\cup B} = f\cdot\chi_A + f\cdot\chi_B
+\]
+is integrable over $E$. Therefore, by the linearity of integration again, we're done.
+\end{proof}
+
+\noindent\textbf{Remark}: We summarize the basic properties of the general integrations:
+\begin{enumerate}
+\item $f$ is integrable $\Rightarrow$ $f$ is finite a.e.
+\item $\int_E f = \int_{E\setminus F} f$ if $m(F) = 0$.
+\item $|f|\le g$ and $g$ is integrable $\Rightarrow$ $f$ is integrable (provided $f$ is measurable).
+\item \textit{Linearity}: If $f, g$ are integrable and $\alpha, \beta\in\mathbb{R}$, then so is $\alpha f + \beta g$.
+\item \textit{Monotonicity}: $f\le g$ and both are integrable $\Rightarrow$ $\int_E f\le\int_E g$.
+\item Let $A, B$ be two disjoint measurable subsets of $E$ and let $f$ be integrable over $E$. Then $\int_{A\cup B} f = \int_A f + \int_B f$.
+\end{enumerate}
+
+\begin{theorem}
+\textit{Lebesgue Dominated Convergence Theorem} (LDCT). Let $\{f_n\}_{n=1}^{\infty}$ be a sequence of measurable functions on $E$. Suppose that there is a function $g$ that is integrable over $E$ and dominates $\{f_n\}$ on $E$ in the sense that $|f_n|\le g$ on $E$, $\forall n$. If $f_n\to f$ pointwise a.e. on $E$, then $f$ is integrable over $E$ and
+\[
+\lim_{n\to\infty}\int_E f_n = \int_E f.
+\]
+\end{theorem}
+
+
+\begin{proof}
+$f_n\to f$ pointwise a.e. and $f_n$ measurable $\Rightarrow$ $f$ is measurable. Furthermore, $|f_n|\le g$, $\forall n$ and $f_n\to f$ pointwise a.e. $\Rightarrow$ $|f|\le g$. Hence, $f$ and every $f_n$ are integrable over $E$, by the Integral Comparison Test. By the preceding remark, under the excision property of integrable functions, we may assume that $f$ and every $f_n$ are finite on $E$. Then the functions $g - f$ and every $g - f_n$ are well-defined, nonnegative and measurable. Hence, by the Fatou's Lemma,
+\[
+\int_E\big(g - f\big) \leq \liminf_{n\to\infty}\int_E\big(g - f_n\big) \quad (*)
+\]
+Therefore, by the linearity of integration,
+\[
+\int_E\big(g - f\big) \stackrel{\text{def}}{=} \int_E g - \int_E f \leq \int_E g - \limsup_{n\to\infty}\int_E\big(g - f_n\big) \Leftrightarrow \limsup_{n\to\infty}\int_E f_n\le\int_E f
+\]
+Similarly, considering the sequence $\{g + f_n\}$, we obtain
+\[
+\int_E f \leq \liminf_{n\to\infty}\int_E f_n 
+\]
+\end{proof}
+
+\begin{corollary}
+\textit{1 of LDCT}. Let $f$ be a real-valued function of two variables $(x, y)$ that is defined on the square $Q = \{(x, y) \mid 0\le x\le 1, 0\le y\le 1\}$ and is a measurable function of $x$ for each fixed value of $y$. Suppose for each fixed value of $x$,
+\[
+\lim_{y\to 0}f(x, y) = f(x)
+\]
+and that for all $y$, we have $|f(x, y)|\le g(x)$ for some integrable $g$ over $[0, 1]$. Then
+\[
+\lim_{y\to 0}\int_0^1 f(x, y)\,dx = \int_0^1 f(x)\,dx.
+\]
+\end{corollary}
+
+\begin{proof}
+Pick a sequence $\{y_n\}\to 0$, and define $f_n(x) := f(x, y_n)$ for each $n$. Then $|f_n|\le g$ on $[0, 1]$. Hence, by the LDCT, we're done.
+\end{proof}
+
+\begin{corollary}
+\textit{2 of LDCT}: Leibniz Law. Let $f$ be a real-valued function of two variables $(x, y)$ that is defined on $Q = [0, 1]\times[0, 1]$ and is a measurable function of $x$ for each fixed value of $y$. $\forall (x, y)\in Q$, let the partial derivative $\partial f/\partial y$ exist. Suppose there is a function $g$ that is integrable over $[0, 1]$ and is s.t.:
+\[
+\Big|\frac{\partial f}{\partial y}(x, y)\Big| \leq g(x), \quad \forall (x, y)\in Q
+\]
+Then
+\[
+\frac{d}{dy}\int_0^1 f(x, y)\,dx = \int_0^1\frac{\partial f}{\partial y}(x, y)\,dx, \quad \forall y\in[0, 1].
+\]
+\end{corollary}
+
+\begin{proof}
+Consider $h(y) := \int_0^1 f(x, y)\,dx$. Then by the linearity of integration and MVT,
+\[
+\frac{h(y + k) - h(y)}{k} \stackrel{\text{def}}{=} \int_0^1\frac{f(x, y + k) - f(x, y)}{k}\,dx \stackrel{\text{MVT}}{=\!=\!=} \int_0^1\frac{\partial f}{\partial y}(x, y_i)\,dx \quad (*)
+\]
+for any small $k\in\mathbb{R}$ and for some $y_i\in[y, y + k]$. By the Coro. 1 of LDCT, we have:
+\[
+h'(y) \stackrel{1.}{=\!=\!=} \lim_{k\to 0}\frac{h(y + k) - h(y)}{k} \stackrel{(*)}{=\!=\!=} \int_0^1\lim_{k\to 0}\frac{\partial f}{\partial y}(x, y_i)\,dx = \int_0^1\frac{\partial f}{\partial y}(x, y)\,dx.
+\]
+\end{proof}
+
+\noindent\textbf{Remark}: \begin{itemize}
+    \item By the similar argument of the proof of LDCT, we can get an inequality string: Let $\{f_n\}$ be a sequence of measurable functions on $E$ and let $g$ be an integrable function over $E$ that dominates $\{f_n\}$ on $E$. Then
+\[
+\int_E\liminf_{n\to\infty} f_n \leq \liminf_{n\to\infty}\int_E f_n \leq \limsup_{n\to\infty}\int_E f_n \leq \int_E\limsup_{n\to\infty} f_n.
+\]
+
+\begin{proof}
+It suffices to prove the first and the third inequalities. Applying the General Fatou's Lemma to $\{g + f_n\}$, we have:
+\[
+\int_E g + \int_E\liminf_{n\to\infty} f_n \stackrel{\text{def}}{=} \int_E\liminf_{n\to\infty}\big(g + f_n\big) \leq \liminf_{n\to\infty}\int_E\big(g + f_n\big) \stackrel{\text{def}}{=} \int_E g + \liminf_{n\to\infty}\int_E f_n
+\]
+Hence, we get the first inequality by cancelling $\int_E g$. Similarly, applying the General Fatou's Lemma to $\{g - f_n\}$, we can get the third inequality. 
+\end{proof}
+    \item Also, applying the similar argument of the proof of LDCT, we may prove the general version of Lebesgue Dominated Convergence Thm:
+\end{itemize}
+
+\begin{theorem}
+\textit{General Lebesgue Dominated Convergence Theorem}. Let $\{f_n\}_{n=1}^{\infty}$ be a sequence of measurable functions on $E$ that converges pointwise a.e. on $E$ to $f$. Suppose that there is a sequence $\{g_n\}_{n=1}^{\infty}$ of nonnegative measurable functions on $E$ that converges pointwise a.e. on $E$ to $g$ and dominates $\{f_n\}$ on $E$ in the sense that $|f_n|\le g_n$ on $E$, $\forall n$. Then
+\[
+\lim_{n\to\infty}\int_E g_n = \int_E g \quad\Rightarrow\quad \lim_{n\to\infty}\int_E f_n = \int_E f.
+\]
+\end{theorem}
+
+\begin{proof}
+By the excision property of integrations, we may assume that on $E$:
+\begin{itemize}
+\item $\forall n$, $|f_n|\le g_n$ and $g_n\ge 0$.
+\item $\lim_{n\to\infty}f_n(x) = f(x)$ and $\lim_{n\to\infty}g_n(x) = g(x)$, $\forall x\in E$.
+\end{itemize}
+Hence, $|f|\le g$ on $E$, so by the Integral Comparison Test, $f$ is integrable. By the Fatou's Lemma,
+\[
+\int_E g - \int_E f = \int_E\big(g - f\big) \leq \liminf_{n\to\infty}\int_E\big(g_n - f_n\big) = \int_E g - \limsup_{n\to\infty}\int_E f_n
+\]
+Hence, $\limsup_{n\to\infty}\int_E f_n\le\int_E f$. Similarly, considering the sequence $\{g_n + f_n\}$, we obtain
+\[
+\int_E f \leq \limsup_{n\to\infty}\int_E f_n. 
+\]
+\end{proof}
+
+\begin{corollary}
+\textit{of General LDCT}. Let $\{f_n\}_{n=1}^{\infty}$ be a sequence of integrable functions on $E$ such that $f_n\to f$ pointwise a.e. on $E$, where $f$ is integrable over $E$.
+\[
+\int_E|f - f_n|\longrightarrow 0 \quad\Longleftrightarrow\quad \lim_{n\to\infty}\int_E|f_n| = \int_E|f|.
+\]
+\end{corollary}
+
+\begin{proof}
+By the excision property of integration, we may assume $f_n\to f$ on all of $E$.
+
+\noindent ($\Rightarrow$): Note that $\big||f_n| - |f|\big|\le|f_n - f|$. Hence, by the General LDCT,
+\[
+\lim_{n\to\infty}\int_E\big(|f_n| - |f|\big) = \int_E\lim_{n\to\infty}\big(|f_n| - |f|\big) = \int_E 0 = 0.
+\]
+
+\noindent ($\Leftarrow$): Note that $|f_n - f|\le|f_n| + |f|$, where $\int_E\big(|f_n| + |f|\big)\to 2\int_E|f| < \infty$. Hence, by the General LDCT,
+\[
+\lim_{n\to\infty}\int_E|f_n - f| = \int_E\lim_{n\to\infty}|f_n - f| = 0
+\]
+\end{proof}
+
+\section{Properties Inherited from Riemann Integrals}
+
+\subsection{Countable Additivity of Integration}
+
+\begin{theorem}
+\textit{Countable Additivity of Integration}. Let $f$ be integrable over $E$ and let $\{E_n\}_{n=1}^{\infty}$ be a disjoint countable collection of measurable subsets of $E$ whose union is $E$. Then
+\[
+\int_E f = \sum_{n=1}^{\infty}\int_{E_n} f.
+\]
+\end{theorem}
+
+\begin{proof}
+For any $n\in\mathbb{N}_+$, we define $f_n := f\cdot\chi_{\bigcup_{k=1}^{n}E_k}$. Then $f_n$ is a measurable function on $E$ and $|f_n|\le|f|$ on $E$. Note that $f_n\to f$ pointwise on $E$. Hence, by the LDCT,
+\[
+\int_E f = \lim_{n\to\infty}\int_E f_n \quad (*)
+\]
+Since $\{E_n\}_{n=1}^{\infty}$ is disjoint, then by the Additivity over Domains of Integration Thm, $\forall n\in\mathbb{N}_+$,
+\[
+\int_E f_n = \sum_{k=1}^{n}\int_{E_k} f \quad (**)
+\]
+Therefore,
+\[
+\int_E f \stackrel{(*)}{=\!=\!=} \lim_{n\to\infty}\int_E f_n \stackrel{(**)}{=\!=\!=} \lim_{n\to\infty}\sum_{k=1}^{n}\int_{E_k} f = \sum_{k=1}^{\infty}\int_{E_k} f.
+\]
+\end{proof}
+
+\subsection{Continuity of Integration}
+
+\begin{theorem}
+\textit{Continuity of Integration}. Let $f$ be integrable over $E$.
+\begin{enumerate}
+\item If $\{E_n\}_{n=1}^{\infty}$ is an ascending sequence of measurable subsets of $E$, then
+\[
+\int_{\bigcup_{n=1}^{\infty}E_n} f = \lim_{n\to\infty}\int_{E_n} f
+\]
+\item If $\{E_n\}_{n=1}^{\infty}$ is a descending sequence of measurable subsets of $E$, then
+\[
+\int_{\bigcap_{n=1}^{\infty}E_n} f = \lim_{n\to\infty}\int_{E_n} f.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{1.} If there is $k_0$ such that $\int_{E_{k_0}} f = \infty$, then we're trivially done. Otherwise, if $\int_{E_n} f < \infty$, $\forall n$, then define $D_1 := E_1$ and for each $n\ge 2$, define $D_n := E_n\setminus E_{n - 1}$. Since $\{E_n\}_{n=1}^{\infty}$ is ascending, then $\{D_n\}_{n=1}^{\infty}$ is disjoint and $\bigcup_{n=1}^{\infty}E_n = \bigcup_{n=1}^{\infty}D_n$. By the additivity of integration,
+\[
+\int_{\bigcup_{n=1}^{\infty}E_n} f = \int_{\bigcup_{n=1}^{\infty}D_n} f \stackrel{\text{additivity}}{=\!=\!=} \sum_{n=2}^{\infty}\int_{D_n} f + \int_{D_1} f = \sum_{n=2}^{\infty}\int_{E_n\setminus E_{n - 1}} f + \int_{E_1} f
+\]
+\[
+\stackrel{\text{additivity}}{=\!=\!=} \sum_{n=2}^{\infty}\Big(\int_{E_n} f - \int_{E_{n - 1}} f\Big) + \int_{E_1} f = \lim_{n\to\infty}\int_{E_n} f.
+\]
+
+\noindent\textbf{2.} Define $F_n := E_1\setminus E_n$, $\forall n$. Since $\{E_n\}_{n=1}^{\infty}$ is descending, then $\{F_n\}$ is ascending, so by 1., we have:
+\[
+\int_{\bigcup_{n=1}^{\infty}F_n} f = \lim_{n\to\infty}\int_{F_n} f \quad (*)
+\]
+Then by the additivity of integration,
+\[
+\int_{\bigcap_{n=1}^{\infty}E_n} f = \int_{\bigcup_{n=1}^{\infty}E_n} f - \int_{E_1} f + \int_{E_1} f = \int_{E_1} f - \int_{E\setminus\left(\bigcap_{n=1}^{\infty}E_n\right)} f
+\]
+\[
+= \int_{E_1} f - \int_{\bigcup_{n=1}^{\infty}F_n} f \stackrel{(*)}{=\!=\!=} \int_{E_1} f - \lim_{n\to\infty}\int_{F_n} f
+\]
+\[
+= \int_{E_1} f - \lim_{n\to\infty}\Big(\int_{E_1} f - \int_{E_n} f\Big) = \lim_{n\to\infty}\int_{E_n} f
+\]
+\end{proof}
+
+\noindent\textbf{Remark}: \begin{itemize}
+    \item The continuity of integration needs the integrability of functions, but there are some functions $f$ that is \textit{not} integrable but $\lim_{n\to\infty}\int_1^n f$ exists:
+\begin{itemize}
+\item Let $f(x) = (-1)^n/n$ for $n\le x < n + 1$.
+\begin{itemize}
+\item $\lim_{n\to\infty}\int_1^n f = \lim_{n\to\infty}\sum_{k=1}^{n - 1}(-1)^k/k = \sum_{k=1}^{\infty}(-1)^k/k$ converges.
+\item But $\int_1^{\infty}|f| = \sum_{k=1}^{\infty}1/k$ diverges $\Rightarrow$ $f$ is \textit{not} integrable.
+\end{itemize}
+\item Let $f(x) = (\sin x)/x$ for $1\le x < \infty$.
+\begin{itemize}
+\item $\lim_{n\to\infty}\int_1^n f = \int_1^{\infty}(\sin x)/x\,dx$ converges.
+\item But $\int_1^{\infty}|f| = \infty$ $\Rightarrow$ $f$ is \textit{not} integrable.
+\end{itemize}
+\end{itemize}
+    \item \noindent\textit{Recall} the def of equi-continuity: A family of functions $\mathcal{F}$ is equi-continuous at $x_0$ if $\forall\varepsilon > 0$, $\exists\ \delta > 0$, s.t.: $|f(x) - f(x_0)| < \varepsilon$, $\forall|x - x_0| < \delta$, $\forall f\in\mathcal{F}$.
+
+\noindent\textit{Counterexample}: $\{f_n(x) = x^n\}_{n=1}^{\infty}$ are continuous at $x = 1$ but not equi-continuous at $x = 1$.
+
+\noindent Then we study the ``equi-integrability'':
+\end{itemize}
+
+\subsection{Equi-integrability}
+
+\begin{proposition}
+\textit{Absolute Criterion of Integrable Functions}. Let $f$ be a measurable function on $E$ with $m(E) < \infty$. Then
+\[
+f\text{ is integrable} \iff \forall\varepsilon > 0,\ \exists\ \delta > 0,\ \text{s.t.: } (\dagger)\ \text{if } A\subseteq E \text{ is measurable and } m(A) < \delta, \text{ then } \int_A|f| < \varepsilon.
+\]
+\end{proposition}
+
+\begin{proof}
+WLOG, assume $f\ge 0$.
+
+\noindent ($\Rightarrow$): Suppose $f$ is integrable and that $A\subseteq E$ is measurable. $\forall\varepsilon > 0$, let $f_\varepsilon$ be a bounded measurable function vanishing outside a set of finite measure, such that $0\le f_\varepsilon\le f$ on $E$ and that
+\[
+0\le\int_E f - \int_E f_\varepsilon < \frac{\varepsilon}{2}.
+\]
+Set $M := \sup\limits_E f_\varepsilon < \infty$, and $\delta := \varepsilon/(2M)$. Then for $A\subseteq E$ measurable with $m(A) < \delta$,
+\[
+\int_A f = \int_A\big(f - f_\varepsilon\big) + \int_A f_\varepsilon \leq \int_E\big(f - f_\varepsilon\big) + M\cdot m(A) < \frac{\varepsilon}{2} + M\cdot\frac{\varepsilon}{2M} = \varepsilon.
+\]
+
+\noindent ($\Leftarrow$): Suppose $m(E) < \infty$ and $(\dagger)$ holds for particularly $\varepsilon = 1$, with $\delta = \delta_0$. Set $E_n := E\cap[-n, n]\nearrow E$, such that $m(E_n)\to m(E)$. Hence, $\exists\ N\in\mathbb{N}_+$, s.t.: $m(E\setminus E_N) < \delta_0 \Rightarrow \int_{E\setminus E_N} f < 1$.
+
+\noindent Subdivide $[-N, N]$ into subintervals of length $< \delta_0/2$, say $I_1, \cdots, I_l$. Then $\forall j = 1, \cdots, l$,
+\[
+\int_{E\cap I_j} f < 1
+\]
+Hence,
+\[
+\int_E f = \left(\int_{E\setminus E_N} + \int_{E_N}\right) f = \left(\int_{E\setminus E_N} + \sum_{j=1}^{l}\int_{E\cap I_j}\right) f < 1 + l\cdot 1 < \infty.
+\]
+\end{proof}
+
+\definition{Equi-integrability}\\
+A family $\mathcal{F}$ of integrable functions over $E$ is said to be \textit{equi-integrable} over $E$ if $\forall\varepsilon > 0$, $\exists\ \delta = \delta(\varepsilon) > 0$, s.t.: $(\dagger)$ holds for all $f\in\mathcal{F}$.
+
+\noindent\textbf{Example}:
+\begin{itemize}
+\item Any family of finitely many integrable functions over $E$ with $m(E) < \infty$ is equi-integrable ($\delta = \min\{\delta_1, \cdots, \delta_n\}$).
+\item Let $g$ be a nonnegative integrable function over $E$ with $m(E) < \infty$. Define
+\[
+\mathcal{F} := \{f \mid f \text{ is measurable on } E \text{ and } |f|\le g \text{ on } E\}.
+\]
+By the Integral Comparison Test, $\forall f\in\mathcal{F}$, $f$ is integrable over $E$. By the Absolute Criterion of Integrable Functions Prop, $\forall\varepsilon > 0$, $\exists\ \delta > 0$, s.t.: $(\dagger)$ holds for $g$, i.e.: if $A\subseteq E$ is measurable with $m(A) < \delta$, then
+\[
+\int_A g = \int_A|g| < \varepsilon.
+\]
+Hence, by the monotonicity of integration, $\forall f\in\mathcal{F}$, we have:
+\[
+\int_A|f|\le\int_A g < \varepsilon.
+\]
+Therefore, $\mathcal{F}$ is equi-integrable.
+\end{itemize}
+
+\noindent\textbf{Remark}: Any equi-integrable family of integrable functions must have the property that $\exists M > 0$, s.t.: $\int_E|f| < M$, $\forall f\in\mathcal{F}$.
+
+\begin{proposition}
+\textit{Property of Equi-integrability}. Let the sequence $\{f_k\}_{k=1}^{\infty}$ of functions be equi-integrable over a set $E$ of finite measure. If $f_k\to f$ pointwise a.e. on $E$, then $f$ is integrable over $E$.
+\end{proposition}
+
+\begin{proof}
+Since $\{f_k\}$ is equi-integrable, then $\exists\ \delta_0 > 0$ w.r.t. $\varepsilon = 1$, s.t.: if $A\subseteq E$ is measurable with $m(A) < \delta_0$, then $\int_A|f_k| < 1$, $\forall k$. Since $m(E) < \infty$, then we can express $E$ as the disjoint union of a finite collection of measurable subsets $\{E_n\}_{n=1}^{N}$, s.t.: $m(E_n) < \delta_0$, $\forall n$. Then by the monotonicity and additivity of integration, we have: $\forall k$,
+\[
+\int_E|f_k| = \sum_{n=1}^{N}\int_{E_n}|f_k| < N\cdot 1 = N
+\]
+Hence, by the Fatou's Lemma,
+\[
+\int_E|f|\le\liminf_{n\to\infty}\int_E|f_k|\le N < \infty
+\]
+\end{proof}
+
+\noindent\textbf{Remark}: The assumption that $m(E) < \infty$ is essential: Let $E = \mathbb{R}$. Consider $f_n(x) := \frac{1}{n}\cdot\chi_{[1, n]}(x)$, which is equi-integrable. Then $f_n\to f$ pointwise on $[1, \infty)$. Since $\int_1^{\infty}(1/x)\,dx = \infty$, then $f$ is \textit{not} integrable.
+
+\begin{theorem}
+\textit{Vitali Convergence Theorem}. Let $E$ be measurable with $m(E) < \infty$. Suppose the sequence $\{f_n\}_{n=1}^{\infty}$ of functions is equi-integrable over $E$. If $f_n\to f$ pointwise a.e. on $E$, then $f$ integrable and $\int_E f_n\to\int_E f$.
+\end{theorem}
+
+\begin{proof}
+By the Property of Equi-integrability Prop, $f$ is immediately integrable over $E$. Then by the Finiteness of Integrable Functions Prop, $f$ is finite a.e. on $E$. By the excision property of integrations, we may assume that $f$ is finite on all of $E$. $\forall$ measurable $A\subseteq E$, $\forall n\in\mathbb{N}_+$, we have:
+\[
+\Big|\int_E f_n - \int_E f\Big| \stackrel{\text{def}}{=} \Big|\int_E\big(f_n - f\big)\Big| \leq \int_E|f_n - f| = \int_{E\setminus A}|f_n - f| + \int_A|f_n - f|
+\]
+\[
+\stackrel{\text{mono.}}{\leq} \int_{E\setminus A}|f_n - f| + \int_A|f_n| + \int_A|f|
+\]
+$\forall\varepsilon > 0$, by the equi-integrability of $\{f_n\}_{n=1}^{\infty}$, $\exists\ \delta > 0$, s.t.: $\int_A|f_n| < \varepsilon/3$, $\forall A\subseteq E$ measurable with $m(A) < \delta$. Since $f$ is finite on $E$ with $m(E) < \infty$, then by the Egoroff's Thm, $\exists$ measurable $E_0\subseteq E$, s.t.: $m(E_0) < \delta$ and $f_n\to f$ unif. on $E\setminus E_0$. Take $N\in\mathbb{N}_+$ to be such that $|f_n - f| < \varepsilon/\big(3m(E)\big)$ on $E\setminus E_0$, $\forall n\ge N$. Now, by taking $A = E_0$, we have: $\forall n\ge N$
+\[
+\Big|\int_E f_n - \int_E f\Big| \leq \int_{E\setminus E_0}|f_n - f| + \int_{E_0}|f_n| + \int_{E_0}|f| < \frac{\varepsilon}{3m(E)}\cdot m(E) + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon.
+\]
+\end{proof}
+
+\begin{corollary}
+\textit{of Vitali Convergence Theorem}. Let $E$ be of finite measure. Suppose $\{h_n\}_{n=1}^{\infty}$ is a sequence of nonnegative integrable functions that converges pointwise a.e. on $E$ to $h\equiv 0$. Then
+\[
+\{h_n\}_{n=1}^{\infty} \text{ is equi-integrable over } E \iff \lim_{n\to\infty}\int_E h_n = 0.
+\]
+\end{corollary}
+
+\begin{proof}
+($\Rightarrow$): It's immediately from the Vitali Convergence Thm.
+
+\noindent ($\Leftarrow$): $\forall\varepsilon > 0$, $\exists\ N\in\mathbb{N}_+$, s.t.: $\int_E h_n < \varepsilon$, $\forall n\ge N$. Hence, since each $h_n$ is nonnegative on $E$, then $\forall$ measurable $A\subseteq E$, $\forall n\ge N$, we have:
+\[
+\int_A h_n < \varepsilon \quad (*)
+\]
+By the Absolute Criterion of Integrable Functions Prop and the second example of equi-integrability, $\{h_n\}_{n=1}^{N - 1}$ is equi-integrable over $E$. Then take $\delta$ to be corresponding to $\varepsilon$ for the equi-integrability of $\{h_n\}_{n=1}^{N - 1}$. Since $(*)$ holds for all measurable $A\subseteq E$, then $\delta$ can be for all $\{h_n\}_{n=1}^{\infty}$.
+\end{proof}
+
+\noindent\textbf{Remark}: The assumption that each $h_n$ is nonnegative is essential: Let $E = [0, 1]$. Consider the function $h_n$ on $[0, 1]$ given by
+\[
+h_n := \begin{cases}
+n & \text{on } [0, 1/n)\\
+-n & \text{on } [1/n, 2/n)\\
+0 & \text{on } [2/n, 1]
+\end{cases}
+\]
+whose integral over $[0, 1]$ is 0. But $\int_0^1|h_n| = 1$, which implies that $\{h_n\}$ is \textit{not} equi-integrable.
+
+\noindent Now we generalize the Vitali Convergence Thm:
+
+\begin{lemma}
+\textit{Tightness of Integration}. Let $f$ be integrable over $E$. Then $\forall\varepsilon > 0$, $\exists\ E_0\subseteq E$ measurable with $m(E_0) < \infty$, s.t.:
+\[
+\int_{E\setminus E_0}|f| < \varepsilon.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $f$ is integrable over $E$, then so is $|f|$. Then by the def of integrals of nonnegative functions, $\exists$ a bounded measurable function $g$ on $E$ that vanishes outside a set $E_0$ of finite measure, s.t.: $0\le g\le|f|$ and
+\[
+\int_E|f| - \int_E g < \varepsilon
+\]
+Hence, by the linearity of nonnegative integration and the additivity of nonnegative integration, we have:
+\[
+\int_{E\setminus E_0}|f| = \int_{E\setminus E_0}\big(|f| - g\big) \leq \int_E\big(|f| - g\big) < \varepsilon.
+\]
+\end{proof}
+
+\definition{Tightness}\\
+A family $\mathcal{F}$ of measurable functions on $E$ is said to be \textit{tight} over $E$ if $\forall\varepsilon > 0$, $\exists\ E_0\subseteq E$ measurable with $m(E_0) < \infty$, s.t.:
+\[
+\int_{E\setminus E_0}|f| < \varepsilon, \quad \forall f\in\mathcal{F}.
+\]
+
+\begin{theorem}
+\textit{General Vitali Convergence Theorem}. Let $\{f_n\}_{n=1}^{\infty}$ be a sequence of integrable functions on $E$ that is equi-integrable and tight over $E$. If $f_n\to f$ pointwise a.e. on $E$, then $f$ is integrable over $E$ and $\int_E f_n\to\int_E f$.
+\end{theorem}
+
+\begin{proof}
+$\forall\varepsilon > 0$, by the tightness of $\{f_n\}$, $\exists\ E_0\subseteq E$ measurable with $m(E_0) < \infty$, s.t.: $\forall n$,
+\[
+\int_{E\setminus E_0}|f_n| < \varepsilon/4.
+\]
+Hence, by the Fatou's Lemma, $\int_{E\setminus E_0}|f|\le\varepsilon/4$, so $f$ is integrable over $E\setminus E_0$. By linearity and monotonicity of integration, $\forall n$,
+\[
+\Big|\int_{E\setminus E_0}\big(f - f_n\big)\Big| \leq \int_{E\setminus E_0}|f| + \int_{E\setminus E_0}|f_n| < \varepsilon/2.
+\]
+On the other hand, by the Vitali Convergence Thm, $\exists N$, s.t.: $\forall n\ge N$,
+\[
+\Big|\int_{E_0}\big(f - f_n\big)\Big| < \varepsilon/2.
+\]
+Therefore, $\forall n\ge N$,
+\[
+\Big|\int_E\big(f - f_n\big)\Big| \leq \Big|\int_{E\setminus E_0}\big(f - f_n\big)\Big| + \Big|\int_{E_0}\big(f - f_n\big)\Big| < \varepsilon/2 + \varepsilon/2 = \varepsilon.
+\]
+\end{proof}
+
+\begin{corollary}
+\textit{of General Vitali Convergence Theorem}. Let $\{h_n\}_{n=1}^{\infty}$ be a sequence of nonnegative integrable functions on $E$. Suppose $h_n\to 0$ pointwise a.e. on $E$. Then
+\[
+\{h_n\} \text{ is equi-integrable and tight over } E \iff \int_E h_n\to 0.
+\]
+\end{corollary}
+
+\subsection{Convergence in Measure}
+
+\definition{Convergence in Measure}\\
+Let $\{f_n\}_{n=1}^{\infty}$ be a sequence of measurable functions on $E$ and let $f$ be a measurable function on $E$, such that $f$ and every $f_n$ are finite a.e. on $E$. The sequence $\{f_n\}$ is said to \textit{converge in measure} on $E$ to $f$ if $\forall\eta > 0$,
+\[
+m\big(\big\{x\in E \mid |f_n(x) - f(x)| > \eta\big\}\big)\to 0
+\]
+
+\begin{proposition}
+\textit{Criterion for Convergence in Measure}. Assume $E$ has finite measure. Let $\{f_n\}$ be a sequence of measurable functions on $E$ that converges pointwise a.e. on $E$ to $f$ and $f$ is finite a.e. on $E$. Then $f_n\to f$ in measure on $E$.
+\end{proposition}
+
+\begin{proof}
+$f_n\to f$ pointwise a.e. and $f_n$ measurable $\Rightarrow$ $f$ is measurable on $E$. Given $\eta > 0$, $\varepsilon > 0$, by the Egoroff's Thm, $\exists$ measurable $F\subseteq E$ with $m(E\setminus F) < \varepsilon$, s.t.: $f_n\to f$ unif. on $F$. Hence, $\exists\ N\in\mathbb{N}_+$, s.t.: $\forall n\ge N$, on $F$
+\[
+|f_n - f|\le\eta.
+\]
+Therefore, $\{x\in E \mid |f_n(x) - f(x)| > \eta\}\subseteq E\setminus F$ $\Rightarrow$ $\{x\in E \mid |f_n(x) - f(x)| > \eta\}\subseteq E\setminus F$. \quad$\square$
+\end{proof}
+
+\noindent\textbf{Remark}: The converse may fail: Consider the sequence of subintervals $\{I_n\}_{n=1}^{\infty}$ of $[0, 1]$, which has initial terms listed as:
+\[
+[0, 1/2],\ [1/2, 1],\ [0, 1/3],\ [1/3, 2/3],\ [2/3, 1],\ \cdots
+\]
+$\forall n$, define $f_n$ to be the restriction to $[0, 1]$ of the characteristic function of $I_n$, i.e.: $f_n = \chi_{I_n}$. Let $f\equiv 0$ on $[0, 1]$. Note that $\forall m$,
+\[
+\text{if } n\ge 1 + 2 + \cdots + m = \frac{m(m + 1)}{2}, \text{ then } \ell(I_n)\le 1/m.
+\]
+Hence, $\ell(I_n)\to 0$. Therefore, $\forall\eta\in(0, 1)$, since $\{x\in E \mid |f_n(x) - f(x)| > \eta\}\subseteq I_n$, then
+\[
+0\le\lim_{n\to\infty}m\Big(\big\{x\in E \mid |f_n(x) - f(x)| > \eta\big\}\Big)\le\lim_{n\to\infty}\ell(I_n) = 0.
+\]
+so $f_n\to f$ in measure. But there is \underline{no} point $x\in[0, 1]$ such that $\{f_n(x)\}$ converges to $f(x) = 0$.
+
+\begin{theorem}
+\textit{Riesz Theorem}. If $f_n\to f$ in measure on $E$, then there is a subsequence $\{f_{n_k}\}$ that converges pointwise a.e. on $E$ to $f$.
+\end{theorem}
+
+\begin{proof}
+For $\eta = \frac{1}{k}$, $\varepsilon = \frac{1}{2^k}$, by the def of convergence in measure, $\exists\ N_k\in\mathbb{N}_+$, s.t.:
+\[
+m\Big(\big\{x\in E \mid |f_{n_k}(x) - f(x)| > \frac{1}{k}\big\}\Big) < \frac{1}{2^k}, \quad \forall n\ge N_k
+\]
+It's clear that $\{N_k\}_{k=1}^{\infty}$ is strictly increasing. Set
+\[
+E_k := \Big\{x\in E \mid |f_{n_k}(x) - f(x)| > \frac{1}{k}\Big\}
+\]
+Then $m(E_k) < 1/2^k$, so $\sum_{k=1}^{\infty}m(E_k) < \infty$. Hence, by the Borel-Cantelli Lemma, for almost all $x\in E$, $\exists\ K(x)\in\mathbb{N}_+$, s.t.: $x\notin E_k$, $\forall k\ge K(x)$, i.e.:
+\[
+|f_{n_k}(x) - f(x)|\le 1/k, \quad \forall k\ge K(x).
+\]
+Therefore, $\lim_{k\to\infty}f_{n_k}(x) = f(x)$.
+\end{proof}
+
+\begin{corollary}
+\textit{of Riesz Theorem}. Let $\{f_n\}_{n=1}^{\infty}$ be a sequence of nonnegative integrable functions on $E$. Then
+\[
+\int_E f_n\to 0 \iff \{f_n\} \text{ is tight, equi-integrable and } f_n\to 0 \text{ in measure.}
+\]
+\end{corollary}
+
+\begin{proof}
+($\Rightarrow$): By the Coro. of General Vitali Convergence Thm, we have: $\{f_n\}$ is equi-integrable and tight over $E$. $\forall\eta > 0$, by the Chebyshev's inequality,
+\[
+m\big(\{x\in E \mid f_n > \eta\}\big)\le\frac{1}{\eta}\cdot\int_E f_n, \quad \forall n
+\]
+Hence,
+\[
+0\le\lim_{n\to\infty}m\big(\{x\in E \mid f_n > \eta\}\big)\le\frac{1}{\eta}\lim_{n\to\infty}\int_E f_n = 0
+\]
+
+\noindent ($\Leftarrow$): Suppose on the contrary that $\lim_{n\to\infty}\int_E f_n > 0$, i.e.: $\exists\ \varepsilon_0 > 0$, $\{f_{n_k}\}_{k=1}^{\infty}$ subsequence, s.t.: $\forall k\in\mathbb{N}_+$,
+\[
+\int_E f_{n_k}\ge\varepsilon_0.
+\]
+Hence, by the Riesz Thm, $f_{n_k}\to f\equiv 0$ pointwise a.e. on $E$, contradicting to the Vitali Convergence Thm.
+\end{proof}
+
+\section{The Finale of Riemann Integration}
+
+\begin{lemma}
+\textit{Sandwich}. Let $\{\varphi_n\}_{n=1}^{\infty}$ and $\{\psi_n\}_{n=1}^{\infty}$ be sequences of integrable functions, each of which is integrable over $E$, such that $\{\varphi_n\}$ is increasing while $\{\psi_n\}$ is decreasing on $E$. Let the function $f$ on $E$ have the property that $\forall n$, on $E$, $\varphi_n\le f\le\psi_n$. If
+\[
+\lim_{n\to\infty}\int_E\big(\psi_n - \varphi_n\big) = 0
+\]
+then $\varphi_n\to f$ pointwise a.e. on $E$, $\psi_n\to f$ pointwise a.e. on $E$, $f$ is integrable over $E$, and
+\[
+\lim_{n\to\infty}\int_E\varphi_n = \int_E f = \lim_{n\to\infty}\int_E\psi_n.
+\]
+\end{lemma}
+
+\begin{proof}
+$\forall x\in E$, define $\varphi^*(x) := \lim_{n\to\infty}\varphi_n(x)$ and $\psi^*(x) := \lim_{n\to\infty}\psi_n(x)$, which are extended real-valued and measurable functions, and then we have: $\forall n$,
+\[
+\varphi_n\le\varphi^*\le f\le\psi^*\le\psi_n.
+\]
+By the linearity and monotonicity of nonnegative integration, $\forall n$,
+\[
+0\le\int_E\big(\psi^* - \varphi^*\big)\le\int_E\big(\psi_n - \varphi_n\big)
+\]
+Hence, $0\le\int_E\big(\psi^* - \varphi^*\big)\le\lim_{n\to\infty}\int_E\big(\psi_n - \varphi_n\big) = 0$, so by the Coro. of Chebyshev's inequality, $\psi^* = \varphi^*$ a.e. on $E$. But $\varphi^*\le f\le\psi^*$ on $E$. Thus, $\varphi_n\to f$ pointwise a.e. on $E$ and $\psi_n\to f$ pointwise a.e. on $E$.
+
+\noindent Since $\{\varphi_n\}$ and $\{\psi_n\}$ are measurable on $E$, then so is their pointwise limit $f$. Note that $0\le f - \varphi_1\le\psi_1 - \varphi_1$ on $E$ and that $\psi_1$ and $\varphi_1$ are integrable over $E$. Hence, by the Integral Comparison Test, $f$ is integrable over $E$. Since $\forall n$, we have:
+\[
+0\le\int_E\psi_n - \int_E f = \int_E\big(\psi_n - f\big)\le\int_E\big(\psi_n - \varphi_n\big) \quad\text{and}\quad 0\le\int_E f - \int_E\varphi_n = \int_E\big(f - \varphi_n\big)\le\int_E\big(\psi_n - \varphi_n\big),
+\]
+then we're done.
+\end{proof}
+
+\begin{theorem}
+\textit{Nature of Lebesgue Integrability for Bdd Functions}. Let $f$ be a bounded function on a set $E$ of finite measure. Then
+\[
+f\text{ is (Lebesgue) integrable over } E \iff f\text{ is measurable.}
+\]
+\end{theorem}
+
+\begin{proof}
+We have proved the ($\Leftarrow$) direction in the Integrability of Bdd Measurable Functions Thm, so it suffices to prove the ($\Rightarrow$) direction: By def, $\exists$ two sequences of simple functions $\varphi_n\le f\le\psi_n$ $\forall n$, s.t.:
+\[
+\int_E\big(\psi_n - \varphi_n\big)\longrightarrow 0
+\]
+WLOG, let $\{\varphi_n\}$ increasing and $\{\psi_n\}$ decreasing (take $\tilde{\varphi}_n = \min\{\varphi_1, \cdots, \varphi_n\}$ and $\tilde{\psi}_n = \max\{\psi_1, \cdots, \psi_n\}$). Hence, by the Sandwich Lemma, we're done.
+\end{proof}
+
+\begin{theorem}
+\textit{Lebesgue Criterion}. Let $f$ be bounded on $[a, b]$. Then $f$ is Riemann integrable iff $f$ is continuous a.e. on $[a, b]$.
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$): Since $f$ is Riemann integrable, then we can find a sequence $\{P_n\}$ of partitions of $[a, b]$, s.t.: $P_{n + 1}$ is a refinement of $P_n$ $\forall n$ and
+\[
+\lim_{n\to\infty}\Big(U(f, P_n) - L(f, P_n)\Big) = 0.
+\]
+let $\varphi_n$ and $\psi_n$ be the step functions corresponding to $P_n$, s.t.: $\varphi_n\le f\le\psi_n$. Then $\int_a^b\varphi_n\to\int_a^b f$ and $\int_a^b\psi_n\to\int_a^b f$, so $\int_a^b\big(\psi_n - \varphi_n\big)\to 0$. Since $\{\varphi_n\}$ is increasing and $\{\psi_n\}$ is descending, then $\varphi_n\nearrow\varphi^* := \lim_{n\to\infty}\varphi_n$, $\psi_n\searrow\psi^* := \lim_{n\to\infty}\psi_n$, and $\int_a^b\big(\psi^* - \varphi^*\big) = 0$. Then by the Coro. of Chebyshev's inequality, $\psi^* = \varphi^*$ a.e. on $E$. Hence, $\varphi_n\to f$ a.e. and $\psi_n\to f$ a.e. Consider
+\[
+E_0 := \big\{x\in[a, b] \mid \text{either } \varphi_n(x)\nrightarrow f(x) \text{ or } \psi_n(x)\nrightarrow f(x)\big\}
+\]
+If $x_0\notin E_0$, then $\varphi_n(x_0)\to f(x_0)$ and $\psi_n(x_0)\to f(x_0)$. $\forall\varepsilon > 0$, $\exists\ N\in\mathbb{N}_+$, s.t.: $\forall n\ge N$,
+\[
+f(x_0) - \varepsilon\le\varphi_n(x_0)\le f(x_0)\le\psi_n(x_0)\le f(x_0) + \varepsilon
+\]
+Hence, $\exists$ open interval $I_N\ni x_0$, s.t.: $\forall x\in I_N$,
+\[
+f(x_0) - \varepsilon\le\varphi_N(x) = \varphi_N(x_0)\le f(x_0)\le\psi_N(x_0) = \psi_N(x)\le f(x) + \varepsilon
+\]
+Therefore, $f$ is continuous at $x_0$.
+
+\noindent ($\Leftarrow$): For any partition $P_n$ with $|P_n|\to 0$, let $\varphi_n$ and $\psi_n$ be the corresponding step functions. Then $\varphi_n\le f\le\psi_n$. Consider
+\[
+E := \big\{x\in[a, b] \mid f\text{ is continuous at } x\big\}
+\]
+Since $P_n$ is a partition, then it is countable, so by assumption,
+\[
+m\Big(E\setminus\bigcup_{n=1}^{\infty}P_n\Big) = b - a - 0 = b - a.
+\]
+$\forall x_0\in E\setminus\bigcup_{n=1}^{\infty}P_n$, $\forall\varepsilon > 0$, $\exists\ \delta > 0$, s.t.: $f(x_0) - \varepsilon < f(x_0) < f(x_0) + \varepsilon$, $\forall|x - x_0| < \delta$. Hence, $\exists\ N\in\mathbb{N}_+$, s.t.: $\forall n\ge N$, $\exists$ open interval $I_n$ determined by $P_n$, s.t.: $x_0\in I_n$ and $|I_n| < \delta$, so $\forall x\in I_n$,
+\[
+f(x) - \varepsilon\le\varphi_n(x_0) = \varphi_n(x)\le f(x)\le\psi_n(x) = \psi_n(x_0)\le f(x) + \varepsilon.
+\]
+Hence, $\varphi_n(x_0)\to f(x_0)$ and $\psi_n(x_0)\to f(x_0)$. Therefore, $U(f, P_n) - L(f, P_n)\to 0$.
+\end{proof}

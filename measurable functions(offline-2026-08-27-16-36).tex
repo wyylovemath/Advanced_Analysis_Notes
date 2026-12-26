@@ -1,0 +1,103 @@
+\chapter{Measurable Functions}
+
+\section{Basics}
+
+\subsection{Definition}
+
+\begin{definition}{Extended Real-Valued Functions}\\
+We call $\overline{\mathbb{R}}:= \mathbb{R} \cup \{-\infty,\infty\}$ the set of \textit{extended real numbers}. Furthermore, an \textit{extended real-valued function} is a real-valued function whose codomain allow to include $\pm \infty$.
+\end{definition}
+
+\begin{definition}{Measurable Functions}\\
+An extended real-valued function $f$ defined on $E$ is said to be \textit{measurable} if its domain $E$ is measurable and it satisfies that $\forall c\in \mathbb{R}$, the set $\{x \in E\mid f(x)>c\}$ is measurable.
+\end{definition}
+
+\begin{proposition}{Equivalent Conditions of Measurable Functions Proposition}\\
+Let the function $f$ have a measurable domain $E$. Then the followings are equivalent:
+\begin{enumerate}
+    \item $\forall c\in \mathbb{R}$, the set $\{x\in E\mid f(x)>c\}$ is measurable.
+    \item $\forall c\in \mathbb{R}$, the set $\{x\in E\mid f(x)\geq c\}$ is measurable.
+    \item $\forall c\in \mathbb{R}$, the set $\{x\in E\mid f(x)<c\}$ is measurable.
+    \item $\forall c\in \mathbb{R}$, the set $\{x\in E\mid f(x)\leq c\}$ is measurable.
+\end{enumerate}
+Furthermore, each of these properties implies that $\forall c\in \overline{\mathbb{R}}$, the set $\{ x\in E\mid f(x)=c\}$ is measurable.
+\end{proposition}
+
+\begin{proof}
+    Note that the sets in $1$ and $4$ are complementary in $E$ and that the sets in $2$ and $3$ are complementary in $E$. Hence, $1$ and $4$ are equivalent and $2$ and $3$ are equivalent, since the measurable sets are $\sigma$-algebra.
+    
+    $(1\Rightarrow 2)$: Note that
+        \[
+        \{x\in E\mid f(x)\geq c\}= \bigcap_{k=1}^\infty \{x\in E\mid f(x)>c-\frac{1}{k}\}
+        \]
+        Hence, we're done. Similarly for the reverse direction.
+
+        For the further part, $\forall c\in \overline{\mathbb{R}}$, if $c \in \mathbb{R}$, then note that
+        \[
+        \{x\in E\mid f(x)=c\} =\{x\in E\mid f(x)\geq c\} \cap \{x\in E\mid f(x)\leq c\}
+        \]
+        which by 2,4, is measurable. If, WLOG, $c=\infty$, then note that
+        \[
+        \{x\in E\mid f(x)=c\}= \bigcap_{k=1}^\infty \{x\in E\mid f(x)>k\}
+        \]
+        which, by 1, is measurable.
+\end{proof}
+
+\subsection{Criterion}
+
+\begin{proposition}{Criteria of Measurable Functions Proposition}
+\begin{enumerate}
+    \item Let the function $f$ be defined on a measurable set $E$. Then $f$ is measurable iff $\forall$ open $\mathcal{O}$, $f^{-1} (\mathcal{O})$ is measurable.
+    \item A real-valued function that is continuous on its measurable domain is measurable.
+    \item A monotone function that is defined on an interval is measurable.
+    \item Let $f$ be an extended real-valued function on $E$.
+    \begin{enumerate}
+        \item If $f$ is measurable on $E$ and $f=g$ almost everywhere (a.e.) on $E$, then $g$ is measurable on $E$.
+        \item For a measurable subset $D$ of $E$, $f$ is measurable on $E$ iff the restrictions of $f$ to $D$ and $E\setminus D$ are measurable.
+    \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    \begin{enumerate}
+        \item \begin{itemize}
+            \item $(\Leftarrow)$: It's immediately from taking $\mathcal{O}= (c,\infty)$.
+            \item $(\Rightarrow)$: $\forall$ open $\mathcal{O}$, $\exists$ countably many open and bounded intervals $\{(a_k,b_k)\}_{k=1}^\infty$, s.t.: $\mathcal{O}= \bigcup_{k=1}^\infty (a_k,b_k)$. Let $A_k:= (a_k,\infty)$ and $B_k:= (-\infty, b_k)$. Then $(a_k,b_k)= A_k\cap B_k$. By the measurability of $f$, $f^{-1} (A_k)$ and $f^{-1} (B_k)$ are measurable sets. Since the measurable sets are a $\sigma$-algebra, then
+            \[
+            f^{-1} (\mathcal{O})= f^{-1} (\bigcup_{k=1}^\infty (A_k\cap B_k))= \bigcup_{k=1}^\infty (f^{-1} (A_k) \cap f^{-1} (B_k))
+            \]
+            is measurable.
+        \end{itemize}
+
+        \item Let $f$ be a continuous real-valued function and let $\mathcal{O}$ be an open set. Since $f$ is continuous, then
+        \[
+        f^{-1} (\mathcal{O})= E\cap \mathcal{U}
+        \]
+        for some open $\mathcal{U}$. Hence, $f^{-1}(\mathcal{O})$ is the intersection of two measurable, so it is measurable. Then by 1, we're done.
+
+        \item We'll see this later.
+        \item \begin{enumerate}
+            \item Consider $A:= \{x\in E\mid f(x)\neq g(x)\}$, which by assumption, is of measure $0$. Note that
+            \[
+            \{x\in E\mid g(x)>c\}= \{ x\in A\mid g(x)>c \} \cup (\{x\in E\mid f(x)>c\} \cap (E\setminus A))
+            \]
+            Since $\{ x\in A\mid g(x)>c\}$ is a subset of a set $A$ of measure zero, then it is measurable. Since $f$ is measurable, then $\{x\in E\mid f(x)>c\}$ is measurable by def. Since $E$ and $A$ are measurable, then $\{x\in E\mid g(x)>c\}$ is measurable, so $g$ is measurable.
+
+            \item $\forall c\in \mathbb{R}$, note that
+            \[
+            \{x\in E\mid f(x)>c\}= \{x\in D\mid f(x)>c\}\cup \{x\in E\setminus D\mid f(x)>c\}
+            \]
+        \end{enumerate}
+    \end{enumerate}
+\end{proof}
+
+\begin{corollary}{of Criteria of Measure Functions Proposition.1}\\
+Let the function $f$ be defined on a measurable set $E$. $f$ is measurable iff $\forall$ Borel set $A$, $f^{-1}(A)$ is measurable.
+\end{corollary}
+
+\begin{proof}
+    \begin{itemize}
+        \item $(\Leftarrow)$: Note that $\forall c\in \mathbb{R}$, $(c,\infty)$ is a Borel set. Hence, we're.
+        \item $(\Rightarrow)$: Consider $\mathcal{M}:= \{A\subseteq \mathbb{R} \mid f^{-1} (A)$ is measurable$\}$. It's easy to check that $\mathcal{M}$ is a $\sigma$-algebra. By 1
+    \end{itemize}
+\end{proof}

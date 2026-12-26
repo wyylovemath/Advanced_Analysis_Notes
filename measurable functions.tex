@@ -1,0 +1,553 @@
+\chapter{Measurable Functions}
+
+\section{Basics}
+
+\subsection{Definition}
+
+\begin{definition}{Extended Real-Valued Functions}\\
+We call $\overline{\mathbb{R}}:= \mathbb{R} \cup \{-\infty,\infty\}$ the set of \textit{extended real numbers}. Furthermore, an \textit{extended real-valued function} is a real-valued function whose codomain allow to include $\pm \infty$.
+\end{definition}
+
+\begin{definition}{Measurable Functions}\\
+An extended real-valued function $f$ defined on $E$ is said to be \textit{measurable} if its domain $E$ is measurable and it satisfies that $\forall$ open $O \subseteq \overline{\mathbb{R}}$, $f^{-1}(O) \in \mathcal{M}$.
+\end{definition}
+
+\begin{proposition}{Equivalent Conditions of Measurable Functions Proposition}\\
+Let the function $f$ have a measurable domain $E$. Then the followings are equivalent:
+\begin{enumerate}
+    \item $\forall c\in \mathbb{R}$, the set $\{x\in E\mid f(x)>c\}$ is measurable.
+    \item $\forall c\in \mathbb{R}$, the set $\{x\in E\mid f(x)\geq c\}$ is measurable.
+    \item $\forall c\in \mathbb{R}$, the set $\{x\in E\mid f(x)<c\}$ is measurable.
+    \item $\forall c\in \mathbb{R}$, the set $\{x\in E\mid f(x)\leq c\}$ is measurable.
+    \item $f$ is measurable.
+\end{enumerate}
+Furthermore, each of these properties implies that $\forall c\in \overline{\mathbb{R}}$, the set $\{ x\in E\mid f(x)=c\}$ is measurable.
+\end{proposition}
+
+\begin{proof}
+    Note that the sets in $1$ and $4$ are complementary in $E$ and that the sets in $2$ and $3$ are complementary in $E$. Hence, $1$ and $4$ are equivalent and $2$ and $3$ are equivalent, since the measurable sets are $\sigma$-algebra.
+    
+    $(1\Rightarrow 2)$: Note that
+        \[
+        \{x\in E\mid f(x)\geq c\}= \bigcap_{k=1}^\infty \{x\in E\mid f(x)>c-\frac{1}{k}\}
+        \]
+        Hence, we're done. Similarly for the reverse direction.
+
+        For the further part, $\forall c\in \overline{\mathbb{R}}$, if $c \in \mathbb{R}$, then note that
+        \[
+        \{x\in E\mid f(x)=c\} =\{x\in E\mid f(x)\geq c\} \cap \{x\in E\mid f(x)\leq c\}
+        \]
+        which by 2,4, is measurable. If, WLOG, $c=\infty$, then note that
+        \[
+        \{x\in E\mid f(x)=c\}= \bigcap_{k=1}^\infty \{x\in E\mid f(x)>k\}
+        \]
+        which, by 1, is measurable.
+\end{proof}
+
+\noindent\textbf{Remark:} Does the converse of the further part hold? The answer is NO. Here is a \textit{counterexample}: Let $A \notin \mathcal{M}$. Consider $f:= \chi_A+ \text{id}$. Then $\forall c\in \overline{\mathbb{R}}, f^{-1} (c) \subseteq \{ c-1,c\} \Rightarrow f^{-1} (c) \in \mathcal{M}$.
+
+\subsection{Criterion}
+
+\begin{proposition}{Criteria of Measurable Functions Proposition}
+\begin{enumerate}
+    \item Let the function $f$ be defined on a measurable set $E$. Then $f$ is measurable iff $\forall$ open $\mathcal{O}$, $f^{-1} (\mathcal{O})$ is measurable.
+    \item A real-valued function that is continuous on its measurable domain is measurable.
+    \item A monotone function that is defined on an interval is measurable.
+    \item Let $f$ be an extended real-valued function on $E$.
+    \begin{enumerate}
+        \item If $f$ is measurable on $E$ and $f=g$ almost everywhere (a.e.) on $E$, then $g$ is measurable on $E$.
+        \item For a measurable subset $D$ of $E$, $f$ is measurable on $E$ iff the restrictions of $f$ to $D$ and $E\setminus D$ are measurable.
+    \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    \begin{enumerate}
+        \item \begin{itemize}
+            \item $(\Leftarrow)$: It's immediately from taking $\mathcal{O}= (c,\infty)$.
+            \item $(\Rightarrow)$: $\forall$ open $\mathcal{O}$, $\exists$ countably many open and bounded intervals $\{(a_k,b_k)\}_{k=1}^\infty$, s.t.: $\mathcal{O}= \bigcup_{k=1}^\infty (a_k,b_k)$. Let $A_k:= (a_k,\infty)$ and $B_k:= (-\infty, b_k)$. Then $(a_k,b_k)= A_k\cap B_k$. By the measurability of $f$, $f^{-1} (A_k)$ and $f^{-1} (B_k)$ are measurable sets. Since the measurable sets are a $\sigma$-algebra, then
+            \[
+            f^{-1} (\mathcal{O})= f^{-1} (\bigcup_{k=1}^\infty (A_k\cap B_k))= \bigcup_{k=1}^\infty (f^{-1} (A_k) \cap f^{-1} (B_k))
+            \]
+            is measurable.
+        \end{itemize}
+
+        \item Let $f$ be a continuous real-valued function and let $\mathcal{O}$ be an open set. Since $f$ is continuous, then
+        \[
+        f^{-1} (\mathcal{O})= E\cap \mathcal{U}
+        \]
+        for some open $\mathcal{U}$. Hence, $f^{-1}(\mathcal{O})$ is the intersection of two measurable, so it is measurable. Then by 1, we're done.
+
+        \item We'll see this later.
+        \item \begin{enumerate}
+            \item Consider $A:= \{x\in E\mid f(x)\neq g(x)\}$, which by assumption, is of measure $0$. Note that
+            \[
+            \{x\in E\mid g(x)>c\}= \{ x\in A\mid g(x)>c \} \cup (\{x\in E\mid f(x)>c\} \cap (E\setminus A))
+            \]
+            Since $\{ x\in A\mid g(x)>c\}$ is a subset of a set $A$ of measure zero, then it is measurable. Since $f$ is measurable, then $\{x\in E\mid f(x)>c\}$ is measurable by def. Since $E$ and $A$ are measurable, then $\{x\in E\mid g(x)>c\}$ is measurable, so $g$ is measurable.
+
+            \item $\forall c\in \mathbb{R}$, note that
+            \[
+            \{x\in E\mid f(x)>c\}= \{x\in D\mid f(x)>c\}\cup \{x\in E\setminus D\mid f(x)>c\}
+            \]
+        \end{enumerate}
+    \end{enumerate}
+\end{proof}
+
+\begin{corollary}{of Criteria of Measure Functions Proposition.1}\\
+Let the function $f$ be defined on a measurable set $E$. $f$ is measurable iff $\forall$ Borel set $A$, $f^{-1}(A)$ is measurable.
+\end{corollary}
+
+\begin{proof}
+    \begin{itemize}
+        \item $(\Leftarrow)$: Note that $\forall c\in \mathbb{R}$, $(c,\infty)$ is a Borel set. Hence, we're.
+        \item $(\Rightarrow)$: Consider $\mathcal{M}:= \{A\subseteq \mathbb{R} \mid f^{-1} (A)$ is measurable$\}$. It's easy to check that $\mathcal{M}$ is a $\sigma$-algebra. By 1, $\mathcal{M}$ contains all of the open sets in $\mathbb{R}$. Hence, by the def of Borel algebra, $\mathcal{M}$ contains all of the Borel sets.
+    \end{itemize}
+\end{proof}
+
+\subsection{Operations}
+
+\begin{theorem}{Operations on Measurable Functions Theorem}\\
+Let $f$ and $g$ be measurable functions on $E$ that are finite a.e. on $E$, let $h$ be a measurable real-valued function defined on $E$ and let $k$ be a continuous real-valued function defined on all of $\mathbb{R}$.
+\begin{enumerate}
+    \item (Linearity / Sum). $\forall \alpha, \beta \in \mathbb{R}$, $\alpha f+\beta g$ is measurable on $E$.
+    \item (Product). $fg$ is measurable on $E$.
+    \item (Composition). $k\circ h$ is measurable on $E$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    \begin{enumerate}
+        \item Let $E_0$ be the set of points in $E$ at which both $f$ and $g$ are finite. If $\alpha=0$, then the function $\alpha f\equiv 0$ is measurable on $E_0$. If $\alpha \neq 0$, then note that $\forall c\in \mathbb{R}$,
+        \[
+        \{x\in E_0 \mid \alpha f(x)>c\} =\begin{cases}
+            \{x\in E_0\mid f(x)>c/\alpha\} &\text{,if }\alpha>0\\
+            \{x\in E_0\mid f(x)<c/\alpha\} &\text{,if }\alpha<0
+        \end{cases}
+        \]
+        which is measurable on $E_0$. 
+        
+        Hence, we may assume now that $\alpha=\beta=1$. Let $x\in E_0$. If $f(x)+g(x)<c$, then $f(x)<c-g(x)$. Then by the density of $\mathbb{Q}$, $\exists q\in \mathbb{Q}$, s.t.:
+        \[
+        f(x)<q< c-g(x)
+        \]
+        Hence,
+        \[
+        \{x\in E_0 \mid f(x)+g(x)<c\} =\bigcup_{q\in \mathbb{Q}} (\{x\in E_0 \mid g(x)< c-q\} \cap \{x\in E_0\mid f(x)<q\})
+        \]
+        Since $\mathbb{Q}$ is countable, then $\{x\in E_0 \mid f(x)+g(x)<c\}$ is measurable on $E_0$.
+
+        Then by the Criteria of Measurable Functions Prop.4.(b), $\alpha f+\beta g$ is measurable on $E$.
+
+        \item Similarly as the last part in the proof of 1, we may assume that $f$ and $g$ are finite on all of $E$. Note that
+        \[
+        fg= \frac{1}{2}((f+g)^2-f^2-g^2)
+        \]
+        Hence, by 1, it suffices wo show that the square function is measurable: $\forall c\in \mathbb{R}$, if $c<0$, then $\{ x\in E\mid f^2(x)>c\}=E$ is measurable. If $c\geq 0$, then note that
+        \[
+        \{x\in E\mid f^2(x)>c\}= \{x\in E\mid f(x)>\sqrt{c} \}\cup \{x\in E\mid f(x)<-\sqrt{c}\}
+        \]
+        which is measurable, by the measurability of $f$.
+
+        \item $\forall$ open $\mathcal{O}$, note that
+        \[
+        (k\circ h)^{-1}(\mathcal{O})= h^{-1}(k^{-1} (\mathcal{O}))
+        \]
+        By the continuity of $k$ and the Criteria of Measurable Functions Prop.1.
+    \end{enumerate}
+\end{proof}
+
+\noindent\textbf{Remark:} \begin{itemize}
+    \item The reason why we need the condition that $f$ and $g$ are finite a.e. on $E$ is that: \begin{itemize}
+        \item if $f(x)=\infty$ and $g(x)=\infty$ for some $x\in E$, then $f-g$ is undefined at $x$, and
+        \item if $f(x)=0$ and $g(x)=\infty$ for some $x\in E$, then $fg$ is undefined at $x$.
+    \end{itemize}
+
+    \item The method for proving 1 can apply to prove an equivalent statement of the def of measurable function: Let the function $f$ be defined on a measurable set $E$. If the set $\{x\in E\mid f(x)>c\}$ is measurable $\forall c\in \mathbb{Q}$, then $f$ is measurable.
+    \begin{proof}
+        $\forall \alpha \in \mathbb{R} \setminus \mathbb{Q}, \exists q\in \mathbb{Q}$, s.t.: $f(x)>q>c$. Hence,
+        \[
+        \{x\in E\mid f(x)>\alpha\}= \bigcup_{q\in \mathbb{Q},q>c} \{x\in E\mid f(x)>q\}
+        \]
+        is measurable set.
+    \end{proof}
+
+    \item The composition of measurable functions may \textit{not} be measurable: Consider the function $\psi$ defined in the Cantor-Lebesgue Homeomorphism Prop. Recall that $\psi$ is continuous and strictly increasing and maps a measurable set $A$ to a nonmeasurable set $\psi(A)$. Extend $\psi$ to a continuous, strictly increasing function that maps $\mathbb{R}$ onto $\mathbb{R}$, e.g.:
+    \[
+    \psi(x) := \begin{cases}
+        x+1&,x\geq 1\\
+        \psi(x) &,x\in [0,1]\\
+        x&, x\leq 0
+    \end{cases}
+    \]
+    Then the function $\psi^{-1}$ is continuous and hence measurable.
+
+    On the other hand, $A$ is a measurable set. Hence, the characteristic function $\chi_A$ is a measurable function. But if $I$ is any open subset containing $1$ but not $0$, then $(\chi_A \circ \psi^{-1})^{-1}= \psi(A)$ is nonmeasurable. Therefore, by the Criteria of Measurable Functions Prop.1, $\chi_A\circ \psi^{-1}$ is \textit{not} measurable.
+
+    The function $\chi_A \circ \psi^{-1}$ is also a counterexample for the composition $k\circ h$ of measurable $k$ and continuous $h$ may \textit{not} be measurable.
+
+    \item \begin{itemize}
+        \item To fix the counterintuitive fact that the composition of measurable functions may \textit{not} be measurable, we need a "stronger measurability":
+        \begin{definition}{Borel Measurable Functions}\\
+        A function $f$ is said to be \textit{Borel measurable} if its domain $E\subseteq \mathbb{R}$ is a Borel set and $\forall c\in \mathbb{R}$, the set $\{ x\in E\mid f(x)>c\}$ is a Borel set.
+        \end{definition}
+
+        \begin{proposition}{Properties of Borel Measurable Functions Proposition}\\
+        Let the function $f:E\subseteq \mathbb{R} \to \mathbb{R}$ be Borel measurable.
+        \begin{enumerate}
+            \item $f$ is Lebesgue measurable.
+            \item $\forall$ Borel set $B$, $f^{-1}(B)$ is a Borel set.
+            \item If $g$ is a Borel measurable function, then $f\circ g$ is also Borel measurable.
+            \item If $g$ is a measurable function, then $f \circ g$ is also measurable.
+        \end{enumerate}
+        \end{proposition}
+
+        \begin{proof}
+            \begin{enumerate}
+                \item Since every Borel set is measurable, then $E$ and $\{x\in E\mid f(x)> c\}$ for each $c\in \mathbb{R}$ are measurable.
+
+                \item Consider $\mathcal{M}:= \{ B\subseteq \mathbb{R} \mid f^{-1} (B)$ is a Borel set$\}$. It's easy to check that $\mathcal{M}$ is a $\sigma$-algebra. $\forall$ open $U\subseteq \mathbb{R}$, $U$ can be written as
+                \[
+                U= \bigcup_{k=1}^\infty ((a_k,\infty) \cap (-\infty ,b_k))
+                \]
+                By the Borel measurability of $f$, $f^{-1}(U)$ is a Borel set. Hence, $\mathcal{M}$ contains all of open sets in $\mathbb{R}$. Therefore, by the def of Borel algebra, $\mathcal{M}$ contains Borel algebra.
+
+                \item $\forall c\in \mathbb{R}$, since $f$ is Borel measurable, then $f^{-1}((c,\infty))$ is a Borel set. Similarly, $g^{-1}(f^{-1}((c,\infty)))$ is a Borel set. Hence, $(f\circ g)^{-1}$ is Borel measurable.
+
+                \item $\forall$ Borel set $B$, since $f$ is Borel measurable, then $f^{-1} (B)$ is a Borel set. By the coro of Criteria of Measurable Functions Prop.1, $(f\circ g)^{-1} (B)= g^{-1} (f^{-1} (B))$ is measurable. Then applying the coro of Criteria of Measurable Functions Prop.1 again, we're done.
+            \end{enumerate}
+        \end{proof}
+
+        \item To fix the counterintuitive fact that the composition of $k\circ h$ of measurable $k$ and continuous $h$, we need a "stronger continuity": Let $f$ be a measurable function and let $g$ be a bijection from $\mathbb{R}$ to $\mathbb{R}$ which has a Lipschitz inverse.
+
+        \begin{proof}
+            $\forall c\in \mathbb{R}$, by the measurability of $f$, we know that $f^{-1} ((c,\infty))$ is measurable. By the Inner Approximation by $F_\delta$ Sets, $\exists$ a $F_\delta$ set $F$ and a set $N$ of measurable zero, s.t.:
+            \[
+            f^{-1} ((c,\infty))= F\sqcup N
+            \]
+            Hence,
+            \[
+            (f\circ g)^{-1} ((c,\infty))= g^{-1} (F\sqcup N)= g^{-1} (F) \cup g^{-1} (N)
+            \]
+            \begin{itemize}
+                \item Since every $F_\delta$ set is a Borel set, then $F$ is a Borel set. Since $g$ is bijective (so is $g^{-1}$) and $g^{-1}$ is Lipschitz, then $g^{-1}$ is continuous. Hence, $\forall$ open $U$, $g^{-1} (U)$ is open. Therefore, similarly as in the proof of the Properties of Borel Measurable Functions Prop.2, we can promote this to Borel sets, namely, $g^{-1} (F)$ is a Borel set, so it is measurable.
+
+                \item By the fixing part of the remark of the Cantor-Lebesgue Homeomorphism Prop, $g^{-1} (N)$ is measurable, since $g^{-1}$ is Lipschitz.
+            \end{itemize}
+            Therefore, $(f\circ g)^{-1} =((c,\infty))= g^{-1} (F) \cup g^{-1} (N)$ is measurable.
+        \end{proof}
+    \end{itemize}
+\end{itemize}
+
+\begin{corollary}{1 of Operations on Measurable Functions Theorem.3}\\
+If $f$ is measurable on $E$, then so are $|f|$ and $|f|^p$ for $p>0$.
+\end{corollary}
+
+\begin{proof}
+    It's immediately from the continuity of the absolute value function and the power function and the Operations on Measurable Functions Theorem.3.
+\end{proof}
+
+\begin{corollary}{2 of Operations on Measurable Functions Theorem.1,3}\\
+Let $\{f_n\}_{n=1}^\infty$ be a sequence of measurable functions defined on a measurable set $E$. Then the set $E_0$ of points $x$ in $E$ at which $\{f_n(x)\}_{n=1}^\infty$ converges is measurable.
+\end{corollary}
+
+\begin{proof}
+    By the Cauchy's Criterion,
+    \begin{align*}
+        E_0&= \{x \in E \mid \forall k\in \mathbb{N}_+,\exists N\in \mathbb{N}_+, \forall n.m\geq N, |f_n(x)-f_m(x)|<\frac{1}{k} \}\\
+        &= \bigcap_{k=1}^\infty \bigcup_{N=1}^\infty \bigcap_{n=N}^\infty \bigcap_{m=N}^\infty \{ x\in E\mid |f_n-f_m|(x)<\frac{1}{k}\}
+    \end{align*}
+    By the Operations on Measurable Functions Theorem.1 and the coro of Operations on Measurable Functions Theorem.3, we see that $|f_n-f_m|$ is measurable. Then by the Equivalent Conditions of Measurable Functions Prop.3, we're done.
+\end{proof}
+
+\begin{definition}{Extrema of Functions}\\
+Let $\{f_k\}_{k=1}^n$ be a finite family of functions with common domain $E$. The function $\max \{f_1,\cdots, f_n\}$ is defined on $E$ by
+\[
+\max \{f_1,\cdots, f_n\}(x):= \max\{ f_1(x),\cdots, f_n(x)\} \text{ for } x\in E
+\]
+Similarly for $\min \{f_1 ,\cdots, f_n\}$.
+\end{definition}
+
+\begin{theorem}{Operations on Measurable Functions Theorem.4}\\
+Let $\{f_k\}_{k=1}^n$ be a finite family of measurable functions with common domain $E$. Then the functions $\max \{f_1,\cdots, f_n\}$ and $\min \{f_1,\cdots, f_m\}$ are measurable.
+\end{theorem}
+
+\begin{proof}
+    $\forall c\in \mathbb{R}$, note that
+    \[
+    \{x\in E\mid \max \{f_1,\cdots, f_n\} (x)>c\} = \bigcup_{k=1}^n \{x\in E\mid f_k(x)>c\}
+    \]
+    This set is then measurable. Hence, the function $\max \{f_1,\cdots, f_n\}$ is measurable on $E$. Similarly for $\min \{f_1,\cdots, f_n\}$.
+\end{proof}
+
+\begin{corollary}{3 of Operations on Measurable Functions Theorem.4}\\
+Let the function $f$ be defined on $E$. If $f$ is measurable on $E$, then the associated functions $|f|$, $f^+$ and $f^-$ defined on $E$ by
+\[
+|f|(x):= \max\{ f(x), -f(x)\}, f^+(x):= \max\{ f(x),0\} \text{ and } f^-(x):= \max\{ -f(x),0\}
+\]
+are measurable.
+\end{corollary}
+
+\section{Simple Approximation Theorem}
+
+\begin{definition}{Sequential Convergence}\\
+Let $\{f_n\}_{n=1}^\infty$ be a sequence of functions with common domain $E$, let $f$ be a function defined on $E$ and let $A$ be a subset of $E$.
+\begin{itemize}
+    \item The sequence $\{f_n\}_{n=1}^\infty$ \textit{converges to $f$ pointwise on $A$} if $\forall x\in A$,
+    \[
+    \lim_{n\to \infty} f_n(x) =f(x)
+    \]
+    \item The sequence $\{f_n\}_{n=1}^\infty$ \textit{converges to $f$ pointwise a.e. on $A$} if it converges to $f$ pointwise on $A\setminus B$, where $m(B)=0$.
+    \item The sequence $\{f_n\}_{n=1}^\infty$ \textit{converges to $f$ uniformly on $A$} if $\forall \epsilon>0, \exists N\in \mathbb{N}_+$, s.t.: $\forall n\geq N$,
+    \[
+    |f-f_n|< \epsilon \text{ on }A
+    \]
+\end{itemize}
+\end{definition}
+
+\noindent\textbf{Remark:} Recall that the pointwise limit of continuous functions may \textit{not} be continuous and that the pointwise limit of Riemann integrable functions may \textit{not} be Riemann integrable. But as for the measurability, the pointwise limit has much better stability behavior:
+
+\begin{proposition}{Closure of Measurable Functions under Pointwise Limits Proposition}\\
+Let $\{ f_n\}_{n=1}^\infty$ be a sequence of measurable functions on $E$ that converges pointwise a.e. on $E$ to the function $f$. Then $f$ is measurable.
+\end{proposition}
+
+\begin{proof}
+    Let $E_0$ be a subset of $E$, s.t.: $m(E_0)=0$ and $\{ f_n\}_{n=1}^\infty$ converges to $f$ pointwise on $E\setminus E_0$. Since $m(E_0)=0$, then by the Criterion of Measurable Functions Prop.4.(b), we may assume that the sequence converges pointwise on all of $E$.
+
+    Fix $c\in \mathbb{R}$. Note that since $\forall x\in E, \lim_{n\to \infty} f_n(x)=f(x)$, then
+    \[
+    \{ x\in E\mid f(x)<c\}= \bigcup_{n,k=1}^\infty \bigcap^{\infty}_{j=k} \{ x\in E\mid f_j(x) <c- 1/n\}
+    \]
+    Since $f_j$ is measurable, then the set $\{ x\in E\mid f(x)<c\}$ is measurable.
+\end{proof}
+
+
+
+\begin{definition}{Simple Functions}\\
+A real-valued function $\varphi$ defined on a measurable set $E$ is called \textit{simple} if it can be expressed as
+\[
+\varphi= \sum_{k=1}^n c_k \cdot \chi_{E_k}
+\]
+\end{definition}
+
+
+\noindent\textbf{Remark:} \begin{itemize}
+    \item By the Equivalent Conditions of Measurable Functions Prop is measurable. This expression of $\varphi$ as a linear combination of characteristic functions is called the \textit{canonical representation of the simple function $\varphi$}.
+
+    \item Simple functions have an algebraic structure: Simple functions are closed under addition, multiplication, maxima and minima.
+\end{itemize}
+
+
+
+\begin{theorem}{Simple Function Approximation}
+\begin{enumerate}
+    \item Let $f$ be a measurable real-valued function on $E$. Assume $f$ is bounded on $E$, i.e.: $|f|\leq M$ on $E$ for some $M\geq 0$. Then $\forall \epsilon>0, \exists$ simple functions $\varphi_\epsilon$ and $\psi_\epsilon$ defined on $E$, s.t.: on $E$, we have:
+\[
+\varphi_\epsilon \leq f \leq \psi_\epsilon \text{ and } 0\leq \psi_\epsilon -\varphi_\epsilon <\epsilon
+\]
+    \item An extended real-valued function $f$ on a measurable set $E$ is measurable iff there is a sequence $\{ \varphi_n\}_{n=1}^\infty$ of simple functions on $E$ which converges pointwise on $E$ to $f$ and has the property that $\forall n$, on $E$,
+\[
+|\varphi_n| \leq |f|
+\]
+In particular, if $f$ is nonnegative, then we may choose $\{\varphi_n\}_{n=1}^\infty$ to be increasing, i.e.: $\forall x, \varphi_n(x) \leq \varphi_{n+1}(x)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\begin{enumerate}
+    \item By the boundedness of $f(E)$, we can choose an open bounded interval $(c,d)$ containing $f(E)$. Let $c=y_0 <y_1< \cdots< y_n=d$ be a partition of $[c,d]$, s.t.: $y_k-y_{k-1} <\epsilon$. For each $1\leq k\leq n$, define
+    \[
+    I_k:= [y_{k-1}, y_k) \text{ and } E_k:= f^{-1} (I_k)
+    \]
+    which are measurable. Then we can define the simple functions $\varphi_\epsilon$ and $\psi_\epsilon$ on $E$ by
+    \[
+    \varphi_\epsilon := \sum_{k=1}^n y_{k-1} \cdot \chi_{E_k} \text{ and } \psi_\epsilon:= \sum_{k=1}^n y_k\cdot \chi_{E_k}
+    \]
+    $\forall x\in E,\exists! 1\leq k\leq n$, s.t.: $y_{k-1} \leq f(x)< y_k$. Hence,
+    \[
+    \varphi_\epsilon (x)= y_{k-1} \leq f(x)< y_k =\psi_\epsilon (x)
+    \]
+    \item \begin{itemize}
+        \item ($\Leftarrow$) is immediately from the Closure of Measurable Functions under Pointwise Limits Prop.
+        \item ($\Rightarrow$): We first assume $f\geq 0$ on $E$. Let $n\in \mathbb{N}_+$ and then define $E_n:= \{x\in E\mid f(x)\leq n\}$, which is a measurable set, so the restriction of $f$ to $E_n$ is a nonnegative bounded function. By the Simple Approximation Lemma, we may select simple functions $\varphi_n$ and $\psi_n$ defined on $E_n$, s.t.: on $E_n$,
+        \[
+        0\leq \varphi_n \leq f\leq \psi_n \text{ and } 0\leq \psi_n- \varphi_n \leq 1/n
+        \]
+        Hence, we have: on $E_n$
+        \[
+        0\leq \varphi_n \leq f\text{ and } 0\leq f-\varphi_n \leq \psi_n- \varphi_n \leq 1/n
+        \]
+        Extend $\varphi_n$ to all of $E_n$ by setting $\varphi_n (x):= n$ if $f(x)= \infty$, i.e.: $\exists N\in \mathbb{N}_+$, s.t.: $f(x)<N$, then
+        \[
+        0\leq f(x)- \varphi_n(x)\leq 1/n,\forall n\geq N
+        \]
+        Hence, $\lim_{n\to \infty} \varphi_n(x)= f(x)$. Otherwise, if $f(x)= \infty$, then
+        \[
+        \lim_{n\to \infty} \varphi_n(x)= \lim_{n\to \infty} n=\infty= f(x)
+        \]
+        By replacing each $\varphi_n$ with $\max\{ \varphi_1,\cdots, \varphi_n\}$, we have $\{\varphi_n\}$ is increasing.
+
+        For the general case, note that $f= f_+- f_-$. Hence, by the above and the Operations on Measurable Functions Prop.1, we're done.
+    \end{itemize}
+\end{enumerate}
+\end{proof}
+
+\noindent\textbf{Remark:} \begin{itemize}
+    \item We can strengthen convergence by relaxing the requirements for functions:
+    \begin{definition}{Semisimple Functions}\\
+    A real-valued measurable function is said to be \textit{semisimple} if it takes only a countable number of values.
+    \end{definition}
+
+    \begin{proposition}{Semisimple Uniform Approximation Proposition}\\
+    Let $f$ be a measurable function on $E$. Then there is a sequence of semisimple functions $\{f_n\}_{n=1}^\infty$ on $E$ that converges to $f$ uniformly on $E$.
+    \end{proposition}
+
+    \begin{proof}
+        Fix $x\in \mathbb{N}_+$. For $k\in \mathbb{Z}$, consider $I_{n,k}:= [k/ n, (k+1)/n)$ for $k\in \mathbb{Z}$ and then define $E_k:= f^{-1} (I_{n,k})$ which by the measurability of $f$, is measurable. Hence, we can define a sequence of semisimple functions $\{ f_n\}_{n=1}^\infty$ by
+        \[
+        f_n(x):= \sum_{k=-\infty}^\infty \frac{k}{n} \cdot \chi_{E_{n,k}} (x)
+        \]
+        $\forall x\in E, \exists n,k$, s.t.: $f(x) \in I_{n,k}$. Hence,
+        \[
+        |f(x)-f_n(x)| =f(x)-\frac{k}{n} \leq \frac{k+1}{n}- \frac{k}{n}= \frac{1}{n} \xrightarrow{n\to \infty}0
+        \]
+        so $\{f_n\} \to f$. Since $1/n$ is independent of $x$, then this convergence is uniform.
+    \end{proof}
+
+    \item If $f$ is bounded measurable function defined on $E$, then we can partition $(-M,M) \supseteq f(E)$ into finitely many disjoint intervals and then define an increasing sequence $\{ \varphi_n\}_{n=1}^\infty$ of single functions which converges to $f$ uniformly on $E$.
+\end{itemize}
+
+
+\section{Formulation of Littilewood's Principles}
+
+\noindent\textbf{Method} (\textit{Littlewood's Principles}).
+\begin{enumerate}
+    \item Every bounded measurable set is "nearly" a finite union of disjoint open sets.
+    \item Every measurable function is "nearly" continuous.
+    \item Every pointwise convergent sequence of measurable functions is "nearly" uniformly convergent.
+\end{enumerate}
+
+\noindent\textbf{Remark:} Littlewood's first principle is formulated by the Characterization for Measurable Sets of Finite Outer Measure Thm. This section will present the formulation of Littlewood's second principle -- Lusin's Thm, and of Littlewood's third principle -- Egoroff's Thm.
+
+\subsection{Egoroff's Theorem}
+
+\begin{theorem}{Egoroff's Theorem}\\
+Assume $E$ has finite measure. Let $\{ f_n\}_{n=1}^\infty$ be a sequence of measurable functions on $E$ that converges pointwise on $E$ to the real-valued function $f$. Then $\forall \epsilon>0,\exists$ a closed set $F$ contained in $E$, s.t.: $\{ f_n\} \to f$ uniformly on $F$ and that $m(E\setminus F)<\epsilon$.
+\end{theorem}
+
+\begin{proof}
+    \begin{lemma}
+        Under the assumption of Egoroff's Thm, $\forall \eta>0, \forall \delta >0,\exists$ a measurable subset $A$ of $E$ and an index $N$, s.t.:
+        \[
+        |f_n- f|<\eta \text{ on }A \text{, }\forall n\geq N \text{ and } m(E\setminus A)<\delta
+        \]
+    \end{lemma}
+    \begin{proof}
+        \textit{of lemma.} Since $f$ is a real-valued function, then $\forall k$, the function $|f-f_k|$ is well-defined. Then by the Operations on Measurable Functions Thm, the set $\{ x\in E\mid |f(x)- f_n(x)|<\eta \}$ is measurable. Hence,
+        \[
+        E_n:= \{x\in E\mid |f(x)-f_k(x)|<\eta,\forall k\geq n\}= \bigcup_{k=n}^\infty \{x\in E\mid |f(x)-f_k(x)|<\eta\}
+        \]
+        is measurable. Note that $\{E_n\}_{n=1}^\infty$ is ascending and that $E= \bigcup_{n=1}^\infty E_n$, since $\{f_n\}$ converges pointwise to $f$ on $E$. Hence, by the Continuity of Lebesgue Measure Thm, we have:
+        \[
+        m(E)= \lim_{n\to \infty} m(E_n)
+        \]
+        Since $m(E)<\infty$ by assumption, then $\exists$ an index $N$, s.t.: $m(E_N) >m(E)-\epsilon$. Then the set $A=E_N$ is the desired measurable subset of $E$.
+    \end{proof}
+    $\forall n\in \mathbb{N}_+$, let $A_n$ be a measurable subset of $E$ and $N(n)$ be an index which satisfy the conclusion of the preceding lemma with $\eta=1/n$ and $\delta=\epsilon/ 2^{n+1}$, i.e.:
+    \[
+    |f_k-f| <\frac{1}{n} \text{ on }A_n,\forall k\geq N(n) \text{ and }m(E\setminus A_n)<\frac{\epsilon}{2^{n+1}}
+    \]
+    Define $A:= \bigcap_{n=1}^\infty A_n$. Then by the Properties of Outer Measure Prop.3, we have:
+    \[
+    m(E\setminus A)= m(\bigcup_{n=1}^\infty (E\setminus A_n)) \leq \sum_{n=1}^\infty m(E\setminus A_n)<\sum_{n=1}^\infty \frac{\epsilon}{2^{n+1}} =\frac{\epsilon}{2}
+    \]
+    Choose and index $n_0$ such that $1/n_0<\epsilon$. Then $|f_k-f|<1/n_0$ on $A_{n_0}, \forall k\geq N(n_0)$. Since $A\subseteq A_{n_0}$ and $1/n_0<\epsilon$, then
+    \[
+    |f_k-f|<\epsilon \text{ on } A,\forall k\geq N(n_0)
+    \]
+    Hence, $\{f_n\}_{n=1}^\infty$ converges to $f$ uniformly on $A$ and $m(E \setminus A)<\epsilon/2$. Finally, by the Inner Approximation by Closed Sets, $\exists$ closed $F\subseteq A$, s.t.: $m(A\setminus F)<\epsilon /2$. Therefore, we're done.
+\end{proof}
+
+\noindent\textbf{Remark:} \begin{itemize}
+    \item Consider $E=[0,\infty)$ of infinite measure and $f_n:[0,\infty)\to \mathbb{R}$ given by
+    \[
+    f_n(x):= \chi_{[n,n+1)} (x)
+    \]
+    Then $f_n \to f\equiv 0$ pointwise on $E$. But, the Egoroff's Thm fails: Suppose on the contrary that $\exists$ closed $F\subseteq E$, s.t.: $f_n\to 0$ uniformly on $F$ and $m(E\setminus F)<1/2$. Then $\exists$ index $N$, s.t.: $\forall x\in F,\forall n\geq N,$
+    \[
+    |f_n(x)-0|<\frac{1}{2}
+    \]
+    By the def of $f_n$, the values of $f_n$ are only $0$ or $1$. Hence, $\forall x\in F,\forall n\geq N, f_n(x)=0$, i.e.: $F\cap [n,n+1)=\emptyset, \forall n\geq N$, so $F\subseteq [0,N)$. Therefore,
+    \[
+    m(E\setminus F) \geq m([0,\infty)\setminus [0,N))=m([N,\infty))=\infty
+    \]
+    contradiction.
+    \item The Egoroff's Thm still holds if the converge to $f(x)$ pointwise a.e. and finite a.e.
+    \begin{proof}
+        Consider $\mathcal{A}:= \{x\in E\mid f_n(x)$ doesn't converge to $f(x)$ pointwise$\}$ and $\mathcal{B}:= \{x\in E\mid |f(x)| =\infty\}$. By our new assumption, $m(\mathcal{A})= m(\mathcal{B})=0$. Then we can apply the Egoroff's Thm on $E\setminus (\mathcal{A} \cup \mathcal{B})$ to get the desired $F$.
+    \end{proof}
+\end{itemize}
+
+\subsection{Lusin's Theorem}
+
+\begin{lemma}{Lusin's Theorem for Simple Functions}\\
+Let $f$ be a simple function defined on a measurable set $E$. Then $\forall \epsilon>0,\exists$ a continuous function $g$ on $\mathbb{R}$ and a closed set $F\subseteq E$, s.t.:
+\[
+f=g \text{ on } F \text{ and } m(E\setminus F)<\epsilon
+\]
+\end{lemma}
+
+\begin{proof}
+    Let $f= \sum_{k=1}^n a_k\cdot \chi_{E_k}$. Since $\{E_{k}\}_{k=1}^\infty$ is disjoint, then by the Inner Approximation by Closed Sets, $\forall k,\exists$ closed $F_k \subseteq E_k$, s.t.:
+    \[
+    m(E_k\setminus F_k) <\epsilon/n
+    \]
+    Set $F:= \bigcup_{k=1}^n F_k$, which is closed. By the Properties of Measurability Prop.3,
+    \[
+    m(E\setminus F)= m(\bigcup_{k=1}^n E_k \setminus F_k) \xlongequal{3} \sum_{k=1}^n m(E_k \setminus F_k)<\epsilon
+    \]
+    Define $g$ on $F$ to take $a_k$ on $F_k$ for $1\leq k\leq n$. Since $\{F_k\}_{k=1}^n$ is disjoint, then $g$ is well-defined. $\forall x\in F, \exists i$, s.t.: $x\in F_i$ and $x\notin F_k, \forall k\neq i$. Since $\bigcup_{k\neq i} F_k$ is closed, then $\exists$ open interval that contains $x$ and is disjoint from $\bigcup_{k\neq i}F_k$, so $g$ is continuous on $F$. Then by the Tietz extension Thm, the extension of $g$ on all of $\mathbb{R}$ is the desired function.
+\end{proof}
+
+\noindent\textit{Appendix:} The statement of Tietz Extension Thm: A bounded continuous function on a closed subset of a metric spaces can be extended to a bounded continuous function on $S$.
+
+\begin{theorem}{Lusin's Theorem}\\
+Let $f$ be a real-valued (or extended real-valued but finite a.e.) measurable function on $E$. Then $\forall \epsilon>0,\exists$ a continuous function $g$ on $\mathbb{R}$ and a closed set $F\subseteq E$, s.t.:
+\[
+f=g \text{ on } F\text{ and } m(E\setminus F)<\epsilon
+\]
+\end{theorem}
+
+\begin{proof}
+    We first deal with the case of $m(E)<\infty$. By the Simple Approximation Thm, $\exists$ a sequence $\{f_n\}_{n=1}^\infty$ of simple functions defined on $E$ that converges to $f$ pointwise on $E$. $\forall n\in \mathbb{N}_+$, by the Lusin's Thm for Simple Functions, $\exists$ a continuous function $g_n$ on $\mathbb{R}$ and a closed $F_n\subseteq E$, s.t.:
+    \[
+    f_n=g_n \text{ on } F_n \text{ and } m(E\setminus F_n)<\epsilon/ 2^{n+1}
+    \]
+    By the Egoroff's Thm, $\exists$ closed $F_0 \subseteq E$, s.t.: $\{f_n\}_{n=1}^\infty \to f$ uniformly on $F_0$ and $m(E\setminus F_0)<\epsilon/2$. Define $F:= \bigcap_{n=0}^\infty F_n$, which is closed. Then by the PRoperties of Outer Measure Prop.3,
+    \[
+    m(E\setminus F) = m((E\setminus F_0) \cup (\bigcup_{n=1}^\infty (E\setminus F_n))) \overset{3}{<} \epsilon/2 +\sum_{n=1}^\infty \epsilon/2^{n+1}=\epsilon 
+    \]
+    Since every $f_n$ is continuous on $F\subseteq F_n$ and since $\{f_n\} \to f$ uniformly on $F\subseteq F_0$, then $f$ is continuous on $F$. Hence, there is a continuous function $g$ extends $f$ on $\mathbb{R}$.
+
+    For the case of $m(E)= \infty$, consider $E_n:= E\cap [n,n+1)$ and hence $E= \bigcup_{n=-\infty} ^\infty E_n$. For each $n$, define $F^n$ to be the desired closed subset of $E_n$ with respect to $\epsilon/ 2^{|n|+2}$ and then define $F:= \bigcup_{n=-\infty} ^\infty F^n$. Then by the Properties of Outer Measure Prop.3,
+    \[
+    m(E\setminus F)=,(\bigcup_{n=-\infty}^\infty E_n\setminus F^n)\leq \sum_{n=-\infty} ^\infty m(E_n\setminus F^n)<\epsilon
+    \]
+    $\forall$ limit point $x$ of $F$, $\exists n$, s.t.: $x\in F^n \subseteq [n,n+1)$. If $x=n$, then $\forall$ small neighborhood $U$ of $x$, $U\cap F^k \neq \emptyset$ for finitely many $k$. Hence, $x$ is a limit point of finitely many $F^k$. By the closed-ness of $F^k$, $x$ is in them, so in $F$. Otherwise, if $x\in (n,n+1)$, then every open $x\in U\subseteq (n,n+1)$ intersects $F^n$, so similarly as above, $x\in F^n \subseteq F$. Therefore, $F$ is closed.
+
+    $\forall x\in F,\exists! m$, s.t.: $x\in F^m$. Then $\exists$ open $V\ni x$ disjoint from $\bigcup_{n\neq m}F^n$, i.e.
+    \begin{equation*}
+        V\cap F=V\cap F^m \tag{*}
+    \end{equation*}
+    By the conclusion in the case of finite measure, $f$ is continuous on $F^m$, so by $(*)$, $f$ is continuous on $F$. Then $\exists$ continuous $g$ extending $f$, so we're done.
+\end{proof}
+
+
+\noindent\textbf{Remark:} The extension of Lusin's Thm to the case that $f$ is not necessary real-valued, but may be finite a.e. also holds.
+
+\begin{proof}
+    Consider $E_\infty:= \{ x\in E\mid |f(x)|=\infty\}$, which by our new assumption is of measure zero. Hence, $f|_{E\setminus E_\infty}$ is a real-valued measurable function on $E\setminus E_\infty$. By the Lusin's Thm, $\forall \epsilon>0,\exists$ closed $F\subseteq E\setminus E_\infty$, s.t.: $f|_F$ is continuous and $m((E\setminus E_\infty) \setminus F)<\epsilon$. Hence,
+    \[
+    m(E\setminus F)\leq m(E_\infty)+ m((E\setminus E_\infty) \setminus F)<\epsilon
+    \]
+\end{proof}

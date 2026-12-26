@@ -1,0 +1,1058 @@
+\chapter{$L^p$ Spaces}
+
+\noindent When studying $L^p$ spaces, from now on, if not emphasized, then we take it for granted that $E$ is a measurable set and that $\mathcal{F}$ is the family of all extended real-valued functions which are finite a.e.
+
+\section{Definition of $L^p$ space}
+
+\subsection{Normed Linear Spaces}
+
+\definition{Equivalence relation in $\mathcal{F}$}\\
+Let $f, g\in\mathcal{F}$. We say that $f\sim g$ if $f = g$ a.e. on $E$.
+
+\definition{Normed Linear Spaces (n.l.s.)}\\
+Let $X$ be a linear space over $\mathbb{R}$, and let $\|\cdot\|: X\to \mathbb{R}$ be a function defined on $X$. $\big(X, \|\cdot\|\big)$ is called a \textit{normal linear space} (n.l.s.) if the following properties hold:
+\begin{enumerate}
+\item \textit{Nonnegativity}: $\|f\|\ge 0 \quad \forall f\in X$ and $\|f\| = 0 \iff f = 0$ .
+\item \textit{Positive homogeneity}: $\|\alpha f\| = |\alpha|\|f\| \quad \forall\alpha\in\mathbb{R}, f\in X$.
+\item \textit{Triangle inequality}: $\|f + g\|\le\|f\| + \|g\| \quad \forall f, g\in X$.
+\end{enumerate}
+In this case, $\|\cdot\|$ is called a \textit{norm} on $X$.
+
+\noindent\textbf{Remark}: Norm $\Rightarrow$ distance function, e.g.: $d(f,g) := \| f-g\|$.
+
+\noindent\textbf{Example}:
+\begin{itemize}
+\item $\mathcal{C}[a,b]:=$ the family of all continuous functions on $[a,b]$, $||f||= \max_{a\leq x\leq b} |f(x)|<\infty$ is a complete n.l.s where the completeness is because every Cauchy sequence converges in the space.
+\item $\mathcal{D}_{[a, b]} :=$ the family of all differentiable functions on $[a, b]$ with the same ``sup-norm'', which is \underline{not} complete since $f_n(x) = \sqrt{x^2 + \frac{1}{n}}\to|x|$ where $|x|$ is \underline{not} differentiable.
+\item $L^1[a, b] :=$ the family of all ($L$-)integrable functions, $\|f\|_{L^1} = \|f\|_1 := \int_a^b|f|\,dm < \infty$. Then $\big(L^1, \|\cdot\|_1\big)$ is a n.l.s.
+\item $1\le p < \infty$. $L^p[a, b] :=$ the family of all functions $f$ on $[a, b]$,
+\[
+\|f\|_{L^p} = \|f\|_p := \left(\int_a^b|f|^pdm\right)^{1/p} < \infty. \quad\text{Then}\quad \big(L^p, \|\cdot\|_p\big)\text{ is a n.l.s.}
+\]
+More generally,
+\[
+\begin{cases}
+L^p(E) := \big\{f\in\mathcal{F} : \int_E|f|^p dm< \infty\big\}, & 1\le p < \infty,\ p\in\mathbb{R}\\[2mm]
+\|f\|_p := \left(\int_E|f|^pdm\right)^{1/p} & \\
+\end{cases}
+\]
+Furthermore, 
+\[
+\begin{cases}
+L^{\infty}(E) := \big\{f\in\mathcal{F} : \exists M > 0, \text{s.t.: } |f(x)|\le M \text{ a.e. on } E\big\}\\[2mm]
+\|f\|_{\infty} := \inf\big\{M > 0 \mid |f|\le M \text{ a.e. on } E\big\} \text{ which is called the essential supremum}
+\end{cases}
+\]
+\end{itemize}
+
+\begin{proposition}
+$L^p(E)$ is a n.l.s. where $1\le p \le \infty$, $p\in\mathbb{R}$, i.e.:
+\begin{enumerate}
+\item $\|f\|_p\ge 0$ and $\|f\|_p = 0 \iff f = 0$ a.e. on $E$
+\item $\|\alpha f\|_p = |\alpha|\cdot\|f\|_p$, $\forall\alpha\in\mathbb{R}$.
+\item $\|f + g\|_p\le\|f\|_p + \|g\|_p$, $\forall f, g\in L^p(E)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    We only show 3: For $p=\infty$, consider $E_M(f) := \{x\in E: |f(x)| >M\}$. Note that $m(E_M(f))=0$ iff $\| f\|_\infty \leq M$. Since
+    $$E_M(f+g) \subseteq \bigcup_{a\in \mathbb{Q}_+} \big(E_{M-a}(f) \cap E_a(g)\big)$$
+    then $\big(m($RHS$)=0 \Rightarrow m($LHS$)=0\big)$. This implies that $\| f\|_{\infty} +\| g\|_\infty \ge \|f+g\|_\infty$. 
+
+    Then for $1\leq p<\infty$, we'll show this later.
+\end{proof}
+
+\noindent\textbf{Remark}: For $1\leq p<\infty$, the inequality $\|f+g\|_\infty \le \|f\|_p +\|g\|_p$ is called the \textit{Minkowski inequality}.
+
+\subsection{Important Inequalities}
+
+\begin{theorem}
+\textit{Young Inequality}. $\forall a, b\in\mathbb{R}_+$, we have:
+\[
+ab\le\frac{a^p}{p} + \frac{b^q}{q}, \quad \forall 1 < p < \infty, \text{ with } q := \frac{p}{p - 1}.
+\]
+\end{theorem}
+
+\noindent\textbf{Remark}: $q := \frac{p}{p - 1}$ here is defined to be the \textit{conjugate} of $p$, i.e.: $\frac{1}{q} + \frac{1}{p} = 1$ and the pair $(p,q)$ is called the \textit{conjugate exponents}.
+
+\begin{proof}
+Consider $\varphi(x) := \frac{1}{p}x^p + \frac{1}{q} - x$, $\forall x\ge 0$, with:
+\[
+\varphi(0) = \frac{1}{q}, \quad \varphi(1) = \frac{1}{p} + \frac{1}{q} - 1 = 0, \quad\text{and}\quad \varphi'(x) = x^{p - 1} - 1\begin{cases}
+< 0 & \text{, if } 0\le x < 1\\
+= 0 & \text{, if } x = 1\\
+> 0 & \text{, if } x > 1
+\end{cases}
+\]
+Hence, $\varphi(x)\ge\varphi(1) = 0$. Set $x_0 := \frac{a}{b^{q - 1}}$. Then
+\[
+\varphi(x_0) = \frac{1}{p}\cdot\frac{a^p}{b^{(q - 1)p}} + \frac{1}{q} - \frac{a}{b^{q - 1}} = \frac{1}{p}\cdot\frac{a^p}{b^q} + \frac{1}{q} - \frac{a}{b^{q - 1}}.
+\]
+Since $\varphi(x_0)\ge 0$, then
+\[
+\frac{1}{p}\cdot\frac{a^p}{b^q} + \frac{1}{q}\ge\frac{a}{b^{q - 1}} \xRightarrow{b > 0} \frac{a^p}{p} + \frac{b^q}{q}\ge\frac{a}{b^{q - 1}}\cdot b^q = ab.
+\]
+\end{proof}
+
+\begin{theorem}
+\textit{Hölder's Inequality}. $\forall p\in[1, \infty)$, let $q = \frac{p}{p - 1}$ be the conjugate of $p$. Then
+\[
+\int_E|fg|\le\|f\|_p\,\|g\|_q \quad \forall f\in L^p(E),\ g\in L^q(E).
+\]
+\end{theorem}
+
+\begin{proof}
+If $p = 1$, then $q = \infty \Rightarrow \int_E|fg|= \int_E |f||g|\le\int_E|f|\cdot\|g\|_{\infty} = \|g\|_{\infty}\int_E|f| := \|f\|_1\|g\|_{\infty}$. Otherwise, if $1 < p < \infty$, then set
+\[
+a := \frac{|f(x)|}{\|f\|_p} \quad\text{and}\quad b := \frac{|g(x)|}{\|g\|_q}.
+\]
+Then by the Young Inequality, we have:
+\[
+\frac{|f(x)g(x)|}{\|f\|_p\,\|g\|_q}\le\frac{1}{p}\left(\frac{|f(x)|}{\|f\|_p}\right)^p + \frac{1}{q}\left(\frac{|g(x)|}{\|g\|_q}\right)^q
+\]
+Hence, compute:
+\begin{align*}
+    \int_E\frac{|f(x)g(x)|}{\|f\|_p\,\|g\|_q} &\le\int_E\left(\frac{|f(x)|}{\|f\|_p}\right)^p\frac{1}{p} + \int_E\left(\frac{|g(x)|}{\|g\|_q}\right)^q\frac{1}{q}\\
+    &= \frac{1}{p}\left(\frac{1}{\|f\|_p}\right)^p\int_E|f|^p + \frac{1}{q}\left(\frac{1}{\|g\|_q}\right)^q\int_E|g|^q\\
+    &:= \frac{1}{p}\left(\frac{1}{\|f\|_p}\right)^p\|f\|_p^p + \frac{1}{q}\left(\frac{1}{\|g\|_q}\right)^q\|g\|_q^q\\
+    &= \frac{1}{p} + \frac{1}{q} := 1
+\end{align*}
+\end{proof}
+
+\begin{corollary}
+\textit{1 of Hölder's Inequality: Cauchy-Schwarz Inequality}. Let $f, g\in L^2(E)$. Then
+\[
+\int_E|fg|\le\left(\int_E|f|^2\right)^{\frac{1}{2}}\left(\int_E|g|^2\right)^{\frac{1}{2}}
+\]
+\end{corollary}
+
+\noindent\textbf{Remark}: By the Cauchy-Schwarz inequality, we can well-defined-ly define an inner product $\langle f,g\rangle_{L^2} := \int_Efg \,dm$ $\forall f,g \in L^2(E)$ in $L^2$-space.
+
+\begin{corollary}
+\textit{2 of Hölder's Inequality}. Suppose $m(E) < \infty$. Then $L^p(E)$ is decreasing w.r.t. $p\in[1, \infty]$. Furthermore, if $p_1\le p_2$ and $f\in L^{p_2}(E)$, then
+\[
+\|f\|_{p_1}\le C\,\|f\|_{p_2} \quad\text{where } C = m(E)^{\frac{1}{p_1} - \frac{1}{p_2}}
+\]
+\end{corollary}
+
+\begin{proof}
+For the first statement, if $1\le p_1 < p_2 < \infty$ and $g\in L^{p_2}(E)$, then define $p = p_2/p_1>1$. Since
+\[
+\int_E\big|g^{p_1}\big|^p = \int_E|g|^{p_1p} = \int_E|g|^{p_2} < \infty
+\]
+then $g^{p_1}\in L^p(E)$. Moreover, since $m(E) < \infty$, then $\chi_E\in L^q(E)$ where $q$ is the conjugate of $p$. Hence, by the Hölder's Inequality,
+\[
+\int_E|g|^{p_1} = \int_E|g|^{p_1}\cdot\chi_E\le\big\|g^{p_1}\big\|_p\,\|\chi_E\|_q = \left(\int_E\big|g^{p_1}\big|^p\right)^{1/p}\left(\int_E\chi_E^q\right)^{1/q}
+\]
+\[
+= \left(\int_E|g|^{p_2}\right)^{p_1/p_2}\left(\int_E 1\right)^{1/q} = \left(\int_E|g|^{p_2}\right)^{p_1/p_2} m(E)^{1/q} < \infty
+\]
+Therefore, $g\in L^{p_1}(E)$. For the case of $p_2 = \infty$, $\forall g\in L^{\infty}(E)$, $\exists M > 0$, s.t.: $|g|\le M$ a.e. on $E$, so $\forall p\in[1, \infty)$, $|g|^p\le M^p$ a.e. on $E$. Hence,
+\[
+\int_E|g|^p\le\int_E M^p = M^p\cdot m(E) < \infty
+\]
+i.e.: $g\in L^p(E)$. Therefore, we're done for the monotonicity of $L^p(E)$ w.r.t. $p\in[1, \infty]$. For the further part, in fact we've done for this part:
+\[
+\|f\|_{p_1} = \left(\int_E|f|^{p_1}\right)^{1/p_1}\le\left(\int_E|f|^{p_2}\right)^{1/p_2} m(E)^{1/q_2} = \|f\|_{p_2}\,m(E)^{\frac{1}{p_1} - \frac{1}{p_2}}.
+\]
+\end{proof}
+
+\noindent\textbf{Remark}: The condition $m(E) < \infty$ can \textit{not} be removed: Consider $E = [1, \infty)$ and $f(x) = \frac{1}{\sqrt{x}\,(1 + \ln x)}$, for $x\ge 1$. Then
+\[
+\int_1^{\infty}|f|^p = \int_1^{\infty}\frac{1}{x^{p/2}\,(1 + \ln x)^p}\,dx = \int_1^{\infty}\frac{1}{e^{u(p/2 - 1)}\,(1 + u)^p}\,du\begin{cases}
+\infty & \text{, if } p\ge 2\\
+\infty & \text{, if } p < 2
+\end{cases}
+\]
+Here is another counterexample: Consider $f(x)= \begin{cases}
+    1 &,\;|x|\leq 1\\
+    \frac{1}{|x|} &,\; |x|>1
+\end{cases}$. Then $f \notin L^1$ but $f\in L^p$ for $p>1$.
+
+\begin{corollary}
+\textit{3 of Hölder's Inequality}. For $1 < p < \infty$, the family $\{f\in L^p(E) : \|f\|_p\le M\}$, where $M > 0$ is a constant, is equi-integrable.
+\end{corollary}
+
+\begin{proof}
+Let $\varepsilon > 0$ and let $A\subseteq E$ be a measurable set with $m(A) < \infty$. Consider $L^p(A)$ and $L^q(A)$ where $q$ is the conjugate of $p$. Since $m(A) < \infty$, then $\chi_A\in L^q(A)$. $\forall f\in L^p(E)$ with $\|f\|_p\le M$, by the Hölder's Inequality,
+\[
+\int_A|f| = \int_A|f\cdot\chi_A|\le\left(\int_A|f|^p\right)^{1/p}\left(\int_A\chi_A^q\right)^{1/q}\le M\cdot m(A)^{1/q}
+\]
+Take $\delta = [\varepsilon/M]^q$. Then for $m(A) < \delta$, we have $\int_A|f| < \varepsilon$. Therefore, by def, we're done.
+\end{proof}
+
+
+
+
+\definition{Conjugate Function}\\
+Let $f\in L^p(E)$ and let $q := \frac{p}{p - 1}$ be the conjugate of $p$. Then we define the \textit{conjugate} of $f$ by:
+\[
+f^*(x) := \big(\mathrm{sgn}\, f(x)\big)\cdot\frac{|f(x)|^{p - 1}}{\|f\|_p^{\,p - 1}}\in L^q(E).
+\]
+
+\begin{proposition}
+\textit{Properties of Conjugate Functions}. Let $f\in L^p(E)$ and let $q := \frac{p}{p - 1}$ be the conjugate of $p$.
+\begin{enumerate}
+\item $\|f^*\|_q^q = 1$, so $\|f^*\|_q=1$
+\item $\int_E f f^* = \|f\|_p$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+1.
+\[
+\|f^*\|_q^q = \int_E\left(\frac{|f|^{p - 1}}{\|f\|_p^{\,p - 1}}\right)^q = \left(\frac{1}{\|f\|_p^{\,p - 1}}\right)^q\int_E|f|^{(p - 1)q} = \frac{1}{\|f\|_p^{\,p}}\int_E|f|^p = 1
+\]
+
+\noindent 2.
+\[
+\int_E f f^* = \int_E f\cdot\big(\mathrm{sgn}\, f\big)\cdot\frac{|f|^{p - 1}}{\|f\|_p^{\,p - 1}} = \frac{1}{\|f\|_p^{\,p - 1}}\int_E|f|^p = \frac{1}{\|f\|_p^{\,p - 1}}\cdot\|f\|_p^{\,p} = \|f\|_p
+\]
+\end{proof}
+
+\begin{theorem}
+\textit{Minkowski's Inequality}. For $1\le p\le\infty$, let $f, g\in L^p(E)$. Then $f+g \in L^p$ and $\|f + g\|_p\le\|f\|_p + \|g\|_p$.
+\end{theorem}
+
+\begin{proof}
+The cases of $p = 1$ and $p = \infty$ are trivial by usual triangle inequality in the sense of Euclidean space. For $1 < p < \infty$, if $f + g\equiv 0$, then we're done. Otherwise, since 
+$$|f+g|^p \le 2^p \max \{ |f|,|g|\}^p = 2^p \max \{ |f|^p, |g|^p\} \le 2^p (|f|^p+|g|^p)$$
+then
+\[
+\int_E |f+g|^p\,dm \le 2^p \int_E (|f|^p+|g|^p) \,dm <\infty
+\]
+For the second statement, if $f + g\neq 0$, then
+\[
+\|f + g\|_p = \int_E\big(f + g\big)\big(f + g\big)^* = \int_E f\big(f + g\big)^* + \int_E g\big(f + g\big)^*
+\]
+\[
+\le\|f\|_p\,\big\|\big(f + g\big)^*\big\|_q + \|g\|_p\,\big\|\big(f + g\big)^*\big\|_q
+\]
+\[
+= \|f\|_p\cdot 1 + \|g\|_p\cdot 1 = \|f\|_p + \|g\|_p
+\]
+\end{proof}
+
+\section{Completeness of $L^p$ Spaces -- Riesz-Fischer Theorem}
+
+\definition{Convergence in n.l.s.}\\
+Let $\big(X, \|\cdot\|\big)$ be a n.l.s. and let $\{f_n\}_{n=1}^{\infty}$ be a sequence in $X$.
+\begin{itemize}
+\item $f_n\to f$ in $X$ if $\lim_{n\to\infty}\|f - f_n\| = 0$.
+\item $\{f_n\}$ is called \textit{Cauchy} in $X$ if $\forall\varepsilon > 0$, $\exists N\in\mathbb{N}_+$, s.t.:
+\[
+\|f_n - f_m\| < \varepsilon, \quad \forall m, n\ge N.
+\]
+\item $X$ is said to be \textit{complete} if every Cauchy sequence in $X$ converges to a function in $X$. In this case, the complete n.l.s. $\big(X, \|\cdot\|\big)$ is called a \textit{Banach space}.
+\item $\{f_n\}$ is said to be \textit{rapidly Cauchy} if there is a convergent series of positive numbers $\sum_{k=1}^{\infty}\varepsilon_k$ such that
+\[
+\|f_{k + 1} - f_k\|\le\varepsilon_k^2 \quad \forall k.
+\]
+\end{itemize}
+
+\begin{proposition}
+\textit{Properties of Convergence in n.l.s.}
+\begin{enumerate}
+\item Every convergent sequence is Cauchy.
+\item Every Cauchy sequence converges if it has a convergent sequence.
+\item Every rapidly Cauchy sequence is Cauchy.
+\item Every Cauchy sequence has a rapidly Cauchy subsequence.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+1. $f_n\to f$ in $X$ $\Rightarrow$ $\forall\varepsilon > 0$, $\exists N\in\mathbb{N}_+$, s.t.: $\|f_n - f\| < \varepsilon/2$, $\forall n\ge N$. Hence, by the triangle inequality, $\forall m, n\ge N$,
+\[
+\|f_n - f_m\|\le\|f_n - f\| + \|f - f_m\| < \varepsilon/2 + \varepsilon/2 = \varepsilon.
+\]
+
+\noindent 2. Let $\{f_n\}_{n=1}^{\infty}$ be a Cauchy sequence with $\{f_{n_k}\}_{k=1}^{\infty}$ convergent (to $f$). $\forall\varepsilon > 0$, $\exists N, K\in\mathbb{N}_+$, s.t.:
+\[
+\|f_n - f_m\| < \frac{\varepsilon}{2}, \quad \forall m, n\ge N \quad\text{and}\quad \|f - f_{n_k}\| < \frac{\varepsilon}{2}, \quad \forall k\ge K \quad (*)
+\]
+Then take $M := \max\{N, n_K\}$. Now for any $n\ge M$,
+\[
+\|f_n - f\|\le\|f_n - f_{n_K}\| + \|f_{n_K} - f\|\overset{(*)}{<}\frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]
+
+\noindent 3. $\forall m > n$, $\exists k$, s.t.: $m = n + k$. Since $\sum_{k=1}^{\infty}\varepsilon_k^2$ converges, then
+\[
+\|f_m - f_n\|\le\|f_{n + k} - f_{n + k - 1}\| + \|f_{n + k - 1} - f_{n + k - 2}\| + \cdots + \|f_{n + 1} - f_n\|\le\sum_{k = n}^{\infty}\varepsilon_k^2\xrightarrow{n\to\infty} 0
+\]
+i.e.: $\forall\varepsilon > 0$, $\exists N\in\mathbb{N}_+$, s.t.: $\sum_{k=N}^{\infty}\varepsilon_k^2 < \varepsilon$. Hence, $\forall m, n\ge N$,
+\[
+\|f_m - f_n\|\le\sum_{k=N}^{\infty}\varepsilon_k^2 < \varepsilon.
+\]
+
+\noindent 4. Let $\{f_n\}_{n=1}^{\infty}$ be Cauchy and let $\varepsilon_k := \frac{1}{\sqrt{2}^k}$. Since $\{f_n\}$ is Cauchy, then $\forall k$, $\exists N_k\in\mathbb{N}_+$, s.t.: $\|f_m - f_n\| < \varepsilon_k^2$, $\forall m, n\ge N_k$. Then we obtain a subsequence $\{f_{N_k}\}$ that is rapidly Cauchy.
+\end{proof}
+
+\begin{proposition}
+\textit{Convergence of rapidly Cauchy sequence in $L^p$}. Every rapidly Cauchy sequence in $L^p(E)$ converges in $\|\cdot\|_p$ norm and pointwise a.e.
+\end{proposition}
+
+\begin{proof}
+For $1\le p < \infty$, let $\{f_k\}_{k=1}^{\infty}$ be rapidly Cauchy in $L^p(E)$ with $\{\varepsilon_k\}_{k=1}^{\infty}$. $\forall k$, define
+\[
+E_k := \big\{x\in E \mid |f_{k + 1}(x) - f_k(x)| > \varepsilon_k\big\} = \big\{x\in E \mid |f_{k + 1}(x) - f_k(x)|^p > \varepsilon_k^p\big\}
+\]
+Then by the Chebyshev's inequality, we can compute:
+\[
+m(E_k)\le\frac{1}{\varepsilon_k^p}\int_E|f_{k + 1} - f_k|^p = \frac{1}{\varepsilon_k^p}\,\|f_{k + 1} - f_k\|_p^p\le\frac{1}{\varepsilon_k^p}\,\varepsilon_k^{2p} = \varepsilon_k^p
+\]
+Since $\sum_{k=1}^{\infty}\varepsilon_k < \infty$, then $\varepsilon_k\to 0$, i.e.: $\exists M\in\mathbb{N}_+$, s.t.: $\sum_{k=M + 1}^{\infty}\varepsilon_k < \widehat{\varepsilon}$ $\forall\widehat{\varepsilon} > 0$, so $\varepsilon_k < 1$. Hence, $\varepsilon_k^p\le\varepsilon_k \Rightarrow \sum_{k=M + 1}^{\infty}\varepsilon_k^p\le\sum_{k=M + 1}^{\infty}\varepsilon_k < \widehat{\varepsilon} \Rightarrow \sum_{k=1}^{\infty}\varepsilon_k^p < \infty$. Thus, $\sum_{k=1}^{\infty}m(E_k)\le\sum_{k=1}^{\infty}\varepsilon_k^p < \infty$.
+Then by the Borel-Cantelli Lemma, $\exists E_0$ with $m(E_0) = 0$, s.t.: $\forall x\in E\setminus E_0$, $\exists N(x)\in\mathbb{N}_+$, s.t.: $|f_{k + 1}(x) - f_k(x)|\le\varepsilon_k$, $\forall k\ge N(x)$. Then
+\[
+\big|f_{n + m}(x) - f_n(x)\big|\le\big|f_{n + m}(x) - f_{n + m - 1}(x)\big| + \cdots + \big|f_{n + 1}(x) - f_n(x)\big|\le\sum_{k=n}^{\infty}\varepsilon_k\xrightarrow{n\to\infty} 0
+\]
+Hence, $\{f_k(x)\}$ is Cauchy $\forall x\in E\setminus E_0$. Define $f(x) := \lim_{k\to\infty}f_k(x)$, $\forall x\in E\setminus E_0$. Then by the Fatou's Lemma,
+\[
+\int_E|f(x)|^p\,dx = \int_E\lim_{k\to\infty}|f_k(x)|^p\,dx\le\liminf_{k\to\infty}\int_E|f_k(x)|^p\,dx < \infty
+\]
+i.e.: $f\in L^p(E)$. Since $\forall\varepsilon > 0$, $\exists N\in\mathbb{N}_+$, s.t.: $\int_E|f_m - f_n|^p < \varepsilon$, $\forall m, n\ge N$, then $\forall n\ge N$,
+\[
+\int_E|f - f_n|^p\le\liminf_{m\to\infty}\int_E|f_m - f_n|^p\le\varepsilon.
+\]
+Therefore, $\int_E|f - f_n|^p\to 0$ as $n\to\infty$ $\Rightarrow$ $\|f_n - f\|_p\to 0$, i.e.: $f_n\to f$ in $L^p(E)$.
+\end{proof}
+
+\begin{theorem}
+\textit{Riesz-Fischer Theorem}. Let $1\le p\le\infty$. Then $L^p(E)$ is a Banach space. Furthermore, if $f_n\to f$ in $L^p(E)$, then a subsequence of $\{f_n\}$ converges pointwise a.e. on $E$ to $f$.
+\end{theorem}
+
+\begin{proof}
+Let $\{f_n\}$ be a Cauchy sequence in $L^p(E)$. Then $\exists$ a subsequence $\{f_{n_k}\}$ of $\{f_n\}$ that is rapidly Cauchy, by the Properties of Convergence in n.l.s. 4. By the Convergence of rapidly Cauchy sequence in $L^p$, $\{f_{n_k}\}$ converges to a function $f$ in $L^p(E)$ both w.r.t. $L^p(E)$ norm and pointwise a.e. on $E$. Hence, by the Properties of Convergence in n.l.s. Prop. 2, we're done.
+\end{proof}
+
+\begin{proof}
+    \textit{Another one:} $\{f_n\}$ Cauchy $\Rightarrow$ there is a rapidly Cauchy subsequence $\{f_{n_k}\}$. Then by the Convergence of rapidly Cauchy sequence in $L^p$ Prop, the function
+    \[
+    g:= \sum_{k=0}^\infty |f_{n_{k+1}} - f_{n_k}| + |f_0|
+    \]
+    is well-defined a.e. and is in $L^p$. Hence, $g$ is finite a.e. Therefore,
+    \[
+    f= \lim_{n\to \infty} f_n = \lim_{k\to \infty} f_{n_k} = \sum_{k=0}^\infty (f_{n_{k+1}} -f_{n_k}) + f_0 \leq g \Rightarrow f\in L^p
+    \]
+\end{proof}
+
+\noindent\textbf{Remark}:
+\begin{itemize}
+    \item $f_n\to f$ in $L^p$ can imply $|f_n|^p \to |f|^p$ in measure. Then by Riestz Thm, there is a subsequence $\{f_{n_k}\}$ such that $|f_{n_k}|^p \to |f|^p$ a.e.
+    \item But $f_n \to f$ a.e. may not imply that $f_n \to f$ in $L^p$.
+\end{itemize}
+
+\begin{theorem}
+\textit{Characterization of $L^p$ convergence}. Let $1\le p < \infty$. If $f_n\to f$ pointwise a.e. on $E$ where $f_n, f\in L^p(E)$, then the followings are equivalent:
+\begin{enumerate}
+\item $f_n\to f$ in $L^p(E)$
+\item $\|f_n\|_p\to\|f\|_p$
+\item $\{f_n\}$ is equi-integrable and tight in $E$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1$\Rightarrow$2): Note that
+\[
+\|f\|_p\le\|f - f_n\|_p + \|f_n\|_p \Rightarrow \big|\|f\|_p - \|f_n\|_p\big|\le\|f - f_n\|_p
+\]
+\[
+\|f_n\|_p\le\|f_n - f\|_p + \|f\|_p \Rightarrow \big|\|f_n\|_p - \|f\|_p\big|\le\|f_n - f\|_p
+\]
+Hence,
+\[
+\Big|\|f\|_p - \|f_n\|_p\Big|\le\|f - f_n\|_p\xrightarrow{1.}\ 0 \quad\text{as}\quad n\to\infty.
+\]
+
+\noindent (2$\Rightarrow$1): Since $\varphi(t) = |t|^p$ is convex, then $\forall x\in E$,
+\[
+\frac{|f_n(x)|^p + |f(x)|^p}{2} - \Big|\frac{f_n(x) - f(x)}{2}\Big|^p\ge 0 \quad (*)
+\]
+Since the LHS $\to|f|^p$ pointwise a.e. on $E$, then by the Fatou's Lemma,
+\[
+\int_E|f|^p\overset{(*)}{\le}\liminf_{n\to\infty}\int_E\left(\frac{|f_n|^p + |f|^p}{2} - \Big|\frac{f_n - f}{2}\Big|^p\right)
+\]
+\[
+= \int_E|f|^p - \limsup_{n\to\infty}\int_E\Big|\frac{f_n - f}{2}\Big|^p
+\]
+so
+\[
+\limsup_{n\to\infty}\int_E\frac{|f_n - f|^p}{2^p} = 0 \Rightarrow \limsup_{n\to\infty}\int_E|f_n - f|^p = 0 \Rightarrow \big\|f_n - f\big\|_p\to 0.
+\]
+
+\noindent (1$\Leftrightarrow$3): Set $h_n := |f_n - f|^p\ge 0$. By the Coro. of General Vitali Convergence Thm,
+\[
+\int_E h_n \to 0 \iff \{h_n\}\text{ is equi-integrable and tight}
+\]
+Since $|a + b|\le|a| + |b|\le 2\max\{|a|, |b|\}$, then
+\[
+|f_n|^p\le 2^p\max\big\{|h_n|^p, |f|^p\big\}\le 2^p\Big(|h_n|^p + |f|^p\Big)
+\]
+Hence, $\{h_n\}$ is equi-integrable and tight can imply that $\{f_n\}$ is equi-integrable and tight. Conversely, since
+\[
+h_n= |f_n-f|^p \leq \big(|f_n|^p + |f|^p\big) \cdot 2^p
+\]
+then $\{f_n\}$ is equi-integrable and tight can imply that $\{h_n\}$ is equi-integrable and tight.
+\end{proof}
+
+\section{Separability of $L^p$ Spaces}
+
+\definition{Separability}\\
+Let $\big(X, \|\cdot\|\big)$ be a n.l.s. and let $\mathcal{F}, \mathcal{G}\subseteq X$.
+\begin{itemize}
+\item We say that $\mathcal{F}$ is \textit{dense} in $\mathcal{G}$ if $\forall g\in\mathcal{G}$, $\forall\varepsilon > 0$, $\exists f\in\mathcal{F}$, s.t.: $\|f - g\| < \varepsilon$.
+\item $\big(X, \|\cdot\|\big)$ is said to be \textit{separable} if it has a countable dense subset.
+\end{itemize}
+
+\noindent\textbf{Example}:
+\begin{itemize}
+\item $\mathbb{Q}$ is dense in $\mathbb{R}$ with $\|x - y\| := |x- y|$, so $\mathbb{R}$ is separable.
+\item $L^{\infty}[0, 1]$ is \textit{not} separable.
+
+\noindent\textit{Proof}: Consider $\mathcal{F} := \{\chi_{[0, a]} : a\in[0, 1]\}\subseteq L^{\infty}[0, 1]$, which is uncountable. Since $\forall a\neq b\in[0, 1]$, $\big\|\chi_{[0, a]} - \chi_{[0, b]}\big\|_{\infty} = 1 > 0$, then we can conclude that $\mathcal{F}$ has no countable dense subset. More precisely, suppose on the contrary that $\{\chi_{[0, a_k]}\}_{k=1}^{\infty}$ is countable and dense in $\mathcal{F}$. Let $\varepsilon = 1/3$. Then by def, $\forall a\in[0, 1]$, $\exists\, k\in\mathbb{N}_+$, s.t.:
+\[
+\big\|\chi_{[0, a]} - \chi_{[0, a_k]}\big\|_{\infty} < 1/3.
+\]
+Since $\mathcal{F}$ is uncountable while $\{\chi_{[0, a_k]}\}_{k=1}^{\infty}$ is countable, then there must be $a\neq b\in[0, 1]$ such that $\big\|\chi_{[0, a]} - \chi_{[0, a_k]}\big\|_{\infty} < 1/3$ and $\big\|\chi_{[0, b]} - \chi_{[0, a_k]}\big\|_{\infty} < 1/3$ for common $k$. But then:
+\[
+1 = \big\|\chi_{[0, a]} - \chi_{[0, b]}\big\|_{\infty}\le\big\|\chi_{[0, a]} - \chi_{[0, a_k]}\big\|_{\infty} + \big\|\chi_{[0, b]} - \chi_{[0, a_k]}\big\|_{\infty} < 2/3,
+\]
+contradiction. \hfill$\square$
+
+\item $\ell^{\infty} := \big\{\mathbf{a} = (a_1, a_2, \cdots) \mid a_k\in\mathbb{R}\big\}$ with $\|\mathbf{a}\|_{\infty} := \sup_k|a_k| < \infty$ is \textit{not} separable, similar proof as for $L^{\infty}$.
+\end{itemize}
+
+\begin{theorem}
+For $1\le p < \infty$, $L^p(E)$ is separable.
+\end{theorem}
+
+\begin{proof}
+\begin{itemize}
+\item \textbf{Step 1}: We firstly show that $\{$simple functions$\}$ is dense in $L^p$.
+
+\noindent $\forall g\in L^p(E)$, $g = g^+ - g^-$, so we may assume $g\ge 0$. Then by the Simple Function Approximation Thm, $\exists\,\{\varphi_n\}\nearrow g$. Since $|\varphi_n - g|\le|\varphi_n| + |g|\le 2|g|$, then $|\varphi_n - g|^p\le 2^p|g|^p$. Hence, by the Dominated Convergence Thm,
+\[
+\int_E|\varphi_n - g|^p\,dm\to 0 \quad\text{as } n\to\infty.
+\]
+Therefore, $\|\varphi_n - g\|_p\to 0$.
+
+\item \textbf{Step 2}: We then show that $\{$step functions$\}$ is dense in $\{$simple functions$\}$ on $E = [a, b]$. (\underline{WARNING}: Here, $E$ is not an arbitrary measurable set.) Hence, by Step 1, we can then conclude that $\{$step functions$\}$ is dense in $L^p([a, b])$.
+
+\noindent To prove so, it suffices to show that: if $A\subseteq[a, b]$ measurable, then $\exists$ step function $\chi_A$, s.t.: $\|\chi - \chi_A\|_p < \varepsilon$. By Littlewood's first principle, $\exists$ open $O$, s.t.: $m^*(A\setminus O) + m^*(O\setminus A) < \varepsilon/2$. Since $O = \bigcup_{n=1}^{\infty}O_n$ where $O_n$ = the union of finite disjoint open intervals and hence $\chi_{O_n}$ is step, then $\exists\, N\in\mathbb{N}_+$, s.t.: $m(O\setminus O_N) < \varepsilon/2$.
+
+\noindent Hence, choose $\chi := \chi_{O_N}$, and then we have:
+\[
+\|\chi - \chi_A\|_p\le\|\chi_{O_N} - \chi_O\|_p + \|\chi_O - \chi_A\|_p = m(O\setminus O_N)^{1/p} + m(O\setminus A)^{1/p} < \varepsilon.
+\]
+
+\item \textbf{Step 3}: Next, we show that $\{$simple functions$\}$ is separable on $[a, b]$ and hence so is $L^p([a, b])$, by Step 2.
+
+\noindent Consider $\mathcal{F}_{[a,b]} = \big\{\sum_{k=1}^{n}c_k\chi_{[a_k, b_k]} : a_k, b_k, c_k\in\mathbb{Q}\cap[a, b]\in\mathbb{N}_+\big\}\subseteq\{$step functions$\}$, which is countable. Then by the density of $\mathbb{Q}$ in $\mathbb{R}$, $\mathcal{F}_{[a,b]}$ is dense in $L^p([a, b])$.
+
+\item \textbf{Step 4}: We now prove the separability of $L^p(\mathbb{R})$.
+
+\noindent Define $\mathcal{F} := \bigcup_{n=1}^{\infty}\mathcal{F}_{[-n, n]}$, which is countable. $\forall f\in L^p(\mathbb{R})$, $\forall\varepsilon > 0$, $\exists\, N\in\mathbb{N}_+$, s.t.: $\|f - f|_{[-N, N]}\|_{L^p(\mathbb{R})} < \varepsilon/2$. On the other hand, since $f|_{[-N, N]}\in L^p([-N, N])$, then by Step 3, $\exists\, g\in\mathcal{F}_{[-N, N]}$, s.t.:
+\[
+\big\|f|_{[-N, N]} - g\big\|_{L^p([-N, N])} < \varepsilon/2.
+\]
+Set $\tilde{g} := \begin{cases}g & \text{on } [-N, N]\\ 0 & \text{on } \mathbb{R}\setminus[-N, N]\end{cases}$. Then
+\[
+\|f - \tilde{g}\|_{L^p(\mathbb{R})}\le\big\|f - f|_{[-N, N]}\big\|_{L^p(\mathbb{R})} + \big\|f|_{[-N, N]} - g\big\|_{L^p([-N, N])} < \varepsilon.
+\]
+Therefore, $L^p(\mathbb{R})$ is separable with $\mathcal{F}$ countable dense subset.
+
+\item \textbf{Step 5}: Finally, for a general measurable set $E$, define
+\[
+\mathcal{F}_E := \big\{\tilde{g}\chi_E : \tilde{g}\in\mathcal{F}\big\}
+\]
+which is countable, since $0\le|\mathcal{F}_E|\le|\mathcal{F}|$. $\forall f\in L^p(E)$, define
+\[
+\tilde{f} := \begin{cases}f & \text{on } E\\ 0 & \text{otherwise}\end{cases}\in L^p(\mathbb{R}).
+\]
+Then by Step 4, $\exists\, \tilde{g}\in\mathcal{F}$, s.t.: $\|\tilde{f} - \tilde{g}\|_{L^p(\mathbb{R})} < \varepsilon$. Hence,
+\[
+\|f - g\|_{L^p(E)} = \|\tilde{f}\chi_E - \tilde{g}\chi_E\|_{L^p(E)}\le\|\tilde{f} - \tilde{g}\|_{L^p(\mathbb{R})} < \varepsilon.
+\]
+Therefore, $L^p(E)$ is separable with $\mathcal{F}_E$ countable dense subset. 
+\end{itemize}
+\end{proof}
+
+\section{Duality of $L^p$ Spaces}
+
+\definition{Dual Space}\\
+Let $\big(X, \|\cdot\|\big)$ be a n.l.s.
+\begin{itemize}
+\item A linear function $T: X\to\mathbb{R}$ is called a \textit{linear functional} if $\forall\alpha, \beta\in\mathbb{R}, \forall f, g\in X$, $T(\alpha f + \beta g) = \alpha T(f) + \beta T(g)$.
+\item A linear functional $T$ is said to be \textit{bounded} if $\exists M$ constant, s.t.: $\forall f\in X$, $|T(f)|\le M\|f\|$.
+\item The \textit{dual space} $\big(X^*, \|\cdot\|_*)$ of $\big(X, \|\cdot\|\big)$ is defined to be:
+\[
+X^* := \text{the set of all bounded linear functionals on } X
+\]
+\[
+\|\cdot\|_*:\ T\in X^*\longmapsto\inf\big\{M > 0 \mid |T(f)|\le M\|f\|, \ \forall f\in X\big\}.
+\]
+\end{itemize}
+
+\begin{proposition}
+$\big(X^*, \|\cdot\|_*\big)$ is a n.l.s.
+\end{proposition}
+
+\begin{proof}
+\begin{itemize}
+\item \textit{Nonnegativity}: It's obvious that $\|T\|_*\ge 0$ $\forall\, T\in X^*$. Furthermore, $\|T(f)\| = 0$ $\forall f\in X$ $\iff T(f) = 0$ $\forall f\in X$ $\iff T = 0\in X^*$.
+\item \textit{Positive homogeneity}: Let $0\neq\alpha\in\mathbb{R}$ (if $\alpha = 0$, then $\|\alpha T\|_* = 0 = |\alpha|\,\|T\|_*$). Then:
+\begin{align*}
+    \|\alpha T\|_* &:= \inf\big\{M > 0 : |\alpha T(f)|\le M\|f\| \quad \forall f\in X\big\}\\
+    &= \inf\big\{M > 0 : |\alpha|\,|T(f)|\le M\|f\| \quad \forall f\in X\big\}\\
+    &= \inf\big\{M > 0 : |T(f)|\le\frac{M}{|\alpha|}\,\|f\| \quad \forall f\in X\big\}\\
+    &= \inf\big\{|\alpha|\,M > 0 : |T(f)|\le M\|f\| \quad \forall f\in X\big\}\\
+    &= |\alpha|\cdot\inf\big\{M > 0 : |T(f)|\le M\|f\| \quad \forall f\in X\big\} := |\alpha|\,\|T\|_*.
+\end{align*}
+\item \textit{Triangle inequality}: Since $\forall f\in X$,
+\[
+|T_1(f) + T_2(f)|\le|T_1(f)| + |T_2(f)|\le\big(\|T_1\|_* + \|T_2\|_*\big)\|f\|,
+\]
+then
+\[
+\|T_1 + T_2\|_* := \inf\big\{M > 0 : |(T_1 + T_2)(f)|\le M\|f\| \quad \forall f\in X\big\}\le\|T_1\|_* + \|T_2\|_*
+\]
+\end{itemize}
+\end{proof}
+
+\begin{proposition}
+\textit{Properties of dual space}.
+\begin{enumerate}
+\item $\|T\|_* = \sup\big\{|T(f)| \mid \|f\| = 1\big\} = \sup \{ |T(\frac{f}{\|f\|})| : f \in X,f \neq 0\}$.
+\item A bounded linear functional $T$ is continuous.
+\item If $T_1 = T_2$ on a dense subset of $X$ are two bounded linear functionals, then $T_1 = T_2$ on $X$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+1. The second equality is direct. For the first equality: $|T(f)|\le M\|f\| \Rightarrow \Big|T\big(\tfrac{f}{\|f\|}\big)\Big|\le M \Rightarrow \sup\Big\{\big|T\big(\tfrac{f}{\|f\|}\big)\Big|\Big\}\le M \Rightarrow \sup\Big\{\big|T\big(\tfrac{f}{\|f\|}\big)\Big|\Big\}\le  \| T\|_*$. Conversely, it follows immediately by $|T(f)| \le \sup \{ \frac{|T(f)|}{\|f\|} : f\in X, f\neq 0\}\cdot \|f\|$.
+
+\noindent 2. Let $\{f_n\}\to f$ in $\big(X, \|\cdot\|\big)$. Then
+\[
+\|T(f_n) - T(f)\| = \|T(f_n - f)\|\le M\|f_n - f\|\xrightarrow{n\to\infty} 0.
+\]
+
+\noindent 3. Let $T_1 = T_2$ on $X_0$, a dense subset of $X$. Then $\forall f\in X$, $\exists\{f_n\}\subseteq X_0$, s.t.: $f_n\to f$ in $X$. By 2, $T_1(f_n)\to T_1(f)$ and $T_2(f_n)\to T_2(f)$. Hence,
+\[
+T_1(f) = T_2(f).
+\]
+\end{proof}
+
+\begin{theorem}
+\textit{Riesz Representation}. For $1\le p < \infty$, $\big(L^p(E)\big)^* =_{\mathrm{isom}} L^q(E)$, where $\frac{1}{p} + \frac{1}{q} = 1$.
+\end{theorem}
+
+\begin{proof}
+Let $g\in L^q(E)$. Define $T_g: L^p(E)\to\mathbb{R}$ by $f\mapsto T_g(f) := \int_E fg\,dm$. Then we claim that $T_g$ is a bounded linear functional. It's immediate that it is a linear functional, by the linearity of integral. For the boundedness:
+\[
+\big|T_g(f)\big| = \Big|\int_E fg\,dm\Big|\le\int_E|fg|\,dm\le\|f\|_p\,\|g\|_q,
+\]
+where the last inequality is by the Hölder's inequality. Hence, $T_g$ is a bounded linear functional. Furthermore, we claim that $\|T_g\|_* = \|g\|_q$: If $g = 0\in L^q(E)$, then both $= 0$. Otherwise, consider
+\[
+f_* := \mathrm{sgn}(g)\cdot\frac{|g|^{q - 1}}{\|g\|_q^{\,q - 1}}.
+\]
+Then compute:
+\[
+\|f_*\|_p^p = \int_E|f_*|^p\,dm = \frac{1}{\|g\|_q^{(q - 1)p}}\int_E|g|^{(q - 1)p}\,dm = \frac{\|g\|_q^q}{\|g\|_q^q} = 1
+\]
+and
+\[
+T_g(f_*) = \int_E\mathrm{sgn}(g)\,\frac{|g|^{q - 1}}{\|g\|_q^{\,q - 1}}\,g\,dm = \frac{1}{\|g\|_q^{\,q - 1}}\int_E|g|^q\,dm = \|g\|_q.
+\]
+Hence,
+\[
+\|T_g\|_*\ge\frac{|T_g(f_*)|}{\|f_*\|_p} = \frac{\|g\|_q}{1} = \|g\|_q.
+\]
+Therefore, combining the inequality in the proof of the boundedness of $T_g$, we have: $\|T_g\|_* = \|g\|_q$, which proves the second claim.
+
+\noindent The first claim tells us that the map $T_\bullet: L^p(E)\to\big(L^p(E)\big)^*$ given by $g \mapsto T_g$ is an embedding. Hence, it remains to show that: $\forall\, T\in\big(L^p(E)\big)^*$, $\exists\, g\in L^q(E)$, s.t.: $T = T_g$.
+
+\noindent For the uniqueness, let $g_1, g_2\in L^q(E)$ be s.t.: $T_{g_1} = T_{g_2}$. Then $\forall f\in L^p(E)$, $\int_E f\,g_1\,dm = \int_E f\,g_2\,dm$. In particular, consider $f = \mathrm{sgn}(g_1 - g_2)$. Then
+\[
+\int_E f\,g_1\,dm = \int_E f\,g_2\,dm \Rightarrow \int_E|g_1 - g_2|\,dm = 0 \Rightarrow g_1 = g_2 \text{ a.e. on } E.
+\]
+
+\noindent Now we prove the existence:
+
+\begin{itemize}
+\item \textbf{Step 1}: We first prove the case of $E = [a, b]$.
+
+\noindent Let $T\in\big(L^p([a, b])\big)^*$. Define $\phi(x) := \begin{cases}T\big(\chi_{[a, x]}\big) & x\in[a, b]\\ 0 & x = a\end{cases}$.
+
+\noindent\underline{Claim}: $\phi$ is AC.
+
+\noindent\textit{Proof of Claim 1}: $\forall\varepsilon > 0$, take $\delta := \varepsilon^p/\|T\|_*^p$. Let $\{(a_k, b_k)\}_{k=1}^{n}$ be a finite disjoint collection of open intervals in $[a, b]$, s.t.: $\sum_{k=1}^{n}(b_k - a_k) < \delta$. Then:
+\begin{align*}
+    \sum_{k=1}^{n}\big|\phi(b_k) - \phi(a_k)\big| &= \sum_{k=1}^{n}\Big|T\big(\chi_{[a_k, b_k]}\big)\Big|\\
+    &= \sum_{k=1}^{n}\mathrm{sgn}\,T\big(\chi_{[a_k, b_k]}\big)\cdot T\big(\chi_{[a_k, b_k]}\big)\\
+    &= T\left(\sum_{k=1}^{n}\mathrm{sgn}\,T\big(\chi_{[a_k, b_k]}\big)\cdot\chi_{[a_k, b_k]}\right)\\
+    &\le\|T\|_*\,\Big\|\sum_{k=1}^{n}\mathrm{sgn}\,T\big(\chi_{[a_k, b_k]}\big)\cdot\chi_{[a_k, b_k]}\Big\|_p\\
+    &= \|T\|_*\,\Big(\sum_{k=1}^{n}(b_k - a_k)\Big)^{1/p} < \varepsilon. \quad\square
+\end{align*}
+
+\noindent By Claim 1, $\phi$ is AC, so by the Fundamental Thm of Calculus, $\phi(x) = \phi(a) + \int_a^x\phi'\,dm = \int_a^x\phi'\,dm$, and $\phi'$ is integrable over $[a, b]$. Then set $g := \phi'$. Since $T\big(\chi_{[a, x]}\big) = \int_a^x\phi'\,dm = \int_a^b\phi'\chi_{[a, x]}\,dm$, then $T(f) = \int_a^b f\,g\,dm$ $\forall$ step function $f$. Since $\{$step functions$\}$ is dense in $\{$simple functions$\}$ on $[a, b]$, then
+\[
+T(f) = \int_a^b f\,g\,dm \quad \forall\text{ simple } f. \quad (*)
+\]
+
+\begin{lemma}
+For $p = \infty$, if $g$ is integrable on $[a, b]$ and $\exists\, M > 0$, s.t.: $\Big|\int_a^b fg\,dm\Big|\le M\|f\|_p$ $\forall$ simple $f$, then $g\in L^q([a, b])$ and $\|g\|_q\le M$.
+\end{lemma}
+
+\noindent\textit{Proof of Lemma}: For $q = 1$, suppose $g\ne 0$. Suppose on the contrary that $\exists\, M_0 > M$, s.t.: $m\{x\in[a, b] : |g(x)| > M_0\} > 0$. Set $A := \{x\in E : |g(x)|\ge M_0\}$. Since $g$ is integrable, then by the Chebyshev's inequality, $m(A)\le\frac{1}{M_0}\int_E|g|\,dm < \infty$. Then by the Simple Function Approximation Thm, $\exists$ simple $\{f_n\}\to\mathrm{sgn}(g)\chi_A$ and $|f_n|\le|\mathrm{sgn}(g)\chi_A|\le 1$. Hence, by the Dominated Cvg Thm, $\int_E f_n g\,dm\to\int_A|g|\,dm\ge M_0\cdot m(A)$. But by assumption, $\int_E f_n g\,dm\le M\|f_n\|_1\to M\cdot m(A)$. Hence, $M\ge M_0$, contradicting to $M < M_0$.
+
+\noindent For the case of $1 < p < \infty$, $g$ integrable $\Rightarrow g$ finite a.e. $\Rightarrow$ By Simple Function Approximation Thm, $\exists\,\{f_n\}\ge 0\nearrow g$. Since
+\begin{align*}
+    \int_E|f_n|^q\,dm &= \int_E|f_n|\,|f_n|^{q - 1}\,dm\le\int_E f_n^{\,q - 1}|g|\,dm\\
+    &= \int_E\mathrm{sgn}(g)\,f_n^{\,q - 1}\,g\,dm\overset{\text{assumption}}{\le} M\,\big\|f_n^{\,q - 1}\big\|_p\\
+    &= M\left(\int_E f_n^{(q - 1)p}\,dm\right)^{1/p} = M\left(\int_E f_n^{\,q}\,dm\right)^{1/p},
+\end{align*}
+then $M\ge\left(\int_E f_n^{\,q}\,dm\right)^{1 - 1/p} = \left(\int_E f_n^{\,q}\,dm\right)^{1/q} = \|f_n\|_q$. Hence, by Fatou's lemma,
+\[
+\int_E|g|^q\,dm\le\liminf_{n\to\infty}\int_E|f_n|^q\,dm\le M^q \Rightarrow \|g\|_q\le M. \quad\square
+\]
+
+\noindent Since $|T(f)|\le\|T\|_*\,\|f\|_p$, then by $(*)$, we can apply Lemma: $g\in L^q([a, b])$. Hence, $T_g = T$.
+
+\item \textbf{Step 2}: Next, we prove the case of $E = \mathbb{R}$.
+
+\noindent Let $T\in\big(L^p(\mathbb{R})\big)^*$. Define $T_n: L^p([-n, n])\to\mathbb{R}$ by $f\mapsto T_n(f) := T(\tilde{f})$, where $\tilde{f} = \begin{cases}f & \text{on } [-n, n]\\ 0 & \text{otherwise}\end{cases}$ for $f\in L^p([-n, n])$. Then
+\[
+\big|T_n(f)\big| = \big|T(\tilde{f})\big|\le\|T\|_*\,\|\tilde{f}\|_{L^p(\mathbb{R})} = \|T\|_*\,\|f\|_{L^p([-n, n])}.
+\]
+Hence, by Step 1, $\forall n\in\mathbb{N}_+$, $\exists\, g_n\in L^q([-n, n])$, s.t.: $T_n(f) = \int_{-n}^{n}f\,g_n\,dm$ and $\|g_n\|_q\le\|T\|_*$ (by Lemma). Since $T_{n + 1}\big(\tilde{f}\big|_{[-(n+1), n+1]}\big) = T(\tilde{f}) = T_n(\tilde{f})$, then
+\[
+\int_{-n}^{n}f\,g_n\,dm = \int_{-(n+1)}^{n+1}\tilde{f}\big|_{[-(n+1), n+1]}\,g_{n + 1}\,dm \Rightarrow g_n = g_{n + 1} \text{ a.e. on } [-n, n].
+\]
+Define $g(x) := \lim_{n\to\infty}g_n(x)$, $x\in\mathbb{R}$. Since $g_n = g_{n + 1}$ on $[-n, n]$, then $\{|g_n|^q\}$ is ascending and converges to $|g|^q$, so by the Monotone Cvg Thm,
+\[
+\int_{\mathbb{R}}|g_n|^q\,dm\to\int_{\mathbb{R}}|g|^q\,dm \Rightarrow \int_{\mathbb{R}}|g|^q\,dm\le\|T\|_*^q.
+\]
+Hence, $g\in L^q(\mathbb{R})$. To prove $T_g = T$, it suffices to show that $T(f) = \int_{\mathbb{R}}f\,g\,dm$ $\forall f\in L^p(\mathbb{R})$. $\forall\varepsilon > 0$, $\exists\, n\in\mathbb{N}_+$, s.t.: $\left(\int_{\mathbb{R}\setminus[-n, n]}|f|^p\,dm\right)^{1/p} < \frac{\varepsilon}{2\|T\|_*}$.
+
+\noindent Hence,
+\[
+\big|T(f)\big|_{\mathbb{R}\setminus[-n, n]}\le\|T\|_*\,\big\|f\big|_{\mathbb{R}\setminus[-n, n]}\big\|_{L^p(\mathbb{R}\setminus[-n, n])} = \|T\|_*\left(\int_{\mathbb{R}\setminus[-n, n]}|f|^p\,dm\right)^{1/p} < \frac{\varepsilon}{2} \quad (**)
+\]
+Moreover, by the Hölder's inequality, we have:
+\[
+\Big|\int_{\mathbb{R}\setminus[-n, n]}f\,g\,dm\Big|\le\|g\|_{L^q(\mathbb{R})}\,\|f\|_{L^p(\mathbb{R}\setminus[-n, n])}\le\|T\|_*\left(\int_{\mathbb{R}\setminus[-n, n]}|f|^p\,dm\right)^{1/p} < \frac{\varepsilon}{2} \quad (***)
+\]
+Therefore,
+\begin{align*}
+    \Big|T(f) - \int_{-\infty}^{\infty}f\,g\,dm\Big| &= \Big|T\big(f\big|_{[-n, n]}\big) + T\big(f\big|_{\mathbb{R}\setminus[-n, n]}\big) - \int_{-\infty}^{\infty}f\,g\,dm\Big|\\
+    &\le\Big|T\big(f\big|_{[-n, n]}\big) - \int_{-n}^{n}f\,g\,dm\Big| + \Big|T\big(f\big|_{\mathbb{R}\setminus[-n, n]}\big)\Big| + \Big|\int_{-n}^{n}f\,g\,dm - \int_{-\infty}^{\infty}f\,g\,dm\Big|\\
+    &= \Big|\int_{-n}^{n}f\,g\,dm - \int_{-\infty}^{\infty}f\,g\,dm\Big| + \Big|T\big(f\big|_{\mathbb{R}\setminus[-n, n]}\big)\Big|\\
+    &= \Big|\int_{\mathbb{R}\setminus[-n, n]}f\,g\,dm\Big| + \Big|T\big(f\big|_{\mathbb{R}\setminus[-n, n]}\big)\Big|\\
+    &\overset{(**)\ (***)}{<} \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\end{align*}
+
+\item \textbf{Step 3}: Finally, we prove the case of general $E\in\mathcal{M}$.
+
+\noindent Let $T\in\big(L^p(E)\big)^*$. Define $\widetilde{T}: L^p(\mathbb{R})\to\mathbb{R}$ by $\tilde{f}\mapsto\widetilde{T}(\tilde{f}) := T(\tilde{f}|_E)$. Then $|\widetilde{T}(\tilde{f})|\le\|T\|_*\,\|\tilde{f}|_E\|_{L^p(E)}\le\|T\|_*\,\|\tilde{f}\|_{L^p(\mathbb{R})} \Rightarrow \widetilde{T}\in\big(L^p(\mathbb{R})\big)^*$ and $\|\widetilde{T}\|_{\big(L^p(\mathbb{R})\big)^*}\le\|T\|_{\big(L^p(E)\big)^*}$. By Step 2, $\exists\, g\in L^q(\mathbb{R})$, s.t.: $\forall\tilde{f}\in L^p(\mathbb{R})$,
+\[
+\widetilde{T}(\tilde{f}) = \int_{\mathbb{R}}\tilde{f}\,g\,dm.
+\]
+Define $g_E := g\chi_E$. Then $\forall f\in L^p(\mathbb{R})$, set $\tilde{f} = \begin{cases}f & \text{on } E\\ 0 & \text{otherwise}\end{cases}$. Then
+\[
+T(f) := \widetilde{T}(\tilde{f}) = \int_{\mathbb{R}}\tilde{f}\,g\,dm = \int_E f\,g\,dm = \int_E f\,g_E\,dm.
+\]
+Therefore, $T = T_{g_E}$. 
+\end{itemize}
+\end{proof}
+
+
+\noindent\textbf{Remark}: In fact, $\big(L^\infty(E)\big)^* \supsetneq L^1(E)$.
+
+
+\section{Weak Convergence --- Compactness of $L^p$}
+
+\noindent\textbf{Motivation}. On $[0,1]$, define
+\[
+    f_n(x):=(-1)^k
+    \quad\text{if}\quad
+    \frac{k}{2^n}\leq x<\frac{k+1}{2^n},
+    \qquad k=0,\ldots,2^n-1.
+\]
+The value at $x=1$ can be chosen arbitrarily. No subsequence converges
+pointwise a.e. Hence, by Riesz's theorem, no subsequence converges in
+$L^p([0,1])$ for $1\leq p<\infty$.
+
+\begin{definition}
+\textit{Weak convergence}. Let $(X,\|\cdot\|)$ be a normed linear space,
+let $\{f_n\}_{n=1}^{\infty}\subseteq X$, and let $f\in X$. We say that
+$f_n$ converges \textit{weakly} to $f$ in $X$, written
+$f_n\rightharpoonup f$, if
+\[
+    T(f_n)\to T(f) \qquad\forall T\in X^*.
+\]
+\end{definition}
+
+\noindent\textbf{Remark}: Convergence in norm is called
+\textit{strong convergence}.
+
+\begin{proposition}
+Let $E\subseteq\mathbb{R}$ be Lebesgue measurable. We use real-valued
+functions and write $q$ for the conjugate exponent of $p$, with
+$q=\infty$ when $p=1$.
+\begin{enumerate}
+    \item Strong convergence implies weak convergence.
+    \item For $1\leq p<\infty$, in $L^p(E)$,
+    \[
+        f_n\rightharpoonup f
+        \iff
+        \int_E f_n g\,dm\to\int_E fg\,dm
+        \qquad\forall g\in L^q(E).
+    \]
+    \item \textit{Uniqueness of the weak limit}.
+    For $1\leq p<\infty$, if $f_n\rightharpoonup h_1$ and
+    $f_n\rightharpoonup h_2$ in $L^p(E)$, then $h_1=h_2$ in $L^p(E)$,
+    i.e., $\|h_1-h_2\|_p=0$.
+    \item For $1\leq p<\infty$, suppose that
+    $\mathcal{F}\subseteq L^q(E)$, that $\operatorname{span}(\mathcal{F})$
+    is dense in $L^q(E)$, and that $\{f_n\}$ is bounded in $L^p(E)$.
+    For $f\in L^p(E)$,
+    \[
+        f_n\rightharpoonup f
+        \iff
+        \int_E f_n g\,dm\to\int_E fg\,dm
+        \qquad\forall g\in\mathcal{F}.
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\noindent\textbf{1.} If $\|f_n-f\|\to0$, then for every $T\in X^*$,
+\[
+    |T(f_n)-T(f)|\leq\|T\|_*\,\|f_n-f\|\to0.
+\]
+
+\noindent\textbf{2.} This follows from the Riesz representation theorem
+for $(L^p(E))^*$.
+
+\noindent\textbf{3.} For every $g\in L^q(E)$, part 2 gives
+\[
+    \int_E f_n g\,dm\to\int_E h_1g\,dm
+    \qquad\text{and}\qquad
+    \int_E f_n g\,dm\to\int_E h_2g\,dm.
+\]
+By uniqueness of the limit in $\mathbb{R}$,
+$\int_E(h_1-h_2)g\,dm=0$ for every $g\in L^q(E)$.
+Put $h=h_1-h_2$ and take $g=h^*$, where
+$h^*=\operatorname{sgn}(h)|h|^{p-1}$ for $p>1$ and
+$h^*=\operatorname{sgn}(h)$ for $p=1$. Then
+\[
+    \|h_1-h_2\|_p^p=\int_E(h_1-h_2)(h_1-h_2)^*\,dm=0.
+\]
+
+\noindent\textbf{4.} $(\Rightarrow)$ follows from part 2.
+For $(\Leftarrow)$, linearity gives
+\[
+    \int_E f_n\tilde g\,dm\to\int_E f\tilde g\,dm
+    \qquad\forall\tilde g\in\operatorname{span}(\mathcal{F}).
+\]
+Let $g\in L^q(E)$ and $\varepsilon>0$. Choose $M>0$ so that
+$\|f_n\|_p\leq M$ for all $n$ and $\|f\|_p\leq M$.
+By density, choose $\tilde g\in\operatorname{span}(\mathcal{F})$
+with $\|g-\tilde g\|_q<\varepsilon/(4M)$.
+Then choose $N$ so that for $n\geq N$,
+\[
+    \left|\int_E(f_n-f)\tilde g\,dm\right|<\frac{\varepsilon}{2}.
+\]
+By H\"older's inequality,
+\begin{align*}
+    \left|\int_E(f_n-f)(g-\tilde g)\,dm\right|
+    &\leq\int_E |f_n|\,|g-\tilde g|\,dm
+         +\int_E |f|\,|g-\tilde g|\,dm \\
+    &\leq(\|f_n\|_p+\|f\|_p)\|g-\tilde g\|_q
+     <\frac{\varepsilon}{2}.
+\end{align*}
+Therefore, for $n\geq N$,
+\[
+    \left|\int_E(f_n-f)g\,dm\right|
+    \leq\left|\int_E(f_n-f)(g-\tilde g)\,dm\right|
+       +\left|\int_E(f_n-f)\tilde g\,dm\right|<\varepsilon.
+\]
+Part 2 now gives $f_n\rightharpoonup f$.
+\end{proof}
+
+\begin{corollary}
+Let $\{f_n\}$ be bounded in $L^p(E)$ and let $f\in L^p(E)$.
+\begin{enumerate}
+    \item For $1\leq p<\infty$, if $m(E)<\infty$, then
+    \[
+        f_n\rightharpoonup f
+        \iff \int_A f_n\,dm\to\int_A f\,dm
+        \qquad\text{for every measurable }A\subseteq E.
+    \]
+    For $p=1$, this also holds when $m(E)=\infty$.
+    \item For $1<p<\infty$,
+    \[
+        f_n\rightharpoonup f
+        \iff \int_A f_n\,dm\to\int_A f\,dm
+        \qquad\text{for every measurable }A\subseteq E
+        \text{ with }m(A)<\infty.
+    \]
+    \item For $1<p<\infty$ and $E=[a,b]$,
+    \[
+        f_n\rightharpoonup f
+        \iff \int_a^x f_n\,dm\to\int_a^x f\,dm
+        \qquad\forall x\in[a,b].
+    \]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Apply part 4 of the proposition, using the following dense families.
+\begin{enumerate}
+    \item Simple functions are dense in $L^q(E)$. For $p=1$, use
+    uniform approximation by simple functions in $L^\infty(E)$.
+    \item Simple functions supported on sets of finite measure are
+    dense in $L^q(E)$ for $q<\infty$.
+    \item Step functions are dense in $L^q([a,b])$ for $q<\infty$.
+    Integrals over subintervals follow by subtracting two integrals
+    with lower endpoint $a$.
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}
+\textit{Radon--Riesz}. For $1<p<\infty$, suppose that
+$f_n\rightharpoonup f$ in $L^p(E)$. Then
+\[
+    f_n\to f\text{ in }L^p(E)
+    \iff \|f_n\|_p\to\|f\|_p.
+\]
+\end{theorem}
+
+\begin{proof}
+$(\Rightarrow)$ follows from
+$\bigl|\|f_n\|_p-\|f\|_p\bigr|\leq\|f_n-f\|_p\to0$.
+
+\noindent $(\Leftarrow)$ We prove only the case $p=2$.
+Since $(L^2(E))^*=L^2(E)$, weak convergence gives
+$\int_E f_nf\,dm\to\int_E f^2\,dm$. Together with
+$\|f_n\|_2\to\|f\|_2$, this yields
+\begin{align*}
+    \int_E|f-f_n|^2\,dm
+    &=\|f\|_2^2-2\int_E ff_n\,dm+\|f_n\|_2^2 \\
+    &\to\|f\|_2^2-2\int_E f^2\,dm+\|f\|_2^2=0. \qedhere
+\end{align*}
+\end{proof}
+
+\noindent\textbf{Example}: \textit{Weak convergence does not imply
+strong convergence}. Let $f_n(x)=\sin(nx)$ on $[0,2\pi]$.
+For $1<p<\infty$, the sequence is bounded in $L^p([0,2\pi])$, and
+\[
+    \int_0^c\sin(nx)\,dx=\frac{1-\cos(nc)}{n}\to0
+    \qquad\forall c\in[0,2\pi].
+\]
+By part 3 of the corollary, $f_n\rightharpoonup0$.
+For $p=1$, every test function $g\in L^\infty([0,2\pi])$ also lies
+in $L^2([0,2\pi])$. The weak convergence just proved for $p=2$
+therefore gives $\int_0^{2\pi}g(x)\sin(nx)\,dx\to0$, proving
+$f_n\rightharpoonup0$ in $L^1$ as well. But for $p=2$,
+\[
+    \|f_n-0\|_2
+    =\left(\int_0^{2\pi}\sin^2(nx)\,dx\right)^{1/2}
+    =\sqrt{\pi}\not\to0.
+\]
+Hence $f_n$ does not converge strongly to $0$ in $L^2([0,2\pi])$.
+
+\begin{theorem}
+\textit{Helly's theorem}. Let $(X,\|\cdot\|)$ be a separable normed
+linear space and let $\{T_n\}_{n=1}^{\infty}$ be bounded in $X^*$.
+There exist a subsequence $\{T_{n_k}\}$ and $T\in X^*$ such that
+\[
+    T_{n_k}(f)\to T(f)\qquad\forall f\in X,
+    \qquad\text{i.e.,}\qquad T_{n_k}\overset{*}{\rightharpoonup}T.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $X$ is separable, choose a countable dense set
+$\{f_j\}_{j=1}^{\infty}\subseteq X$.
+The sequence $\{T_n(f_1)\}$ is bounded in $\mathbb{R}$, so by
+Bolzano--Weierstrass there is a subsequence $\{T_{1,k}\}$ such that
+$T_{1,k}(f_1)\to a_1$. From this subsequence select
+$\{T_{2,k}\}$ such that $T_{2,k}(f_2)\to a_2$. Continuing, we obtain
+\[
+    \begin{array}{cccccl}
+        T_{1,1}(f_1) & T_{1,2}(f_1) & T_{1,3}(f_1) & \cdots
+          & \to & a_1 \\
+        T_{2,1}(f_2) & T_{2,2}(f_2) & T_{2,3}(f_2) & \cdots
+          & \to & a_2 \\
+        \vdots & \vdots & \vdots & & & \vdots \\
+        T_{j,1}(f_j) & T_{j,2}(f_j) & T_{j,3}(f_j) & \cdots
+          & \to & a_j \\
+        \vdots & \vdots & \vdots & & & \vdots
+    \end{array}
+\]
+Choose the diagonal subsequence $\{T_{n,n}\}$. We claim that
+$\{T_{n,n}(f)\}$ converges for every $f\in X$.
+By completeness of $\mathbb{R}$, it suffices to show that it is Cauchy.
+
+\noindent Let $f\in X$, $\varepsilon>0$, and choose $M>0$ with
+$\|T_n\|_*\leq M$ for all $n$. By density, choose $f_j$ such that
+$\|f-f_j\|<\varepsilon/(4M)$. For $n\geq j$, the diagonal terms form
+a subsequence of the $j$th row, so $T_{n,n}(f_j)\to a_j$.
+Thus there exists $N$ such that for $n,m\geq N$,
+$|T_{n,n}(f_j)-T_{m,m}(f_j)|<\varepsilon/2$. Therefore
+\begin{align*}
+    |T_{n,n}(f)-T_{m,m}(f)|
+    &\leq |T_{n,n}(f)-T_{n,n}(f_j)|
+         +|T_{n,n}(f_j)-T_{m,m}(f_j)| \\
+    &\quad +|T_{m,m}(f_j)-T_{m,m}(f)| \\
+    &\leq (\|T_{n,n}\|_*+\|T_{m,m}\|_*)\|f-f_j\|
+         +|T_{n,n}(f_j)-T_{m,m}(f_j)| \\
+    &<2M\frac{\varepsilon}{4M}+\frac{\varepsilon}{2}=\varepsilon.
+\end{align*}
+Define $T(f):=\lim_{n\to\infty}T_{n,n}(f)$. Passing to the limit
+in the linearity identities shows that $T$ is linear, and
+$|T(f)|\leq M\|f\|$ shows that $T\in X^*$.
+\end{proof}
+
+\begin{corollary}
+\textit{Weak sequential compactness in $L^p$}. For $1<p<\infty$,
+every bounded sequence in $L^p(E)$ has a weakly convergent subsequence.
+\end{corollary}
+
+\begin{proof}
+Let $\{f_n\}$ be bounded in $L^p(E)$. Since $1<q<\infty$,
+$L^q(E)$ is separable and $(L^q(E))^*=L^p(E)$.
+By Helly's theorem applied to $X=L^q(E)$, there exist a subsequence
+$\{f_{n_k}\}$ and $f\in L^p(E)$ such that
+\[
+    \int_E f_{n_k}g\,dm\to\int_E fg\,dm
+    \qquad\forall g\in L^q(E).
+\]
+Hence $f_{n_k}\rightharpoonup f$ in $L^p(E)$.
+\end{proof}
+
+
+\noindent\textbf{Question}: Does every bounded sequence in $L^p(E)$
+with property $A$ have a subsequence with property $B$?
+
+\noindent Consider the following three counterexamples on $E=[0,1]$.
+
+\begin{enumerate}
+    \item[\textcircled{1}] Let $1<p<\infty$ and define
+    \[
+        f_n(x):=n^{1/p}\chi_{(0,1/n)}(x).
+    \]
+    Then $f_n\rightharpoonup 0$ in $L^p([0,1])$. Indeed, if
+    $1/p+1/q=1$, then for every $g\in L^q([0,1])$,
+    \begin{align*}
+        \left|\int_0^1 f_n g\,dm\right|
+        &\leq \|f_n\|_p
+        \left(\int_0^{1/n}|g|^q\,dm\right)^{1/q}
+        =\left(\int_0^{1/n}|g|^q\,dm\right)^{1/q}\to 0.
+    \end{align*}
+    Meanwhile, $f_n\to 0$ pointwise a.e. on $[0,1]$ and hence in measure.
+    However,
+    \[
+        \|f_n\|_p^p
+        =\int_0^1 n\chi_{(0,1/n)}(x)\,dx
+        =n\cdot\frac1n=1.
+    \]
+    Any strongly convergent subsequence would also converge weakly to
+    its strong limit, so that limit would have to be $0$. Since
+    $\|f_n\|_p=1$ for every $n$, no such subsequence exists.
+
+    \item[\textcircled{2}] Let $1<p<\infty$ and define
+    \[
+        f_n(x):=(-1)^k
+        \quad\text{if}\quad
+        \frac{k}{2^n}\leq x<\frac{k+1}{2^n},
+        \qquad k=0,1,\ldots,2^n-1.
+    \]
+    The value at $x=1$ can be chosen arbitrarily. Then
+    $f_n\rightharpoonup 0$ in $L^p([0,1])$: for every dyadic step
+    function $g$, $\int_0^1 f_ng\,dm=0$ for all sufficiently large $n$.
+    Such functions are dense in $L^q([0,1])$, and $\|f_n\|_p=1$.
+    For any $n\neq j$, the two functions have opposite signs on
+    exactly half of $[0,1]$, so
+    \[
+        m\bigl(\{x\in[0,1]:|f_n(x)-f_j(x)|>1\}\bigr)=\frac12.
+    \]
+    Thus no subsequence is Cauchy in measure. In particular, no
+    subsequence converges in measure, pointwise a.e., or strongly
+    in $L^p([0,1])$.
+
+    \item[\textcircled{3}] Let $p=1$ and define
+    \[
+        f_n(x):=n\chi_{(0,1/n)}(x).
+    \]
+    Then $\|f_n\|_1=1$, and $f_n\to 0$ pointwise a.e. and in measure.
+    Suppose that some subsequence satisfies
+    $f_{n_k}\rightharpoonup f$ in $L^1([0,1])$.
+    For each $j\geq 1$, take
+    $g_j:=\chi_{(0,1/j)}\in L^\infty([0,1])$. For fixed $j$, we have
+    $n_k\geq j$ for all sufficiently large $k$. Hence
+    \[
+        \int_0^{1/j}f\,dm
+        =\lim_{k\to\infty}\int_0^{1/j}f_{n_k}\,dm=1.
+    \]
+    On the other hand, $f\in L^1([0,1])$, so by absolute continuity
+    of the integral,
+    \[
+        \left|\int_0^{1/j}f\,dm\right|
+        \leq\int_0^{1/j}|f|\,dm\to 0
+        \qquad\text{as }j\to\infty.
+    \]
+    This is a contradiction. Thus $\{f_n\}$ has no weakly convergent
+    subsequence and hence no strongly convergent subsequence.
+\end{enumerate}
+
+\noindent\textbf{Answer}: The row gives property $A$ of the original
+sequence, and the column gives property $B$ of the desired subsequence.
+A $\checkmark$ means that such a subsequence always exists.
+The circled number after each $\times$ identifies a counterexample.
+
+\begingroup
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.5}
+
+\noindent\textbf{When $m(E)<\infty$ and $1<p<\infty$:}
+\begin{center}
+\small
+\begin{tabular}{@{}l|c|c|c|c@{}}
+    $A\backslash B$
+    & \shortstack{Strong\\convergence}
+    & \shortstack{Weak\\convergence}
+    & \shortstack{Pointwise a.e.\\convergence}
+    & \shortstack{Convergence\\in measure} \\ \hline
+    Strong convergence
+    & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\ \hline
+    Weak convergence
+    & $\times$~\textcircled{1} & $\checkmark$
+    & $\times$~\textcircled{2} & $\times$~\textcircled{2} \\ \hline
+    Pointwise a.e. convergence
+    & $\times$~\textcircled{1} & $\checkmark$
+    & $\checkmark$ & $\checkmark$ \\ \hline
+    Convergence in measure
+    & $\times$~\textcircled{1} & $\checkmark$
+    & $\checkmark$ & $\checkmark$
+\end{tabular}
+\end{center}
+
+\noindent\textbf{When $m(E)<\infty$ and $p=1$:}
+\begin{center}
+\small
+\begin{tabular}{@{}l|c|c|c|c@{}}
+    $A\backslash B$
+    & \shortstack{Strong\\convergence}
+    & \shortstack{Weak\\convergence}
+    & \shortstack{Pointwise a.e.\\convergence}
+    & \shortstack{Convergence\\in measure} \\ \hline
+    Pointwise a.e. convergence
+    & $\times$~\textcircled{3} & $\times$~\textcircled{3}
+    & $\checkmark$ & $\checkmark$ \\ \hline
+    Convergence in measure
+    & $\times$~\textcircled{3} & $\times$~\textcircled{3}
+    & $\checkmark$ & $\checkmark$
+\end{tabular}
+\end{center}
+\endgroup

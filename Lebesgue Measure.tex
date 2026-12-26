@@ -1,0 +1,973 @@
+\chapter{Lebesgue Measure}
+
+\section{Outer Measure}
+
+\begin{definition}{Length of Intervals}\\
+Let $\mathcal{I}$ be the collection of all intervals in $\mathbb{R}$. We define a map $l: \mathcal{I} \to [0,\infty)$ by sending interval to the difference of the endpoints of it. $\forall I\in \mathcal{I}$, we define the \textit{length of $I$} by $l(I)$.
+\end{definition}
+
+\noindent\textbf{Question:} How about the length function whose domain extends to a large collection of sets of all real numbers?
+
+\begin{definition}{Outer Measure}\\
+$\forall$ subset $A\subseteq \mathbb{R}$, the \textit{outer measure} of $A$, denoted as $m^*(A)$, is defined to be
+\[
+m^*(A):= \inf \{ \sum_{k=1}^\infty l(I_k) \mid I_k \text{ open intervals, }A\subseteq \bigcup_{k=1}^\infty I_k\}
+\]
+\end{definition}
+
+\begin{proposition}{Well-defined-ness of Outer Measure Proposition}\\
+Every subset of $\mathbb{R}$ can be covered by countably many open intervals.
+\end{proposition}
+
+\begin{proof}
+    Let $A$ be an arbitrary set in $\mathbb{R}$ and let $\mathcal{C} =\{I_\alpha\}_{\alpha \in \mathcal{A}}$ be an open cover of $A$. $\forall x\in A$, consider $I_{\alpha_x} = (a_x,b_x) \in \mathcal{C}$ that contains $x$. Since $\mathbb{Q}$ is dense in $\mathbb{R}$, then we can find $p_x,q_x \in \mathbb{Q}$, s.t.:
+    \[
+    a_x <p_x<x<q_x<b_x
+    \]
+    Hence, $x\in (p_x,q_x)$, so $A$ is covered by $\mathcal{C}':= \{ (p_x,q_x)\}_{x\in A}$. By the countability of $\mathbb{Q}$, $\mathcal{C}'$ is countable. Therefore, we're done.
+\end{proof}
+
+\begin{proposition}{Monotonicity of Outer Measure Proposition}\\
+If $A\subseteq B\subseteq \mathbb{R}$, then $m^*(A) \leq m^*(B)$.
+\end{proposition}
+
+\begin{proof}
+    It's immediately from a fact that any cover of $B$ is also a cover of $A$.
+\end{proof}
+
+
+\begin{corollary}{of Monotonicity of Outer Measure Proposition}\\
+Every set in $\mathbb{R}$ has non-negative outer measure.
+\end{corollary}
+
+\noindent\textbf{Example:} \begin{itemize}
+    \item $m^*(\emptyset)=0$, where $\emptyset$ denotes the emptyset.
+    \item Any countable set has outer zero: Let $C= \{c_k\}_{k=1}^\infty$ be a countable set $\forall \epsilon>0,\forall k$, define
+    \[
+    I_{k,\epsilon} := (c_k- \epsilon/2^{k+1}, c_k+\epsilon/2^{k+1})
+    \]
+    By the coro of Monotonicity of Outer Measure Proposition, we have:
+    \[
+    0 \overset{\text{coro}}{\leq} m^*(C) \leq \sum_{k=1}^\infty l(I_k) = \sum_{k=1}^\infty (\epsilon/2^k)=\epsilon
+    \]
+    Hence, $m^*(C)=0$.
+\end{itemize}
+
+\begin{proposition}{Properties of Outer Measure Proposition}
+\begin{enumerate}
+    \item The outer measure of an interval is its length.
+    \item Outer measure is translation invariant, namely, $\forall A\subseteq \mathbb{R}$, $\forall y\in \mathbb{R}$,
+    \[
+    m^*(A+y)= m^*(A)
+    \]
+    \item Outer measure is countably subadditive, namely, if $\{E_k\}_{k=1}^\infty$ is any countable collection of sets, disjoint or not, then
+    \[
+    m^*(\bigcup_{k=1}^\infty E_k) \leq \sum_{k=1}^\infty m^*(E_k)
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    \begin{enumerate}
+        \item \begin{itemize}
+            \item We first deal with the case of a closed and bounded interval $[a,b]$. $\forall \epsilon>0,$
+            \[
+            m^*([a,b])\leq l((a-\epsilon/2,b-\epsilon/2))= b-a+\epsilon
+            \]
+            Hence, $m^*([a,b]) \leq b-a$. For the reverse inequality, choose an arbitrary countable and open cover $\{I_k\}_{k=1}^\infty$ of $[a,b]$, with $I_k$ bounded. By the Heine-Borel Thm, we may assume that $I_k= \emptyset, \forall k\geq n+1$ for some $n$. Then we W.T.S.:
+            \[
+            \sum_{k=1}^n l(I_k) \geq b-a
+            \]
+            WLOG, let $a\in I_1= (a_1,b_1)$. If $b\leq b_1$, then we're done. Otherwise, $b_1 \in [a,b)$. Again, WLOG, let $b_1\in I_2=(a_2,b_2)$. If $b\leq b_2$, then we're done. Otherwise, $b_2\in (b_1,b)$. Continue this procedure. Since the cover $\{I_k\}_{k=1}^n$ is finite, then this procedure must stop somewhere. Hence, we get a subcollection $\{(a_k,b_k)\}_{k=1}^N$ of $\{I_k\}_{k=1}^n$ for some $N\leq n$, s.t.: $a_1<a, a_{k+1}<b_k$ for $1\leq k\leq N-1$ and $b_N>b$. Therefore,
+            \begin{align*}
+                \sum_{k=1}^n l(I_k) &\geq \sum_{k=1}^N l((a_k,b_k))= (b_N-a_N)+ (b_{N-1} -a_{N-1}) +\cdots+ (b_1-a_1)\\
+                &=b_N-(a_N- b_{N-1})- \cdots -(a_2-b_1)-a_1 \geq b_N-a_1>b-a
+            \end{align*}
+
+            \item For any bounded interval $I$, $\forall \epsilon>0,\exists$ two closed and bounded intervals $J_1$ and $J_2$, s.t.:
+            \[
+            J_1\subseteq I\subseteq J_2 \text{, } l(I)-\epsilon <l(J_1) \text{ and } l(J_2)<l(I)+\epsilon
+            \]
+            Hence, we have:
+            \[
+            l(I)-\epsilon< l(J_1)= m^*(J_1)\leq m^*(I) \leq m^*(J_2)= l(J_2) <l(I)+\epsilon
+            \]
+            Therefore, $l(I)=m^*(I)$.
+
+            \item For any unbounded interval $I$, $\forall N\in \mathbb{N}_+, \exists$ an interval $J \subseteq I$, s.t.: $l(J)=N$. Hence, $m^*(I) \geq m^*(J)=l(J)=N$. Therefore, $m^*(I)=\infty =l(I)$.
+        \end{itemize}
+
+        \item It's immediately from two facts:
+        \begin{itemize}
+            \item Let $\{I_k\}_{k=1}^\infty$ be any countable collection of sets. Then $\{I_k\}_{k=1}^\infty$ covers $A$ iff $\{I_k+y \}_{k=1}^\infty$ covers $A+y$.
+
+            \item Let $\{I_k\}_{k=1}^\infty$ be any countable collection of open intervals. Then $\sum_{k=1}^\infty l(I_k)= \sum_{k=1}^\infty l(I_k+y)$.
+        \end{itemize}
+
+        \item If one of the $E_k$'s has infinite outer measure, then the inequality is trivial. Otherwise, let $m^*(E_k)< \infty, \forall k$. $\forall \epsilon>0,\forall k, \exists$ a countable collection $\{I_{k,i}\}_{i=1}^\infty$ of open and bounded intervals, s.t.:
+        \[
+        E_k\subseteq \bigcup_{i=1}^\infty I_{k,i} \text{ and } \sum_{i=1}^\infty l(I_{k,i}) \leq m^*(E_k)+ \epsilon/2^k
+        \]
+        Then we get a countable collection $\{ I_{k,i} \mid 1\leq k,i<\infty\}$ is a countable collection of open and bounded intervals that covers $\bigcup_{k=1}^\infty E_k$. Hence,
+        \begin{align*}
+            m^*(\bigcup_{k=1}^\infty E_k) &\leq \sum_{1\leq k,i<\infty} l(I_{k,i})= \sum_{k=1}^\infty (\sum_{i=1}^\infty l(I_{k,i})) <\sum_{k=1}^\infty (m^*(E_k)+ \epsilon/2^k)= (\sum_{k=1}^\infty m^*(E_k)) +\epsilon
+        \end{align*}
+    \end{enumerate}
+\end{proof}
+
+\noindent\textbf{Remark:} In general, the inequality in the Properties of Outer Measure Prop.3 can \textit{not} be substituted into equality (we'll see this in the later sections). Hence, we may ask when can the equality hold:
+\begin{enumerate}
+    \item If $m^*(A)=0$, then $m^*(A\cup B)=m^*(B)$.
+    \begin{proof}
+        By the Properties of Outer Measure Prop.2,3, we compute:
+        \[
+        m^*(B)\overset{2}{\leq} m^*(A\cup B) \overset{3}{\leq} m^*(A)+ m^*(B)=m^*(B)
+        \]
+    \end{proof}
+
+    \item If $A,B$ are bounded sets with $d(A,B)>0$, then $m^*(A\cup B)= m^*(A)+ m^*(B)$. We'll prove this proposition after learning measurable sets, more precisely, in the remark of the coro.3 of Properties of Measurability Prop.
+    
+    \item One of disjoint sets $A$ and $B$ is \textit{measurable}:
+\end{enumerate}
+
+\section{Measurability}
+
+\begin{definition}{Measurability}\\
+A set $E$ is said to be \textit{measurable} if $\forall A\subseteq \mathbb{R}$,
+\[
+m^*(A)= m^*(A\cap E)+ m^*(A\cap E^C)
+\]
+\end{definition}
+
+\begin{proposition}{Countable Additivity of Measurability Proposition}\\
+If $A\subseteq \mathbb{R}$ is measurable, then any set $B$ disjoint from $A$ has the property
+\[
+m^*(A\cup B)= m^*(A)+m^*(B)
+\]
+\end{proposition}
+
+\begin{proof}
+    \[
+    m^*(A\cup B) \xlongequal{\text{def}} m^*((A\cup B)\cap A)+ m^*((A\cup B)\cap A^C)= m^*(A)+m^*(B)
+    \]
+\end{proof}
+
+\begin{proposition}{Equivalent Conditions for Measurability Proposition}
+\begin{enumerate}
+    \item $E$ is measurable iff $\forall A\subseteq \mathbb{R}, m^*(A) \geq m^*(A\cap E) +m^*(A \cap E^C)$.
+    \item $E$ is measurable iff $E^C$ is measurable.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    $1$ is immediately from the Properties of Outer Measure Prop.3, since $A= ((A\cap E) \cup (A\cap E^C))$ and $2$ holds immediately by def.
+\end{proof}
+
+\begin{proposition}{Properties of Measurability Proposition}
+\begin{enumerate}
+    \item Any set of outer measure zero is measurable. In particular, any countable set is measurable.
+    \item The union of a finite collection of measurable sets is measurable.
+    \item Let $A$ be any set and $\{E_k\}_{k=1}^n$ be a finite disjoint collection of measurable sets. Then
+    \[
+    m^*(A \cap (\bigcup_{k=1}^n E_k))= \sum_{k=1}^n m^*(A\cap E_k)
+    \]
+    In particular, $m^*(\bigcup_{k=1}^n E_k)= \sum_{k=1}^n m^*(E_k)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    \begin{enumerate}
+        \item Let $E$ be the set with $m^*(E)=0$ and let $A$ be any set. By the Monotonicity of Outer Measure Prop, we have:
+        \[
+        0=m^*(A\cap E) \leq m^*(E)=0 \text{ and } m^*(A\cap E^C) \leq m^*(A)
+        \]
+        Hence,
+        \[
+        m^*(A) \geq m^*(A\cap E^C)+ 0=m^*(A\cap E^C) +m^*(A\cap E)
+        \]
+        Therefore, by the Equivalent Conditions for Measurability Prop.1, we're done.
+
+        \item Since it's easy to do induction in the inductive step, then we may deal with the case of two measurable sets $E_1$ and $E_2$. Let $A$ be any set.
+        \begin{align*}
+            m^*(A) &= m^*(A\cap E_1) +m^*(A\cap E_1^C)= m^*(A\cap E_1) +m^*((A\cap E_1^C) \cap E_2)+ m^*((A\cap E_1^C) \cap E_2^C)\\
+            &= m^*(A\cap E_1) +m^*(A\cap E_1^C \cap E_2) +m^*(A\cap (E_1 \cup E_2)^C)
+        \end{align*}
+        Note that $(A\cap E_1) \cup (A\cap E_1^C \cap E_2)=A\cap (E_1 \cup E_2)$. Hence, by the Properties of Outer Measure Prop.3,
+        \[
+        m^*(A)= m^*(A \cap E_1) +m^*(A\cap E_1^C\cap E_2) +m^*(A\cap (E_1 \cup E_2)^C) \geq (A\cap (E_1\cup E_2)) +m^*(A\cap (E_1 \cup E_2)^C)
+        \]
+        Therefore, by the Equivalent Conditions for Measurability Prop.1, we're done.
+
+        \item Do induction on $n$. The basic case when $n=1$ is trivial. Assume then $3$ is true for $n-1$. Since the collection $\{E_k\}_{k=1}^n$ is disjoint, then we have:
+        \[
+        A\cap (\bigcup_{k=1}^n E_k) \cap E_n=A\cap E_n \text{ and } A\cap (\bigcup_{k=1}^n E_k) \cap E_n^C= A\cap (\bigcup_{k=1}^{n-1} E_k)
+        \]
+        Hence, by the monotonicity of $E_n$ and the inductive hypothesis,
+        \[
+        m^*(A\cap (\bigcup_{k=1}^n E_k))= m^*(A\cap E_n)+m^*(A\cap (\bigcup_{k=1}^{n-1} E_k))= m^*(A\cap E_n)+ \sum_{k=1}^{n-1} m^*(A\cap E_k)= \sum_{k=1}^n m^*(A\cap E_k)
+        \]
+    \end{enumerate}
+\end{proof}
+
+\begin{corollary}{1 of Properties of Measurability Proposition: $\sigma$-Algebraic Structure of Measurable Sets}\\
+The collection $\mathcal{M}$ of all measurable sets in $\mathbb{R}$ is a $\sigma$-algebra, namely, $\mathcal{M}$ satisfies the following conditions:
+\begin{enumerate}
+    \item $\emptyset \in \mathcal{M}$.
+    \item If $E \in \mathcal{M}$, then $E^C \in \mathcal{M}$.
+    \item If $\{E_k\}_{k=1}^\infty \subseteq \mathcal{M}$, then $\bigcup_{k=1}^\infty E_k \in \mathcal{M}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+    $1$ is immediately from the Properties of Measurability Prop.1, and $2$ is immediately from the Equivalent Conditions for Measurability Prop.2. For $3$, define $E_1':= E_1$ and $\forall k\geq 2$, define $E_k':= E_k \setminus \bigcup_{i=1}^{k-1} E_i$. Then
+    \[
+    \bigcup_{k=1}^\infty E_k= \bigcup_{k=1}^\infty E_k'=: E
+    \]
+    where the collection $\{E_k'\}_{k=1}^\infty$ is disjoint. Let $A$ be any set and let $n$ be a natural number. Define $F_n:= \bigcup_{k=1}^n E_k'$. Then $E^C\subseteq F_n^C$ and by the Properties of Measurability Prop.2, $F_n$ is measurable. Hence, by the Properties of Measurability Prop.3,
+    \begin{align*}
+        m^*(A) &=m^*(A \cap F_n)+m^*(A \cap F_n^C) \geq m^*(A \cap F_n)+ m^*(A\cap E^C)\\
+        &\xlongequal{3} \sum_{k=1}^n m^*(A \cap E_k')+m^*(A \cap E^C)
+    \end{align*}
+    Hence, $m^*(A) \geq \sum_{k=1}^\infty m^*(A\cap E_k')+ m^*(A\cap E^C)$. Therefore, by the Properties of Outer Measure Prop.3, we're done.
+\end{proof}
+
+\begin{corollary}{2 of Properties of Measurability Proposition}\\
+Every interval is measurable.
+\end{corollary}
+
+\begin{proof}
+    We first show that every interval of the form $(a,\infty)$ is measurable. Let $A$ be any set. If $a\in A$, then we can replace $A$ by $A\setminus \{a\}$, since this leaving the outer measure unchanged. Hence, we may assume that $a\notin A$. It suffices to show that for any countable collection $\{I_k\}_{k=1}^\infty$ of open and bounded intervals that covers $A$,
+    \[
+    m^*(A\cap (-\infty,a)) +m^*(A\cap (a,\infty)) \leq \sum_{k=1}^\infty l(I_k)
+    \]
+    $\forall k,$ define $I_k': I_k\cap (-\infty,a)$ and $I_k'':= I_k\cap (a,\infty)$. Then $I_k'$ and $I_k''$ are intervals and $l(I_k)= l(I_k')+l(I_k'')$. Hence, $\{ I_k'\}_{k=1}^\infty$ and $\{I_k''\}_{k=1}^\infty$ are countable collections of open and bounded intervals that covers $A\cap (-\infty,a)$ respectively $A\cap (a,\infty)$, so by the def of outer measure,
+    \[
+    m^*(A\cap (-\infty,a)) \leq \sum_{k=1}^\infty l(I_k') \text{ and } m^*(A\cap (a,\infty)) \leq \sum_{k=1}^\infty l(I_k'')
+    \]
+    Therefore,
+    \[
+    m^*(A\cap (-\infty,a))+ m^*(A\cap (a,\infty))\leq \sum_{k=1}^\infty l(I_k') +\sum_{k=1}^\infty l(I_k'') =\sum_{k=1}^\infty l(I_k)
+    \]
+    So we're done for the measurability of $(a,\infty)$. Since $\mathcal{M}$ is a $\sigma$-algebra, then $\mathcal{M}$ contains all intervals.
+\end{proof}
+
+\begin{corollary}{3 of Properties of Measurability Proposition}\\
+Every open subset of $\mathbb{R}$ and every closed subset of $\mathbb{R}$ is measurable.
+\end{corollary}
+
+\begin{proof}
+    It's immediately from the fact that every open subset of $\mathbb{R}$ is the disjoint union of a countable collection of open intervals.
+\end{proof}
+
+\noindent\textbf{Remark:} Now we can prove that: If $A,B$ are bounded sets with $d(A,B)>0$, then $m^*(A\cup B)= m^*(A)+ m^*(B)$.
+
+\begin{proof}
+    Consider $O:= \{x \in \mathbb{R}: \text{dist}(x,A) < d(A,B)/2 \}$, which is open and hence measurable, and $A \subseteq O, B\cap O=\emptyset$. Hence,
+    \[
+    m^*(A\cup B)= m^*((A\cup B)\cap O)+ m^*((A\cup B) \setminus O)= m^*(A)+ m^*(B)
+    \]
+\end{proof}
+
+\begin{definition}{$G_\delta$ and $F_\delta$ Sets}
+\begin{itemize}
+    \item A subset of $\mathbb{R}$ is said to be a \textit{$G_\delta$ set} if it is the intersection of a countable collection of open sets.
+    \item A subset of $\mathbb{R}$ is said to be a \textit{$F_\delta$ set} if it is the union of a countable collection of closed sets.
+\end{itemize}
+\end{definition}
+
+\begin{corollary}{4 of Properties of Measurability Proposition}\\
+Every $G_\delta$ set and every $F_\delta$ set is measurable.
+\end{corollary}
+
+\begin{proof}
+    It's immediately from the coro.3 of Properties of Measurability Prop and the third condition in the coro.1 of Properties of Measurability Proposition: $\sigma$-Algebraic Structure of Measurable Sets.
+\end{proof}
+
+\begin{definition}{Borel Sets}\\
+The intersection of all the $\sigma$-algebras of subsets of $\mathbb{R}$ that contain the open sets is a $\sigma$-algebra called \textit{Bore $\sigma$-algebra}. The elements of Borel $\sigma$-algebra are called \textit{Borel sets}.
+\end{definition}
+
+\begin{corollary}{5 of Properties of Measurability Proposition}\\
+Every Borel set is measurable.
+\end{corollary}
+
+\begin{proof}
+    It's immediately from the coro.3 of the Properties of Measurability Prop and the def of Borel $\sigma$-algebra.
+\end{proof}
+
+\begin{proposition}{Transition Invariance of Measurability Proposition}\\
+The translate of a measurable set is again measurable.
+\end{proposition}
+
+\begin{proof}
+    Let $E$ be a measurable set and let $y$ be a real number. By the measurability of $E$ and the Properties of Outer Measure Prop.2,
+    \[
+    m^*(A)= m^*(A-y)= m^*((A-y)\cap E)+ m^*((A-y)\cap E^C)= m^*(A\cap (E+y))+ m^*(A\cap (E+y)^C)
+    \]
+    Hence, $E+y$ is measurable.
+\end{proof}
+
+\section{Approximations of Measurable Sets}
+
+\noindent\textbf{Motivation:} This section gives two tools to characterize the measurability of a subset of $\mathbb{R}$.
+
+\begin{lemma}{Excision Property of Measurable Sets Lemma}\\
+If $A\subseteq \mathbb{R}$ is a measurable set of finite outer measure that is contained in $B\subseteq \mathbb{R}$, then
+\[
+m^*(B\setminus A)= m^*(B) -m^*(A)
+\]
+\end{lemma}
+
+\begin{proof}
+    By the measurability of $A$,
+    \[
+    m^*(B)= m^*(B\cap A)+m^*(B\cap A^C)=m^*(A)+ m^*(B\setminus A)
+    \]
+\end{proof}
+
+\begin{theorem}{Measurable Sets Approximations Theorem}\\
+Let $E\subseteq \mathbb{R}$. Then each of the followings equivalent to the measurability of $E$:
+\begin{enumerate}
+    \item $\forall \epsilon>0,\exists$ open $\mathcal{O}$ containing $E$, s.t.: $m^*(\mathcal{O} \setminus E)<\epsilon$.
+    \item $\exists$ a $G_\delta$ set $G$ containing $E$, s.t.: $m^*(G\setminus E)=0$.
+    \item $\forall\epsilon >0,\exists$ closed $F$ contained in $E$, s.t.: $m^*(E\setminus F)< \epsilon$.
+    \item $\exists$ and $F_\delta$ set $F$ contained in $E$, s.t.: $m^*(E\setminus F)=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    It's enough to prove $1$ and $2$, and then $3$ and $4$ hold by using complement.
+    \begin{itemize}
+        \item (\textit{Measurability of $E \Rightarrow 1$}). We first consider the case when $m^*(E)<\infty$. Let $\{I_k\}_{k=1}^\infty$ be a countable collection of open intervals that covers $E$, s.t.:
+        \[
+        \sum_{k=1}^\infty l(I_k)< m^*(E)+ \epsilon
+        \]
+        Define $\mathcal{O}:= \bigcup_{k=1}^\infty I_k$. Then $\mathcal{O}$ is an open set containing $E$. By the Properties of Outer Measure Prop.3,
+        \[
+        m^*(\mathcal{O}) \leq \sum_{k=1}^\infty l(I_k) <m^*(E)+\epsilon
+        \]
+        Hence, by the Excision Property of Measurable Sets Lemma, we're done for $m^*(E)< \infty$.
+
+        Now consider the case when $m^*(E)= \infty$. Then consider countably many $E_n:= E\cap [n,n+1)$ for $n\in \mathbb{Z}$. Hence, $E= \bigcup_{k=1}^\infty E_n$ with $m^*(E_n)<\infty$, so by above, take $\mathcal{O}_n$ to be the open set containing $E_n$ such that $m^*(\mathcal{O}_n \setminus E_n)<\epsilon/2^{|n|+1}$. Then the set $\mathcal{O}:= \bigcup_{n=-\infty}^\infty \mathcal{O}_n$, which contains $E$ and is such that
+        \[
+        \mathcal{O}\setminus E= (\bigcup_{n=-\infty}^\infty \mathcal{O}_n) \setminus E \subseteq \bigcup_{n=-\infty}^\infty (\mathcal{O}_n \setminus E_n)
+        \]
+        Hence, by the Properties of Measurability Prop.3,
+        \[
+        m^*(\mathcal{O} \setminus E)\leq \sum_{n=-\infty} ^\infty m^*(\mathcal{
+        O
+        }_n \setminus E_n)< \sum_{n=-\infty}^\infty \epsilon/2^{|n|+1} =\epsilon
+        \]
+
+        \item ($1\Rightarrow 2$). $\forall k\in \mathbb{N}_+$, take an open set $\mathcal{O}$ containing $E$, s.t.: $m^*(\mathcal{O}_k \setminus E)<1/k$. Define $G:= \bigcap_{k=1}^\infty \mathcal{O}_k$. Then $G$ is a $G_\delta$ set that contains $E$. By the Monotonicity of Outer Measure Prop, $\forall k$,
+        \[
+        m^*(G\setminus E)\leq m^*(\mathcal{O}_k \setminus E)<1/k
+        \]
+        Hence, $m^*(G\setminus E)=0$.
+
+        \item ($2\Rightarrow$ Measurability of $E$). By the Properties of Measurability Prop.1, we know $G\setminus E$ is measurable. Since $G$ is a $G_\delta$ set, then by coro.4 of Properties of Measurability Prop, $G$ is measurable. Hence, by the coro.1 of Properties of Measurability Prop, $E= G\cap (G\setminus E)^C$ is measurable.
+    \end{itemize}
+\end{proof}
+
+\noindent\textbf{Remark:} \begin{itemize}
+    \item Measurable Sets Approximations Thm.1 and 2 are \textit{Outer Approximation by Open sets} respectively \textit{$G_\delta$ Sets}, and Measurable Sets Approximations Thm.3 and 4 are \textit{Inner Approximation by Closed sets} respectively \textit{$F_\delta$ Sets}.
+
+    \item By the def of outer measure, $\forall$ bounded set $E$, regardless of whether or not it is measurable, $\forall \epsilon>0,\exists$ open $\mathcal{O} \supseteq E$, s.t.: $m^*(\mathcal{O})< m^*(E)+\epsilon$. But this does \textit{not} generally imply that $m^*(\mathcal{O} \setminus E)<\epsilon$, since the excision property is false unless $F$ is measurable:
+
+    \begin{proposition}
+        Let $E$ be a nonmeasurable set of finite outer measure. Then there is an open $O \supseteq E$ with $m^*(O)<\infty$, s.t.: $m^*(O\setminus E)> m^*(O)- m^*(E)$.
+    \end{proposition}
+
+    \begin{proof}
+Suppose on the contrary that $\forall$ open $O\supseteq E$ with $m^*(O) < \infty$,
+\[
+m^*(O\setminus E) \leq m^*(O) - m^*(E)
+\]
+On the other hand, by the countable subadditivity, the equality must hold: $m^*(O\setminus E) = m^*(O) - m^*(E)$.
+
+\noindent Given $\varepsilon > 0$, by the def of outer measure, $\exists$ open $O\supseteq E$, s.t.:
+\[
+m^*(O) < m^*(E) + \varepsilon \quad (< \infty)
+\]
+Hence, $m^*(O\setminus E) = m^*(O) - m^*(E) < \varepsilon$. By the Outer Approximation Thm by Open Sets, $E$ is measurable, contradiction. \quad$\square$
+\end{proof}
+\end{itemize}
+
+
+\begin{theorem}{Characterization for Measurable Sets of Finite Outer Measure Theorem}\\
+Let $E$ be a measurable set of finite outer measure. Then $\forall \epsilon>0,\exists$ a finite disjoint collection of open intervals $\{I_k\}_{k=1}^n$, s.t.: if $\mathcal{O}= \bigcup_{k=1}^n I_k$, then
+\[
+m^*(\mathcal{O} \setminus E)+m^*(E\setminus \mathcal{O})<\epsilon
+\]
+\end{theorem}
+
+\begin{proof}
+    By the Measurable Sets Approximation Thm.1, $\exists$ open $\mathcal{U} \supseteq E$, s.t.: $m^*(\mathcal{U} \setminus E)<\epsilon/2$. Then by the Excision Property of Measurable Sets Lemma, $\mathcal{U}$ has finite outer measure. Since every open set of real numbers is the disjoint union of a countable collection of open intervals, then take $\{I_k\}_{k=1}^\infty$ to be such a countable collection for $\mathcal{U}$. Hence, by the Properties of Measurability Prop.3 and the Monotonicity of Outer Measure Prop, $\forall n$,
+    \[
+    \sum_{k=1}^n l(I_k)= m^*(\bigcup_{k=1}^n I_k) \leq m^*(\mathcal{U})<\infty
+    \]
+    Hence, $\sum_{k=1}^\infty l(I_k) <\infty$, so we can choose a natural number $n$, s.t.: $\sum_{k=n+1}^\infty l(I_k)< \epsilon/2$. Define $\mathcal{O}:= \bigcup_{k=1}^n I_k$. Then
+    \[
+    m^*(\mathcal{O} \setminus E)\leq m^*(\mathcal{U} \setminus E)<\epsilon/2
+    \]
+    On the other hand, since $E\subseteq \mathcal{U}$, then
+    \[
+    E\setminus \mathcal{O} \subseteq \mathcal{U} \setminus \mathcal{O}= \bigcup_{k=n+1}^\infty I_k
+    \]
+    Therefore, $m^*(E\setminus \mathcal{O}) \leq \sum_{k=n+1}^\infty l(I_k)<\epsilon/2$.
+\end{proof}
+
+\noindent\textbf{Remark:} $m^*(E)<\infty$ is essential. Here is a \textit{counterexample}: $E= \bigcup_{k=0}^\infty (2k,2k+1)$. Then any finite interval open cover will have significant remainder not in $E$.
+
+\section{Lebesgue Measure}
+
+\subsection{Definition}
+
+\begin{definition}{Lebesgue Measure}\\
+The restriction of the set function outer measure to the class of measurable sets is called \textit{Lebesgue measure}, namely, if $E$ is a measurable set, then we define the \textit{Lebesgue measure of $E$}, denoted as $m(E)$, by
+\[
+m(E) := m^*(E)
+\]
+\end{definition}
+
+\subsection{Countable Additivity}
+
+\begin{theorem}{Extension of Length Function Theorem}\\
+The set function Lebesgue measure, defined on the $\sigma$-algebra of measurable sets, assigns length to any interval, is translation invariant, and is countable additive.
+\end{theorem}
+
+\begin{proof}
+    By the coro.1,2 of Properties of Measurability Prop and the Transition Invariance of Measurability Prop, it suffices to prove the countable additivity of Lebesgue measure, that is, it suffices to show that: if $\{E_k\}_{k=1}^\infty$ is a countable collection disjoint collection of measurable sets, then its union $\bigcup_{k=1}^\infty E_k$ also is measurable and
+    \[
+    m(\bigcup_{k=1}^\infty E_k)= \sum_{k=1}^\infty m(E_k)
+    \]
+    By the coro.1 of Properties of Measurability Prop: $\sigma$-Algebraic Structure of Measurable Sets, $\bigcup_{k=1}^\infty E_k$ is measurable. According to the Properties of Outer Measure Prop.3, outer measure is countably subadditive, so we have:
+    \[
+    m(\bigcup_{k=1}^\infty E_k) \leq\sum_{k=1}^\infty m(E_k)
+    \]
+    For the reverse inequality, by the Properties of Measurability Prop.3, $\forall n\in \mathbb{N}_+$, we have:
+    \[
+    m(\bigcup_{k=1}^n E_k)= \sum_{k=1}^n m(E_k)
+    \]
+    Since $\bigcup_{k=1}^n E_k\subseteq \bigcup_{k=1}^\infty E_k$, then by the Monotonicity of Outer Measure Prop and the inequality above, we have: $\forall n\in \mathbb{N}_+$,
+    \[
+    m(\bigcup_{k=1}^\infty E_k) \geq \sum_{k=1}^n m(E_k) \xrightarrow{n \to \infty} \sum_{k=1}^\infty m(E_k)
+    \]
+\end{proof}
+
+\subsection{Continuity}
+
+\begin{definition}{Ascending and Descending Collections}\\
+A countable collection of sets $\{E_k \}_{k=1}^\infty$ is said to be \textit{ascending} if $E_k \subseteq E_{k+1}$, and said to be \textit{descending} if $E_{k+1} \subseteq E_k$.
+\end{definition}
+
+\begin{theorem}{Continuity of Lebesgue Measure Theorem}\\
+Lebesgue measure possesses the following continuity properties:
+\begin{enumerate}
+    \item If $\{A_k\}_{k=1}^\infty$ is an ascending collection of measurable sets, then
+    \[
+    m(\bigcup_{k=1}^\infty A_k)= \lim_{k \to \infty} m(A_k)
+    \]
+    \item If $\{B_k\}_{k=1}^\infty$ is a descending collection of measurable sets and $m(B_1) <\infty$, then
+    \[
+    m(\bigcap_{k=1}^\infty B_k)= \lim_{k\to \infty} m(B_k)
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    \begin{enumerate}
+        \item If $\exists k_0$, s.t.: $m(A_{k_0})= \infty$, then by the Monotonicity of Outer Measure Prop, $m(\bigcup_{k=1}^\infty A_k)=\infty$ and $m(A_k)= \infty$ $\forall k\geq k_0$, so we're done. Otherwise, if $m(A_k)<\infty, \forall k$, then define $C_1:= A_1$ and for each $k\geq 2$, define $C_k:= A_k \setminus A_{k-1}$. Since $\{A_k\}_{k=1}^\infty$ is ascending, then $\{C_k\}_{k=1}^\infty$ is disjoint and $\bigcup_{k=1}^\infty A_k= \bigcup_{k=1}^\infty C_k$. By the Extension of Length Function Thm,
+        \[
+        m(\bigcup_{k=1}^\infty A_k)=m(\bigcup_{k=1}^\infty C_k)= (\sum_{k=2}^\infty m(A_k \setminus A_{k-1}) )+m(A_1)
+        \]
+        Then by the Excision Property of Measurable Sets Lemma, we have:
+        \begin{align*}
+            m(\bigcup_{k=1}^\infty A_k)&= \sum_{k=2}^\infty (m(A_k)- m(A_{k-1})) +m(A_1) =\lim_{n\to \infty} \sum_{k=2}^n (m(A_k)-m(A_{k-1})) +m(A_1)= \lim_{n\to \infty} m(A_n)
+        \end{align*}
+
+        \item Define $D_k:= B_1\setminus B_k, \forall k$. Since $\{B_k\}_{k=1}^\infty$ is descending. Hence, by 1, we have:
+        \begin{align*}
+            m(\bigcup_{k=1}^\infty D_k)= \lim_{k\to \infty} m(D_k) \tag{*}
+        \end{align*}
+        Then by the Excision Property of Measurable Sets Lemma and $(*)$,
+        \begin{align*}
+            m(\bigcap_{k=1}^\infty B_k)&= m(\bigcap_{k=1}^\infty B_k)- m(B_1)+m(B_1) =m(B_1)- m(B_1\setminus (\bigcap_{k=1}^\infty B_k))\\
+            &= m(B_1)-m(\bigcup_{k=1}^\infty D_k) \xlongequal{(*)} m(B_1)- \lim_{k\to \infty} m(B_1 \setminus B_k)\\
+            &= m(B_1)- \lim_{k\to \infty} (m(B_1)- m(B_k))= \lim_{k\to \infty} m(B_k)
+        \end{align*}
+    \end{enumerate}
+\end{proof}
+
+\noindent\textbf{Remark:} \begin{itemize}
+    \item Note that the second statement needs the condition that $B_1 <\infty$, so the question is: can this condition be deleted. The answer is NO:
+
+    Consider $B_k=[k,\infty)$. Then $\bigcap_{k=1}^\infty B_k=\emptyset$ but $m(B_k)=\infty$.
+    \item If $\mathcal{M}'$ is any $\sigma$-algebra of subsets of $\mathbb{R}$ and $m'$ is a set function on $\mathcal{M}'$ such that it takes values in $[0,\infty)$, it is countably additive, and $m(\emptyset) =0$., then similarly as Lebesgue measure, $m'$ possesses important properties: finitely additive, monotone, countably monotone, excision property, and the same continuity properties as Lebesgue measure.
+\end{itemize}
+
+
+
+\begin{corollary}{of Continuity of Lebesgue Measure Theorem}\\
+Let $\{E_k\}_{k=1}^\infty$ be a countable disjoint collection of measurable sets. $\forall A$,
+\[
+m^*(A\cap (\bigcup_{k=1}^\infty E_k))= \sum_{k=1}^\infty m^*(A \cap E_k)
+\]
+\end{corollary}
+
+\begin{proof}
+    Note that the sets $A\cap (\bigcup_{k=1}^\infty E_k), A\cap (\bigcup_{k=1}^n E_k)$ and $A\cap E_k$ are measurable and that $\{ A\cap (\bigcup_{k=1}^n E_k)\}_{n=1}^\infty$ is an ascending collection. Then applying the Continuity of Lebesgue Measure Thm.1, we're done.
+\end{proof}
+
+\subsection{Borel-Cantelli Lemma}
+
+\begin{definition}{Almost Everywhere Properties}\\
+For a measurable set $E$, we say that a property $P$ holds \textit{almost everywhere on $E$} if $\exists E_0\subseteq E$ of Lebesgue measure zero, s.t.: the property $P$ holds for all $x\in E\setminus E_0$.
+\end{definition}
+
+\begin{theorem}{Borel-Cantelli Lemma}\\
+Let $\{E_k\}_{k=1}^\infty$ be a countable collection of measurable sets such that $\sum_{k=1}^\infty m(E_k)< \infty$. Then almost all $x \in \mathbb{R}$ belong to at most finitely many of the $E_k$'s.
+\end{theorem}
+
+\begin{proof}
+    $\forall n$, by the Properties of Outer Measure Prop.3,
+    \[
+    m(\bigcup_{k=n}^\infty E_k) \leq \sum_{k=n}^\infty m(E_k) (\leq \sum_{k=1}^\infty m(E_k) <\infty)
+    \]
+    Hence, by the Continuity of Lebesgue Measure Thm.2,
+    \[
+    m(\bigcap_{n=1}^\infty (\bigcup_{k=n}^\infty E_k)) = \lim_{n\to \infty} m(\bigcup_{k=n}^\infty E_k) \leq \lim_{n\to \infty} \sum_{k=n}^\infty m(E_k)=0
+    \]
+    Therefore, almost all $x\in \mathbb{R}$ fail to belong to $\bigcap_{n=1}^{\infty} (\bigcup_{k=n}^\infty E_k)$, so belong to at most finitely many $E_k$'s.
+\end{proof}
+
+\noindent\textbf{Remark:} The converse doesn't generally hold: $E_n=(0,1/n)$. Then:
+\[
+\bigcap_{k=1}^\infty \bigcup_{n=k}^\infty E_n= \bigcap_{k=1}^\infty (0,\frac{1}{k})=\emptyset \text{ but } \sum_{n=1}^\infty m(E_n)=\sum_{n=1}^\infty \frac{1}{n}=\infty
+\]
+Moreover, consider $F_{2k-1}= [0,1]$ and $F_{2k}=\emptyset$. Then:
+\[
+\bigcap_{k=1}^\infty \bigcup_{n=k}^\infty F_n= \bigcap_{k=1}^\infty [0,1]=[0,1] \text{ and } \sum_{n=1}^\infty m(F_n)=\infty
+\]
+
+\section{Vitali Theorem}
+
+\noindent\textbf{Intuition:} We've studied the properties of the collection of measurable sets. Then it's natural to ask whether there are any sets that fail to be measurable.
+
+\begin{lemma}{Disjoint Translates Lemma}\\
+Let $E\subseteq \mathbb{R}$ be a bounded measurable set. If there is a bounded and countably infinite set $\Lambda \subseteq \mathbb{R}$, s.t.: $\forall \lambda_1 ,\lambda_2 \in \Lambda$, the translates of $E$, say $E+\lambda _1$ and $E+ \lambda_2$, are disjoint, then $m(E)=0$.
+\end{lemma}
+
+\begin{proof}
+    By the Transition Invariance of Measurability Prop, $E+\lambda$ is measurable, $\forall \lambda \in \Lambda$. Hence, apply the Extension of Length Function Theorem and then we have:
+    \[
+    m(\bigcup_{\lambda \in \Lambda} (E+\lambda))= \sum_{\lambda \in \Lambda} m(E+\lambda)
+    \]
+    Since $E$ and $\Lambda$ are both bounded, then the set $\bigcup_{\lambda \in \Lambda} (E+\lambda)$ is also bounded, so it has finite measure. By the Properties of Outer Measure Prop.2, $m(E+\lambda) =m(E)$, $\forall \lambda\in \Lambda$. Suppose on the contrary that $m(E)>0$. Then $\sum_{\lambda \in \Lambda} m(E+\lambda)=\infty$, since $\Lambda$ is infinite, contradicting to the bounded-ness of $m(\bigcup_{\lambda\in \Lambda} (E+\lambda))$.
+\end{proof}
+
+\noindent\textbf{Remark:} This lemma may fail if some of conditions of $\Lambda$ are missing:
+\begin{itemize}
+    \item If $\Lambda$ is finite, then the lemma fails: $E=[0,1]$ with Lebesgue measure $1 \neq 0$. Consider $\Lambda= \{0,2\}$. Then $E+0= [0,1]$ and $E+2= [2,3]$ are disjoint.
+    \item If $\Lambda$ is unbounded, then the lemma fails: $E=(0,1)$ with Lebesgue measure $1 \neq 0$. Consider $\Lambda= \mathbb{Z}$. Then $\{E+n\}_{n \in \mathbb{Z}}$ is disjoint.
+\end{itemize}
+On the contrary, if $\Lambda$ is uncountable, then the lemma still hold, since we can take a subset $\Lambda' \subseteq \Lambda$ which is bounded and countably infinite, such that $\{E+ \lambda\}_{\lambda \in \Lambda'}$ is disjoint.
+
+
+\begin{definition}{Choice Sets}\\
+Let $E$ be any non-empty set of real numbers.
+\begin{itemize}
+    \item We define two points in $E$ to be \textit{rationally equivalent} if their difference belongs to $\mathbb{Q}$.
+    \item It's easy to check that "being rationally equivalent" is an equivalence relation on $E$. Then we choose exactly one member of each equivalence class and then put them together to form a \textit{choice set of $E$}, denoted as $\mathcal{C}_E$.
+\end{itemize}
+\end{definition}
+
+
+\begin{lemma}{Disjoint Shift Property of Choice Sets Lemma}\\
+Let $E$ be any non-empty set of real numbers. For any set $\Lambda \subseteq \mathbb{Q}$, $\{ \mathcal{C}_E+ \lambda\}_{\lambda \in \Lambda}$ is disjoint.
+\end{lemma}
+
+\begin{proof}
+    Suppose on the contrary that $\exists \lambda_1, \lambda_2 \in \Lambda$, s.t.: $y\in (\mathcal{C}_E +\lambda_1) \cap (\mathcal{C}_E +\lambda_2)$ for some $y$, i.e.: $y= c_1 +\lambda_1= c_2+\lambda_2$ for some $c_1,c_2 \in \mathcal{C}_E$. Then we have:
+    \[
+    c_1-c_2 =\lambda_2-\lambda_1
+    \]
+    But by the def of choice sets, $c_1-c_2 \notin \mathbb{Q}$, while $\lambda_2-\lambda_1 \in \mathbb{Q}$, since $\lambda_1 ,\lambda_2\in \mathbb{Q}$. Contradiction.
+\end{proof}
+
+\begin{theorem}{Vitali Theorem}\\
+Any set $E$ of real numbers with positive outer measure contains a subset that fails to be measurable.
+\end{theorem}
+
+\begin{proof}
+    We first deal with the case of E bounded. We claim that $\mathcal{C}_E$, the choice set of $E$, is not measurable. To prove this claim, suppose on the contrary that it is measurable. Consider any bounded and countably infinite set $\Lambda_0 \subseteq \mathbb{Q}$. Then by the Disjoint Shift Property of Choice Sets Lemma and the Disjoint Translates Lemma, we know that $m(\mathcal{C}_E)=0$. Hence, by the Transition Invariance of Measurability Prop and the Extension of Length Function Thm, since $\{ \mathcal{C}_E+ \lambda\}_{\lambda \in \Lambda_0}$ is disjoint, then
+    \begin{equation*}
+        m(\bigcup_{\lambda\in \Lambda_0} (\mathcal{C}_E+\lambda))= \sum_{\lambda \in \Lambda_0} m(\mathcal{C}_E +\lambda)=0 \tag{*}
+    \end{equation*}
+    Now choose $\Lambda_0:= [-2b,2b] \cap \mathbb{Q}$ where $b \in \mathbb{R}$ is such that $E\subseteq [-b,b]$. Then $\forall x\in E$, by the def of $\mathcal{C}_E$, $\exists c\in \mathcal{C}_E$, $q\in \mathbb{Q}$, s.t.: $x=c+q$. Note that $x,c\in [-b,b]$, so $q\in [-2b,2b]$. Hence,
+    \[
+    E\subseteq \bigcup_{\lambda \in [-2b,2b]\cap \mathbb{Q}} (\mathcal{C}_E+ \lambda)
+    \]
+    Therefore, by the Monotonicity of Outer Measure Prop, we have:
+    \[
+    m^*(E)\leq m^*(\bigcup_{\lambda \in [-2b,2b] \cap \mathbb{Q}} (\mathcal{C}_E+ \lambda)) \overset{(*)}{=} 0
+    \]
+    contradicting to the assumption that $m^*(E)>0$.
+
+    For the case of E unbounded, note that
+    \[
+    E= \bigcup_{n=-\infty} ^\infty (E\cap [n,n+1))
+    \]
+    Hence, by the Properties of Outer Measure Prop.3, we see that $\exists k\in \mathbb{Z}$, s.t.: $E_k:= E\cap [k,k+1)$ has positive outer measure. By the Monotonicity of Outer Measure Prop, we have: $0<m^*(E_k)< \infty$. Hence, we're shown that $\mathcal{C}_{E_k} \subseteq E_k \subseteq E$ fails to be measurable.
+\end{proof}
+
+\begin{corollary}{of Vatili Theorem}\\
+There are disjoint sets of real numbers $A$ and $B$, s.t.:
+\[
+m^*(A\cup B) <m^*(A)+ m^*(B)
+\]
+\end{corollary}
+
+\noindent\textbf{Remark:} Vitali Thm shows that every measurable set admits a nonmeasurable subset, so we naturally ask if for any nonmeasurable set, there is a measurable set containing it. In fact, the answer is YES and we even can give a stronger version:
+
+\begin{proposition}{Outer Envelope of Nonmeasurable Sets Proposition}\\
+Let $E$ be a nonmeasurable set of finite outer measure. Then there is a $G_\delta$ set $G$ that contains $E$, s.t.:
+\[
+m^*(E)= m^*(G) \text{, while } m^*(G\setminus E)>0
+\]
+\end{proposition}
+
+\begin{proof}
+    By the def of outer measure, $\forall n\in \mathbb{N}_+ ,\exists$ open $\mathcal{O}_n \supseteq E$, s.t.:
+    \begin{equation*}
+        m^*(\mathcal{O}_n) \leq m^*(E)+ \frac{1}{n} \tag{*}
+    \end{equation*}
+    Set $G:= \bigcap_{n=1}^\infty \mathcal{O}_n$, which is a $G_\delta$ set and contains $E$.
+    \begin{itemize}
+        \item By the Monotonicity of Outer Measure Prop, we have: $\forall n$,
+        \[
+        m^*(E) \leq m^*(G) \leq m^*(\mathcal{O}_n) \overset{(*)}{\leq} m^*(E) +\frac{1}{n} \xrightarrow{n \to \infty} m^*(E)
+        \]
+        Hence, $m^*(E)= m^*(G)$.
+
+        \item Suppose on the contrary that $m^*(G\setminus E)=0$. By the Properties of Measurability Prop.1, $G\setminus E$ is measurable. By the coro.1 of the Properties of Measurability Prop, $E= G\setminus (G\setminus E)$ is measurable, contradiction. Hence, $m^*(G\setminus E)>0$.
+    \end{itemize}
+\end{proof}
+
+\section{Cantor Set and Cantor-Lebesgue Function}
+
+\noindent\textbf{Intuition:} Recall that every countable set has outer / Lebesgue measure zero and that a Borel set is measurable. Then we may ask the converses:
+\begin{enumerate}
+    \item If a set has measure zero, then is it countable?
+    \item If a set is measurable, then is it Borel?
+\end{enumerate}
+
+\subsection{Uncountable but Measure Zero Sets}
+
+\begin{definition}{Cantor Set}\\
+Let $C_0 := [0,1]$. Then we define $\{C_k\}_{k=1}^\infty$ iteratively by
+\[
+C_k:= \{ \frac{1}{3}x\mid x\in C_{k-1}\} \cup \{\frac{2}{3} +\frac{1}{3}x \mid x\in C_{k-1} \} (=\frac{1}{3}C_{k-1} \cup (\frac{2}{3}+ \frac{1}{3}C_{k-1}))
+\]
+Then we define \textit{Cantor set} by
+\[
+C:= \bigcap_{k=1}^\infty C_k
+\]
+\end{definition}
+
+\noindent\textbf{Remark:} Every step gets rid of $O_n$, of "length" $\frac{1}{3}+ \frac{2}{3^2} + \cdots+ \frac{2^{n-1}}{3^n}$, consisting of $(2^n-1)$ open intervals.
+
+Every $C_k$ consists of $2^k$ closed intervals of length $\frac{1}{3^k}$.
+
+\begin{lemma}{Basic Properties of Cantor Set Lemma}\\
+Let $\{C_k\}_{k=1}^\infty$ be the sets in the def of Cantor set.
+\begin{enumerate}
+    \item $\{C_k\}_{k=1}^\infty$ is a descending sequence of closed sets.
+    \item For each $k$, $C_k$ is the disjoint union of $2^k$ closed intervals, each of length $1/ 3^k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proposition}{Example of Uncountable but Measure Zero Proposition}\\
+The Cantor set $C= \bigcap_{k=1}^\infty C_k$ is a closed, uncountable set of Lebesgue measure zero.
+\end{proposition}
+
+\begin{proof}
+    \begin{itemize}
+        \item Since the intersection of closed sets is closed, then by the Basic Properties of Cantor Set Lemma.2, $C$ is closed (, so furthermore, it is measurable).
+        \item By the Basic Properties of Cantor Set Lemma.2 and the Properties of Measurability Prop.3, we have: $\forall k$,
+        \[
+        m(C_k)= (2/3)^k
+        \]
+        Then by the Monotonicity of Measurability Prop, $m(C) \leq m(C_k)= (2/3)^k \xrightarrow{k\to \infty} 0$. Hence, $C$ has Lebesgue measure zero.
+
+        \item To show that $C$ is uncountable, we suppose on the contrary that $C= \{c_k\} _{k=1}^\infty$. In $C_1$, we denote by $F_1$ one of the two disjoint intervals that fails to contain $c_1$. In $C_2 \cap F_1$, we denote by $F_2$ one of the two disjoint intervals that fails to contain $c_2$. Continuing in this way, we can construct a countable collection $\{F_k\}_{k=1}^\infty$, which, for each $k$, possesses the following three properties:
+        \begin{enumerate}
+            \item $F_k$ is closed and $F_{k+1}\subseteq F_k$.
+            \item $F_k\subseteq C_k$.
+            \item $c_k\notin F_k$.
+        \end{enumerate}
+        By the property 1 and the Nested Thm, $\bigcap_{k=1}^\infty F_k=\{x\}$ for some $x\in \mathbb{R}$. By the property 2,
+        \[
+        x \in \bigcap_{k=1}^\infty F_k \overset{2}{\subseteq} \bigcap_{k=1}^\infty C_k= C= \{c_k\}_{k=1}^\infty
+        \]
+        Hence, $x=c_n$ for some $n$. Therefore, $c_n=x \in \bigcap_{k=1}^\infty F_k\subseteq F_n$, contradicting the property 3.
+    \end{itemize}
+\end{proof}
+
+\subsection{Non-Borel but Measurable Sets}
+
+\begin{definition}{Cantor-Lebesgue Function}\\
+Let $C=\bigcap_{k=1}^\infty C_k$ be the Cantor set, let $\mathcal{O}_k:= [0,1]\setminus C_k$, and let $\mathcal{O}:= \bigcup_{k=1}^\infty \mathcal{O}_k$. Then $[0,1] \setminus \mathcal{O}$. $\forall k\in \mathbb{N}_+$, define $\varphi: [0,1] \to [0,1]$ on $\mathcal{O}_k$ to be the increasing function on $\mathcal{O}_k$ which is constant on each of its $2^k-1$ open intervals and takes the $2^k-1$ values
+\[
+\{ 1/2^k, 2/2^k, 3/2^k ,\cdots, (2^k-1)/2^k\}
+\]
+On $C$, we define $\varphi$ by:
+\[
+\varphi(0):= 0,\forall x \in \mathcal{O}, \varphi(x) := \lim_{n\to \infty} \varphi_n (x),\text{and } \forall x\in C\setminus \{0\}, \varphi(x):= \sup\{ \varphi(t) \mid t\in \mathcal{O} \cap [0,x)\}
+\]
+where $\varphi_n$ is defined by
+\[
+\varphi_n(x):= \begin{cases}
+    \frac{j}{2^n} &,x\in \mathcal{O}_{n,j}, 1\leq j\leq 2^n-1\\
+    0 &,\text{otherwise, }x \in [0,1] \setminus \mathcal{O}_n
+\end{cases}
+\]
+where $\mathcal{O}_{n} $ is expressed as the union of $2^n-1$ open intervals, i.e.: $\mathcal{O}_n= \mathcal{O}_{n,1} \cup \cdots \cup \mathcal{O}_{n,2^n-1}$
+\end{definition}
+
+\begin{proposition}{Well-defined-ness of $\varphi_n$}\\
+If $x\in \mathcal{O}_n \subseteq \mathcal{O}_{n+1}$, then $\varphi_n (x)= \varphi_{n+1} (x)$.
+\end{proposition}
+
+\begin{proof}
+    Since $$\mathcal{O}_n= \mathcal{O}_{n,1} \cup \cdots \cup \mathcal{O}_{n,2^n-1}$$
+    and
+    $$\mathcal{O}_{n+1}= \mathcal{O}_{n+1,1} \cup \cdots \cup \mathcal{O}_{n+1,2^{n+1}-1}$$
+    then
+    $$\mathcal{O}_{n,k}= \mathcal{O}_{n+1,2k}$$
+    Hence, if $x \in \mathcal{O}_n$, then $x\in \mathcal{O}_{n,k}= \mathcal{O}_{n+1,2k}$ for some $k$. Therefore,
+    \[
+    \varphi_{n+1} (x)= \frac{2k}{2^{n+1}} =\frac{k}{2^n}= \varphi_n(x)
+    \]
+\end{proof}
+
+\begin{proposition}{Property of Cantor-Lebesgue Function Proposition}\\
+The Cantor-Lebesgue function $\varphi$ is an increasing continuous function that maps $[0,1]$ onto $[0,1]$. Its derivative exists on the open set $\mathcal{O}$, the complement in $[0,1]$ of the Cantor set.
+\end{proposition}
+
+\begin{proof}
+    \begin{itemize}
+        \item By def, the Cantor-Lebesgue function is increasing.
+        \item \textit{Continuity:} 
+        \begin{itemize}
+            \item If $x_0\in \mathcal{O}$, then $x_0 \in \mathcal{O}_{n,j}$ for some $n,j$ with $1 \leq j\leq 2^n-1$. Since $\varphi=$ constant on $\mathcal{O}_{n,j}$ (open). Then we're done.
+
+            \item If $x_0\in C = \bigcap_{n=1}^\infty C_n$, then $x_0\in C_n,\forall n$. For any $n\in \mathbb{N}_+$, $\exists j$, s.t.: $x_0 \in C_{n,j}$. Note that
+            \begin{center}
+\begin{tikzpicture}[scale=1.0]
+% the number line
+\draw[thick] (-4.5,0) -- (4.5,0);
+% tick marks (two marks on the line)
+\draw[thick] (-2.2,-0.25) -- (-2.2,0.25);
+\draw[thick] (2.2,-0.25) -- (2.2,0.25);
+% labels above
+\node at (-3.4,0.9) {$\mathcal{O}_{n,j-1}$};
+\node at (0,1.0) {$C_{n,j}$};
+\node at (3.6,0.9) {$\mathcal{O}_{n,j}$};
+% point x_circ below the middle of the line
+\fill (0.3,0) circle (1.5pt);
+\node at (0.3,-0.55) {$x_\circ$};
+\end{tikzpicture}
+\end{center}
+            \[
+            \varphi(
+            x)= \begin{cases}
+                \frac{j-1}{2^n} &, x\in \mathcal{O}_{n,j-1}\\
+                \frac{j}{2^n} &,x\in \mathcal{O}_{n,j}
+            \end{cases}
+            \]
+            Hence, by the increment of $\varphi$,
+            \[
+            \lim_{x\to x_0^+} \varphi(x) - \lim_{x\to x_0^-} \varphi(x) \leq \frac{j}{2^n}- \frac{j-1}{2^n} = \frac{1}{2^n} \xrightarrow{n \to \infty}0
+            \]
+            Therefore, we're done.
+        \end{itemize}
+
+        \item By the Intermediate Value Thm, $\varphi$ is surjective.
+        \item Since $\varphi$ is constant on each of the open intervals in $\mathcal{O}_k$, then its derivative exists and equals $0$, at each point in $\mathcal{O}$.
+    \end{itemize}
+\end{proof}
+
+\noindent\textbf{Remark:} This def is unique up to increase: If any increasing function $f$ on $[0,1]$ agrees with the Cantor-Lebesgue function $\varphi$ on the complement of the Cantor set $C$, then $f=\varphi$ on $[0,1]$.
+
+\begin{proof}
+    $\forall x_0 \in  C\setminus\{0,1\}$, as in the proof of the continuity of $\varphi$, we can choose two monotone sequences $\{a_k\}_{k=1}^\infty$, $\{b_k\}_{k=1}^\infty \subseteq \mathcal{O}$, with $a_k \nearrow x_0$ and $b_k \searrow x_0$. Since $f$ is increasing, then
+    \[
+    \varphi(a_k)= f(a_k) \leq f(x_0) \leq f(b_k) =\varphi(b_k)
+    \]
+    By the continuity of $\varphi$, as $k \to \infty$, $\varphi(a_k) \to \varphi(x_0)$ and $\varphi(b_k) \to \varphi(x_0)$. Hence, $f(x_0)= \varphi(x_0)$. Similarly as in the proof of the continuity of $\varphi$, it's easy to show that $f(0)=\varphi(0)$ and $f(1)=\varphi(1)$.
+\end{proof}
+
+\begin{proposition}{Cantor-Lebesgue Homeomorphism Proposition}\\
+Let $\varphi$ be the Cantor-Lebesgue function and define the function $\psi$ on $[0,1]$ by
+\[
+\psi(x):= \varphi(x)+x
+\]
+Then $\psi$ is a strictly increasing continuous function that 
+\begin{enumerate}
+    \item maps $[0,1]$ onto $[0,2]$,
+    \item maps the Cantor set $C$ onto a measurable set of positive measure, and
+    \item maps a measurable set, a subset of the Cantor set, onto a nonmeasurable set.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    Since $\varphi$ is continuous and increasing, and $\text{id}_{[0,1]}$ is continuous and strictly increasing, then $\psi$ is continuous and strictly increasing.
+    \begin{enumerate}
+        \item Since $\psi(0)=0$ and $\psi(1)=2$, then by the continuity of $\psi$ and the Intermediate Value Thm, then it is surjective.
+        \item Let $\mathcal{O}:= [0,1] \setminus C$. By the monotonicity and surjectivity of $\psi$, we have a disjoint union
+        \[
+        [0,2]= \psi(\mathcal{O}) \bigsqcup \psi(C)
+        \]
+        Since every strictly increasing continuous function admits a continuous inverse, then $\psi(C)$ is closed and $\psi(\mathcal{O})$ is open, so both are measurable.
+
+        Let $\{I_k\}_{k=1}^\infty$ be an enumeration of the collection of intervals that are removed in the Cantor removal process. Then $\mathcal{O}= \bigcup_{k=1}^\infty I_k$. On each $I_k$, since $\varphi$ is constant and $\text{id}_{[0,1]}$ is injective, then $\psi$ is injective, so $\{\psi (I_k) \}_{k=1}^\infty$ is disjoint and $l(\psi (I_k))=l(I_k)$. Hence, by the Extension of Length Function Thm,
+        \begin{equation*}
+            m(\psi(\mathcal{O}))= \sum_{k=1}^\infty m(\psi(I_k)) =\sum_{k=1}^\infty l(I_k) =m(\mathcal{O}) \tag{*}
+        \end{equation*}
+        By the Excision Property of Measurable Sets Lemma,
+        \[
+        m(\psi(C))= 2-m(\psi(\mathcal{O})) \overset{(*)}{=} 2-(1-m(C))=1>0
+        \]
+
+        \item By Vitali Thm, $\psi(C)$ admits a nonmeasurable subset $W$. By the Monotonicity of Outer Measure Prop and the Properties of Measurability Prop.1, the set $\psi^{-1} (W) (\subseteq C)$ is measurable with Lebesgue measure zero.
+    \end{enumerate}
+\end{proof}
+
+\noindent\textbf{Remark:} The Cantor-Lebesgue Homeomorphism Prop.2 and 3 give examples for two counterintuitive facts: The image of sets with Lebesgue measure zero under continuous function may have positive measure and the image of measurable sets under continuous function may be nonmeasurable.
+
+To fix the second counterintuitive fact, we need a strong restriction of continuity: If the function $f: [a,b] \to \mathbb{R}$ is Lipschitz, i.e.: $\exists c\geq 0$, s.t.: $\forall u,v \in [a,b], |f(u)-f(v)|\leq c|u-v|$, then $f$ maps a measurable set to a measurable set.
+
+\begin{proof}
+    \begin{itemize}
+        \item We first show that $f$ maps a set $E$ of measure zero to a set of measure zero. $\forall \epsilon>0$, by the def of outer measure, $\exists$ a countable collection $\{I_k\}_{k=1}^\infty$ of open intervals that covers $E$, s.t.:
+        \[
+        \sum_{k=1}^\infty l(I_k) <\frac{\epsilon}{2c}
+        \]
+        Denote $I_k= (a_k,b_k)$. Then by the Lipschitz-ness of $f$, $\forall k$,
+        \[
+        f(I_k) \subseteq (f(a_k)-cl(I_k), f(b_k)+cl(I_k))
+        \]
+        Hence, $m^*(f(I_k)) \leq 2cl(I_k)$, so by the Properties of Outer Measure Prop.3,
+        \[
+        m^*(f(E)) \leq \sum_{k=1}^\infty m^*(f(I_k)) \leq 2c\cdot \sum_{k=1}^\infty l(I_k) <\epsilon
+        \]
+        Therefore, $f(E)$ has (outer) measure zero.
+
+        \item We then show that $f$ maps an $F_\delta$ set $F$ onto an $F_\delta$ set $F$. If $F=\bigcup_{k=1}^\infty F_k$ where $F_k$ are closed in $\mathbb{R}$, then
+        \[
+        F= \bigcup_{n=-\infty}^\infty \bigcup_{k=1}^\infty (F_k\cap [n,n+1])
+        \]
+        Hence, we may assume that each $F_k$ is bounded, so $F_k$ is compact. Note that Lipschitz-ness implies continuity, so $f(F_k)$ is compact and hence closed. Therefore,
+        \[
+        f(F)= f(\bigcup_{k=1}^\infty F_k)= \bigcup_{k=1}^\infty f(F_k)
+        \]
+        is an $F_\delta$ set.
+
+        \item Finally, for any measurable set $A$, by the Inner Approximation by $F_\delta$ sets, $A= F\bigsqcup (A\setminus F)$ for some $F_\delta$ set $F$, with $m^*(A\setminus F)=0$. Then by the two steps above and the Properties of Measurability Prop.3, we're done.
+    \end{itemize}
+\end{proof}
+
+\begin{corollary}{of Cantor-Lebesgue Homeomorphism Proposition: Example of Non-Borel but Measurable Sets}\\
+There is a measurable set, a subset of the Cantor set, that is not a Borel set.
+\end{corollary}
+
+\begin{proof}
+    It's immediately from a fact that a strictly increasing continuous function defined on an interval maps Borel sets onto Borel sets and the Cantor-Lebesgue Homeomorphism Prop.3.
+\end{proof}
+
+\subsection{More for Cantor Sets}
+
+\subsubsection{Nowhere-Density}
+
+\begin{proposition}{Nowhere-Density of Cantor Sets Proposition}\\
+The Cantor set $C$ is nowhere dense in $\mathbb{R}$.
+\end{proposition}
+
+\begin{proof}
+    $\forall$ open $\mathcal{O} \subseteq \mathbb{R}$, if $\mathcal{O} \cap [0,1]= \emptyset$, so we're done. Otherwise, if $\mathcal{O} \cap [0,1] \neq \emptyset$, then $([0,1] \setminus C) \cap \mathcal{O}$ is open subset of $\mathcal{O}$ that is disjoint from $C$.
+\end{proof}
+
+\noindent\textbf{Remark:} $C$ is an example for uncountable but nowhere dense sets in $\mathbb{R}$.
+
+\subsubsection{Perfectness}
+
+\begin{definition}{Perfectness}\\
+A nonempty subset $E$ of $\mathbb{R}$ is said to be \textit{perfect} if it is closed and each neighborhood of any point in $E$ contains infinitely many points of $E$.
+\end{definition}
+
+\begin{proposition}{Uncountability of Perfect Sets Proposition}\\
+Every perfect subset $E$ of $\mathbb{R}$ is uncountable.
+\end{proposition}
+
+\begin{proof}
+    Suppose on the contrary that $E= \{x_k\}_{k=1}^\infty$. Consider any bounded closed set $I_1$ that intersects $E$ and doesn't contain $x_1$. Then define $K_1:= I_1 \cap E$, which is closed and bounded, since it is the intersection of two closed sets respectively since it is a subset of the bounded interval $I_1$, has infinitely many elements in $E$, by the def of perfect sets, and is such that $x_1 \notin K_1 \subseteq E$. Iteratively, suppose we're constructed a descending sequence $\{K_s\}_{s=1}^{n-1}$ of sets inheriting the properties:
+    \begin{enumerate}
+        \item $K_s \neq \emptyset$.
+        \item $K_s$ is closed and bounded.
+        \item $K_s$ has infinitely many elements in $E$.
+        \item $x_s \notin K_s \subseteq E$.
+    \end{enumerate}
+    If $x_n\notin K_{n-1}$, then take $K_n:= K_{n-1}$ and if $x_n \in K_{n-1}$, then repeat a similar argument construction of $K_1$ to construct $K_n$. Then we get a descending sequence $\{K_s\}_{s=1}^\infty$ with the four properties. Hence, by Nested Thm, $\exists y\in E$, s.t.:
+    \[
+    \{y\}= \bigcap_{s=1}^\infty K_s
+    \]
+    Since $E= \{x_k\}_{k=1}^\infty$, then $y=x_t$ for some $t$, contradicting the fourth property.
+\end{proof}
+
+\begin{proposition}{Perfectness of Cantor Set Proposition}\\
+The Cantor set $C$ is perfect.
+\end{proposition}
+
+\begin{proof}
+    By the Example of Uncountable but Measure Zero Prop, $C$ is closed. $\forall x\in C, \forall \epsilon>0$, define $U:= (x-\epsilon,x+\epsilon)$. Note that the endpoints of all of the subintervals occuring in the Cantor construction belong to $C$. Take $N\in \mathbb{N}_+$ to be such that $3^{-N}< \epsilon$. In the $N$-step of the Cantor construction, $x$ belongs to some closed interval $I_N$ of length $3^{-N}$. By the choice of $N$, $I_N \subseteq U$. Then in the subsequent infinite steps, there are infinitely many new endpoints in $U$. Hence, we're done.
+\end{proof}
+
+\subsubsection{Generalized Cantor Set}
+
+\begin{definition}{Generalized Cantor Set}\\
+Let $\alpha$ be a real number in $(0,1)$. If we do the similar construction in Cantor set, except that each of the intervals removed at the $n$-th deletion stage has length $\alpha 3^{-n}$, then we can get a subset of $[0,1]$ called \textit{generalized Cantor set}, denoted as $F$.
+\end{definition}
+
+\begin{proposition}{Properties of Generalized Cantor Set Proposition}\\
+Let $F$ be the generalized Cantor set with respect to $\alpha \in (0,1)$.
+\begin{enumerate}
+    \item $F$ is a closed set.
+    \item $[0,1] \setminus F$ is dense in $[0,1]$.
+    \item $m(F)=1-\alpha$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    \begin{enumerate}
+        \item Since every intersection of closed sets is closed, then by def, $F$ is closed.
+        \item $\forall (a,b) \subseteq [0,1]$, take $N\in \mathbb{N}_+$ to be such that $\alpha 3^{-N}< (b-a)/2$. Then in the $N$-step of the construction, there must be some removed interval that is contained in $(a,b)$.
+        \item The length of removed intervals:
+        \[
+        \sum_{k=1}^\infty 2^{n-1} (\alpha 3^{-n})= (\alpha/2) \sum_{k=1}^\infty (2/3)^k= (\alpha/2) \frac{2/3}{1-2/3}=\alpha
+        \]
+        Hence, by the Excision Property of Measurable Sets Lemma, $m(F)= 1-\alpha$.
+    \end{enumerate}
+\end{proof}
+
+\begin{corollary}{of Properties of Generalized Cantor Sets Proposition: Example of Open Sets with Boundary of Positive Measure}\\
+There is an open set of real numbers that is a boundary of positive measure.
+\end{corollary}
+
+\begin{proof}
+    Consider $U:= (0,1) \setminus F$, where $F$ is the generalized Cantor set, which is open by the Properties of Generalized Cantor Sets Proposition.1. By the Properties of Generalized Cantor Sets Proposition.2, $\overline{U}=[0,1]$. Note that $\mathbb{R} \setminus U= (-\infty,0] \cup [1,\infty) \cup F$. Hence, by the Properties of Generalized Cantor Sets Proposition.1,
+    \[
+    \partial U:= \overline{U} \cap \overline{\mathbb{R}\setminus U} = [0,1] \cap \overline{(-\infty,0] \cup [1,\infty) \cup F} \overset{1}{=} [0,1] \cap ((-\infty,0] \cup [1,\infty) \cup F)= \{0,1\} \cup F
+    \]
+    Hence, $m(\partial U)= m(\{0,1\} \cup F)=m(F) \overset{3}{=} 1-\alpha>0$.
+\end{proof}

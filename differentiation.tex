@@ -1,0 +1,780 @@
+\chapter{Differentiation and Fundamental Theorem of Calculus}
+
+\section{Continuity of Monotone Functions}
+
+\begin{proposition}
+\textit{Monotonicity Function Continuity}. Let $f$ be a real-valued increasing on $(a, b)$. Then $f$ is continuous except possibly at a countable number of points.
+\end{proposition}
+
+\begin{proof}
+Since $(a, b)$ can be expressed as the union of an ascending sequence of open bounded intervals, then we may assume that $(a, b)$ is bounded. $\forall x\in(a, b)$, define
+\[
+f\big(x_0^-\big) := \lim_{x\to x_0^-}f(x) = \sup\big\{f(x) \mid a < x < x_0\big\}
+\]
+\[
+f\big(x_0^+\big) := \lim_{x\to x_0^+}f(x) = \inf\big\{f(x) \mid x_0 < x < b\big\}
+\]
+where both the second formulas are given by the monotonicity of $f$. Again, since $f$ is increasing, then $f\big(x_0^-\big)\le f\big(x_0^+\big)$. Hence,
+\[
+f\text{ is discontinuous at } x_0 \iff f\big(x_0^-\big) < f\big(x_0^+\big).
+\]
+$\forall n\in\mathbb{N}_+$, let $k := \#\big\{x_0\in(a, b) \mid f\big(x_0^+\big) - f\big(x_0^-\big) = 1/n\big\}$, i.e.: there are exactly $k$ points $x_1, \cdots, x_k$ such that $f\big(x_1^+\big) - f\big(x_1^-\big) = \frac{1}{n}$. Since $f$ is increasing, then $f\big(x_1^+\big)\le f\big(x_{i + 1}^-\big)$, so
+\[
+\sum_{i=1}^{k}\Big(f\big(x_i^+\big) - f\big(x_i^-\big)\Big) = f\big(x_k^+\big) - f\big(x_k^-\big) + f\big(x_{k - 1}^+\big) - \cdots + f\big(x_1^+\big) - f\big(x_1^-\big)\le f\big(x_k^+\big) - f\big(x_1^-\big)\le f(b) - f(a).
+\]
+Hence,
+\[
+\frac{k}{n}\le\sum_{i=1}^{k}\Big(f\big(x_i^+\big) - f\big(x_i^-\big)\Big)\le f(b) - f(a)
+\]
+Thus, $\forall n\in\mathbb{N}_+$, $\#\big\{x_0\in E \mid f\big(x_0^+\big) - f\big(x_0^-\big)\ge\frac{1}{n}\big\}\le\big(f(b) - f(a)\big)n$, which means this number is finite. Therefore,
+\[
+\#\text{ the set of discontinuous points of } f = \#\bigcup_{n=1}^{\infty}\big\{x_0\in(a, b) \mid f\big(x_0^+\big) - f\big(x_0^-\big)\ge\frac{1}{n}\big\}
+\]
+is countable.
+\end{proof}
+
+\begin{proposition}
+Let $C$ be an (arbitrary) countable subset of $(a, b)$. Then there is an increasing function $f$ on $(a, b)$ that is continuous exactly on $(a, b)\setminus C$.
+\end{proposition}
+
+\begin{proof}
+Let $C = \{a_1, a_2, \cdots\}$. $\forall x\in(a, b)$, define
+\[
+f(x) := \sum_{n\in\{n \mid a_n\le x\}}\frac{1}{2^n}.
+\]
+Since $\sum_{n=1}^{\infty}\frac{1}{2^n} < \infty$, then $f$ is well-defined. Moreover, if $a < u < v < b$, then
+\[
+(*) \quad f(u) - f(v) = \sum_{n\in\{n \mid u < a_n\le v\}}\frac{1}{2^n} > 0
+\]
+Hence, $f$ is increasing. $\forall n\in\mathbb{N}_+$, $\forall x < a_n$, by $(*)$,
+\[
+f(a_n) - f(x)\ge\frac{1}{2^n} > 0.
+\]
+Therefore, $f$ is discontinuous at $a_n$, $\forall n$. For $x_0\notin C\cap(a, b)\setminus C$, $\forall\varepsilon > 0$, $\exists\ N\in\mathbb{N}_+$, s.t.: $\frac{1}{2^N} < \varepsilon$. Pick $\delta > 0$ such that
+\[
+\{a_1, a_2, \cdots, a_N\}\cap\big(x_0 - \delta, x_0 + \delta\big) = \emptyset.
+\]
+For $x\in(x_0 - \delta, x_0)$, we have:
+\[
+f(x_0) - f(x) = \sum_{n\in\{n \mid x < a_n\le x_0\}}\frac{1}{2^n}\le\sum_{n=N + 1}^{\infty}\frac{1}{2^n} = \frac{1}{2^N} < \varepsilon
+\]
+Similarly, for $x\in(x_0, x_0 + \delta)$. Therefore, $f$ is continuous at $x_0$.
+\end{proof}
+
+\section{Differentiability of Monotone Functions}
+
+\definition{Vitali Cover}\\
+A collection $\mathcal{F}$ of bounded closed nondegenerate intervals, i.e.: every interval $[c, d]\in\mathcal{F}$ is such that $c < d$, is said to cover a set $E$ in the sense of Vitali if $\forall x\in E$, $\forall\varepsilon > 0$, $\exists$ an interval $I\in\mathcal{F}$, s.t.: $x\in I$ and $\ell(I) < \varepsilon$.
+
+\begin{lemma}
+\textit{Vitali Covering Lemma}. Let $m^*(E) < \infty$ and let $\mathcal{F}$ be a Vitali cover of $E$. Then $\forall\varepsilon > 0$, $\exists$ a finite disjoint subcollection $\{I_i\}_{i=1}^{N}$ of $\mathcal{F}$ such that $m^*\big(E\setminus\bigcup_{i=1}^{N}I_i\big) < \varepsilon$.
+\end{lemma}
+
+\begin{proof}
+Since $m^*(E) < \infty$, then $\exists$ open $O\supseteq E$, s.t.: $m^*(O) < \infty$. Then we may assume that each interval in $\mathcal{F}$ is contained in $O$ (if $I\in\mathcal{F}$ is outside of $O$, then throwing it out, the remaining collection $\mathcal{F}\setminus\{I\}$ is still a Vitali cover; if $I\in\mathcal{F}$ intersects both $O$ and $\mathbb{R}\setminus O$, then we may expand $O$ to contain $I$).
+
+\noindent\textit{Preparation}: 
+\begin{enumerate}
+\item If $\{I_k\}_{k=1}^{\infty}\subseteq\mathcal{F}$ is disjoint, then by the countable additivity and monotonicity of outer measure, we have:
+\[
+\sum_{k=1}^{\infty}\ell(I_k)\le m(O) < \infty
+\]
+\item Since each $I_k$ is closed and $\mathcal{F}$ is a Vitali cover of $E$, then:
+\[
+\{I_k\}_{k=1}^{\infty}\subseteq\mathcal{F}\ \Rightarrow\ E\setminus\bigcup_{k=1}^{\infty}I_k\subseteq\bigcup_{I\in\mathcal{F}_n}I \quad\text{where } \mathcal{F}_n := \big\{I\in\mathcal{F} \mid I\cap\bigcup_{k=1}^{n}I_k = \emptyset\big\}
+\]
+\end{enumerate}
+
+\noindent Now we begin to prove the Vitali Covering Thm: If there is a finite disjoint subcover of $E$, then we're done. Otherwise, we are going to inductively choose a disjoint countable subcollection $\{I_k\}_{k=1}^{\infty}$ of $\mathcal{F}$ which satisfies the following property: $\forall n\in\mathbb{N}_+$,
+\[
+E\setminus\bigcup_{k=1}^{n}I_k\subseteq\bigcup_{k = n + 1}^{\infty}5*I_k
+\]
+where, for a closed bound interval $I$, $5*I_0$ denotes the closed interval that has the same midpoint as $I$ and $5$ times its length.
+
+\noindent To begin this selection, let $I_1$ be any interval in $\mathcal{F}$. Suppose $n\in\mathbb{N}_+$ is such that the finite disjoint subcollection $\{I_k\}_{k=1}^{n}$ of $\mathcal{F}$ has been chosen. Since we are in the case of $E\setminus\bigcup_{k=1}^{n}I_k\neq\emptyset$, then the collection $\mathcal{F}_n$ defined in preparation 2 is nonempty. By our initial assumption, $m(O)$ is an upper bound for all the lengths of the intervals in $\mathcal{F}$, so
+\[
+s_n := \sup\big\{\ell(I) \mid I\in\mathcal{F}_n\big\} < \infty.
+\]
+Then we choose $I_{n + 1}$ to be an interval in $\mathcal{F}_n$ such that $\ell(I_{n + 1}) > s_n/2$. Thus inductively defines $\{I_k\}_{k=1}^{\infty}$, a countable disjoint subcollection of $\mathcal{F}$ such that $\forall n$,
+\[
+\ell(I_{n + 1}) > \frac{\ell(I)}{2} \text{ if } I\in\mathcal{F}\text{ and } I\cap\bigcup_{k=1}^{n}I_k = \emptyset.
+\]
+By preparation 1, $\ell(I_k)\to 0$. Fix a natural number $n$. To verify the desired property, $\forall x\in E\setminus\bigcup_{k=1}^{n}I_k$, by preparation 2, $\exists I\in\mathcal{F}$, s.t.: $x\in I$ and $I\cap\bigcup_{k=1}^{n}I_k = \emptyset$. Hence, $I$ must intersect some $I_k$, since otherwise $\ell(I_k) > \ell(I)/2$ for all $k$, which contradicts to convergence of $\{\ell(I_k)\}$ to 0.
+
+\noindent Let $N$ be the first natural such that $I\cap I_N\neq\emptyset$. Then $N > n$. Since $I\cap\bigcup_{k=1}^{N - 1}I_k = \emptyset$, then $\ell(I_N) > \ell(I)/2$. Since $x\in I$ and $I\cap I_N\neq\emptyset$, then
+\[
+\mathrm{dist}\big(x, \text{midpoint of } I_N\big)\le\ell(I) + \frac{\ell(I_N)}{2}.
+\]
+Hence, since $\ell(I) < 2\ell(I_N)$, then
+\[
+\mathrm{dist}\big(x, \text{midpoint of } I_N\big) < \frac{5}{2}\ell(I_N).
+\]
+Therefore, $x\in 5*I_N\subseteq\bigcup_{k=N + 1}^{\infty}5*I_k$ $\Rightarrow$ $E\setminus\bigcup_{k=1}^{n}I_k\subseteq\bigcup_{k=N + 1}^{\infty}5*I_k$. $\forall\varepsilon > 0$, by preparation 1, $\exists n\in\mathbb{N}_+$, s.t.: $\sum_{k=n + 1}^{\infty}\ell(I_k) < \varepsilon/5$. Therefore, by this choice of $n$, the desired property of $\{I_k\}_{k=1}^{\infty}$, and the monotonicity and countable additivity of outer measure, we're done.
+\end{proof}
+
+\definition{Differentiability}\\
+Let $f$ be a real-valued function and let $x$ be an interior point of its domain. Then we define the \textit{upper derivative} of $f$ at $x$ and the \textit{lower derivative} of $f$ at $x$ respectively as follows:
+\[
+\overline{D}f(x) := \lim_{h\to 0}\left(\sup_{0 < |t|\le h}\frac{f(x + t) - f(x)}{t}\right) \quad\text{and}\quad \underline{D}f(x) := \lim_{h\to 0}\left(\inf_{0 < |t|\le h}\frac{f(x + t) - f(x)}{t}\right).
+\]
+If $\overline{D}f(x) = \underline{D}f(x)$, then we say $f$ is \textit{differentiable} at $x$ and denote the common value as $f'(x)$.
+
+\begin{theorem}
+\textit{Lebesgue}. If the function $f$ is increasing on $(a, b)$, then $f$ is differentiable a.e. on $(a, b)$.
+\end{theorem}
+
+\begin{proof}
+\begin{lemma}
+If $f$ is increasing on $[a, b]$, then $\forall\alpha > 0$, we have
+\[
+m^*\Big(\big\{x\in[a, b] \mid \overline{D}f(x)\ge\alpha\big\}\Big)\le\frac{1}{\alpha}\Big(f(b) - f(a)\Big).
+\]
+\end{lemma}
+
+\noindent\textit{Proof of lemma}: Fix $\alpha'\in(0, \alpha)$ and let $\mathcal{F}$ be the family of all bounded and closed nondegenerate intervals $[c, d]\subseteq[a, b]$, s.t.: $f(d) - f(c)\ge\alpha'\cdot(d - c)$. Then we claim that $\mathcal{F}$ is a Vitali cover of $E_\alpha := \{x\in[a, b] \mid \overline{D}f(x)\ge\alpha\}$:
+
+\noindent If $x\in E_\alpha$, then $\overline{D}f(x)\ge\alpha > \alpha'$, i.e.: $\exists\ h_n\searrow 0$, s.t.: $\frac{f(x + h_n) - f(x)}{h_n} > \alpha'$. If $h_n > 0$, then $[x, x + h_n]\in\mathcal{F}$; if $h_n < 0$, then $[x + h_n, x]\in\mathcal{F}$. Hence, the claim holds.
+
+\noindent Thus, by the Vitali Covering Lemma, $\forall\varepsilon > 0$, $\exists$ finite disjoint subfamily $[c_k, d_k]$, s.t.: $m^*\Big(E_\alpha\setminus\bigcup_{k=1}^{n}[c_k, d_k]\Big) < \varepsilon$.
+\[
+m^*(E_\alpha)\le m^*\Big(E_\alpha\setminus\bigcup_{k=1}^{n}[c_k, d_k]\Big) + m^*\Big(\bigcup_{k=1}^{n}[c_k, d_k]\Big)\le\varepsilon + \sum_{k=1}^{n}\alpha'(d_k - c_k)
+\]
+\[
+\le\varepsilon + \sum_{k=1}^{n}\frac{f(d_k) - f(c_k)}{\alpha'}\le\varepsilon + \frac{f(b) - f(a)}{\alpha'}
+\]
+$$
+\Rightarrow m^*(E_\alpha)\le\frac{1}{\alpha}\Big(f(b) - f(a)\Big) \quad\text{as } \varepsilon\to 0,\ \alpha'\to\alpha. \;\;\;\;\;\;\square
+$$
+
+
+\noindent Now we go back to prove the Lebesgue Thm: Consider the set of all points at that $f$ is \underline{not} differentiable:
+\[
+E = \big\{x\in[a, b] \mid \overline{D}f(x) > \underline{D}f(x)\big\} = \bigcup_{\alpha, \beta\in\mathbb{Q}}\big\{x\in[a, b] \mid \overline{D}f(x) > \alpha > \beta > \underline{D}f(x)\big\}
+\]
+where we set $E_{\alpha, \beta} := \big\{x\in[a, b] \mid \overline{D}f(x) > \alpha > \beta > \underline{D}f(x)\big\}$. Since $\alpha, \beta\in\mathbb{Q}$, then it suffices to prove $m^*(E_{\alpha, \beta}) = 0$:
+
+\noindent $\forall\varepsilon > 0$, $\exists$ open $O\supseteq E_{\alpha, \beta}$, s.t.: $m^*(O) < m^*(E_{\alpha, \beta}) + \varepsilon$. let $\mathcal{F}$ be the family of all bounded closed nondegenerate intervals $[c, d]\subseteq O$, s.t.: $\beta\cdot f(d) - f(c) < f(d) - f(c)$.
+
+\noindent Similarly as in the proof of previous lemma, $\mathcal{F}$ is a Vitali cover of $E_{\alpha, \beta}$. Then by the Vitali Covering Lemma, $\exists$ finite disjoint collection $[c_k, d_k]\in\mathcal{F}$, $k = 1, \cdots, n$, s.t.: $m^*\Big(E_{\alpha, \beta}\setminus\bigcup_{k=1}^{n}[c_k, d_k]\Big) < \varepsilon$. Then we have:
+\[
+\sum_{k=1}^{n}\big(f(d_k) - f(c_k)\big) < \beta\sum_{k=1}^{n}\big(d_k - c_k\big)\le\beta\,m^*(O)\le\beta\Big(m^*(E_{\alpha, \beta}) + \varepsilon\Big)
+\]
+Consider $f|_{[c_k, d_k]}$. By the previous lemma,
+\[
+m^*\Big(\big\{x\in[c_k, d_k] \mid \overline{D}f(x) > \alpha\big\}\Big)\le\frac{1}{\alpha}\Big(f(d_k) - f(c_k)\big)
+\]
+Therefore,
+\[
+m^*(E_{\alpha, \beta})\le m^*\Big(E_{\alpha, \beta}\cap\bigcup_{k=1}^{n}[c_k, d_k]\Big) + m^*\Big(E_{\alpha, \beta}\setminus\bigcup_{k=1}^{n}[c_k, d_k]\Big)
+\]
+\[
+\le\sum_{k=1}^{n}m^*\Big(E_{\alpha, \beta}\cap[c_k, d_k]\Big) + \varepsilon\le\sum_{k=1}^{n}\frac{1}{\alpha}\big(f(d_k) - f(c_k)\big) + \varepsilon
+\]
+\[
+\le\frac{1}{\alpha}\beta\Big(m^*(E_{\alpha, \beta}) + \varepsilon\Big) + \varepsilon
+\]
+so $\big(1 - \frac{\beta}{\alpha}\big)m^*(E_{\alpha, \beta})\le\big(1 + \frac{\beta}{\alpha}\big)\varepsilon$ $\Rightarrow$ $m^*(E_{\alpha, \beta}) = 0$.
+\end{proof}
+
+\noindent\textbf{Remark}: In general, do we have $\int_{[a, b]} f' = f(b) - f(a)$? The answer is \underline{No}! Here is a \underline{counterexample}: Consider the Cantor-Lebesgue function $\varphi$, having zero derivative a.e. on $[0, 1]$, i.e.: $\varphi' = 0$ a.e. on $[0, 1]$. Hence,
+\[
+\int_{[a, b]}\varphi' = 0 \quad\text{but}\quad \varphi(1) - \varphi(0) = 1 - 0 = 1.
+\]
+
+\definition{Divided Difference Function and Average Value Function}\\
+For $x\in[a, b]$, $h\in(0, 1]$, we define:
+\[
+\mathrm{Diff}_h\ f(x) := \frac{f(x + h) - f(x)}{h} \quad\text{and}\quad \mathrm{Av}_h\ f(x) := \frac{1}{h}\cdot\int_x^{x + h} f
+\]
+where in the def of average value function, we extend, if needed, $f(x) = f(b)$ $\forall x\ge b$.
+
+\noindent\textbf{Remark}: We now ``fix'' the problem in the preceding remark:
+\[
+\int_a^b \mathrm{Diff}_h\, f(x)\,dx := \frac{1}{h}\left(\int_a^b f(x + h)\,dx - \int_a^b f(x)\,dx\right) = \frac{1}{h}\left(\int_{a + h}^{b + h} f(x)\,dx - \int_a^b f(x)\,dx\right)
+\]
+\[
+= \frac{1}{h}\left(\int_{a + h}^{b + h} - \int_a^b\right) f(x)\,dx = \frac{1}{h}\left(\int_b^{b + h} - \int_a^{a + h}\right) f(x)\,dx
+\]
+\[
+:= \mathrm{Av}_h\, f(b) - \mathrm{Av}_h\, f(a)
+\]
+
+\begin{corollary}
+\textit{of Lebesgue Theorem}. Let $f$ be an increasing function on $[a, b]$ with $-\infty < a < b < \infty$. Then $f'$ is integrable over $[a, b]$ and
+\[
+\int_a^b f'\le f(b) - f(a).
+\]
+\end{corollary}
+
+\begin{proof}
+By def, $\mathrm{Av}_h\, f(b) = f(b)$. By the monotonicity of $f$, $\mathrm{Av}_h\, f(a)\ge f(a)$. Hence, by the preceding remark, we have: $\forall h\in(0, 1]$,
+\[
+\int_a^b \mathrm{Diff}_h\, f(x)\,dx\le f(b) - f(a) \quad (*)
+\]
+On the other hand, by the Fatou's Lemma,
+\[
+\int_a^b f'\le\liminf_{n\to\infty}\int_a^b \mathrm{Diff}_{\frac{1}{n}}\, f(x)\,dx.
+\]
+Therefore, by $(*)$, we're done.
+\end{proof}
+
+\section{Functions of Bounded Variations (BV)}
+
+\definition{Variation}\\
+Let $f$ be a real-valued function on $[a, b]$ with $-\infty < a < b < \infty$ and let $P = \{a = x_0 < x_1 < \cdots < x_n = b\}$ be a partition of $[a, b]$.
+\begin{itemize}
+\item The \textit{variation} of $f$ w.r.t. $P$ is defined to be:
+\[
+V(f, P) := \sum_{k=1}^{n}\big|f(x_k) - f(x_{k - 1})\big|
+\]
+\item The \textit{total variation} of $f$ on $[a, b]$ is defined to be:
+\[
+TV(f) := \sup\big\{V(f, P) \mid P\text{ is a partition of }[a, b]\big\}
+\]
+Furthermore, if $TV(f) < \infty$, then we say that $f$ is of \textit{bounded variation} on $[a, b]$.
+\end{itemize}
+
+
+\noindent\textbf{Example}:
+\begin{itemize}
+\item If $f$ is increasing on $[a, b]$, then $V(f, P) = f(b) - f(a)$, so $TV(f) = f(b) - f(a)$.
+\item If $f$ is Lipschitz continuous on $[a, b]$, then
+\[
+\big|f(x_k) - f(x_{k - 1})\big|\le L|x_k - x_{k - 1}| \Rightarrow V(f, P)\le L(b - a)
+\]
+Hence, $TV(f)\le L(b - a)$.
+\item Consider a function
+\[
+f(x) := \begin{cases}
+x\cos\frac{\pi}{2x} & \text{, if } x\in(0, 1]\\
+0 & \text{, if } x = 0
+\end{cases}
+\]
+and a partition $P = \{0, \frac{1}{2n}, \frac{1}{2n - 1}, \cdots, \frac{1}{3}, \frac{1}{2}, 1\}$. Then
+\begin{align*}
+    V(f, P) &= \Big|f\big(\tfrac{1}{2n}\big) - f(0)| + \Big|f\big(\tfrac{1}{2n}\big) - f\big(\tfrac{1}{2n - 1}\big)\Big| + \cdots\\
+    &= \frac{1}{2n} + \frac{1}{2n}+ \frac{1}{2n - 2} + \frac{1}{2n - 2} + \cdots + \frac{1}{2} +\frac{1}{2}\\
+    &= \frac{1}{n} + \frac{1}{n - 1} + \cdots + 1\xrightarrow{n\to\infty}\infty
+\end{align*}
+Hence, $TV(f) = \infty$, i.e.: $f$ is \underline{not} of bounded variation on $[0, 1]$.
+\end{itemize}
+
+\noindent\textbf{Remark}: 
+\begin{itemize}
+    \item Let $P$ be a partition of $[a,b]$ and $P'$ be a refinement of $P$. Then
+    $$V(f,P)\leq V(f,P')$$
+    since: if $x_n<x_{n+1}$, then $|f(x_n)-f(x_{n+1})| \leq |f(x_n)-f(x')|+|f(x')-f(x_{n+1})|$.
+    \item (\textit{Convention}): From now on, we denote $f\big|_{[a, b]}$ by $f_{[a, b]}$.
+\end{itemize}
+
+\begin{proposition}
+\textit{Additivity over Variations}. Let $f$ be a real-valued function on $[a, b]$ with $-\infty < a < b < \infty$, let $c\in(a, b)$, and let $P, P_1$ and $P_2$ be the partitions of $[a, b]$, $[a, c]$ and $[c, b]$, respectively, such that $P = P_1\cup P_2$. Then we have:
+\[
+V(f, P) = V\big(f_{[a, c]}, P_1\big) + V\big(f_{[c, b]}, P_2\big)
+\]
+Furthermore, the total variation is also additive, i.e.:
+\[
+TV\big(f\big) = TV\big(f_{[a, c]}\big) + TV\big(f_{[c, b]}\big)
+\]
+\end{proposition}
+
+\begin{proof}
+Let $P_1 = \{a = x_0 < x_1 < \cdots < x_k = c\}$ and $P_2 = \{c = x_k < x_{k + 1} < \cdots < x_n = b\}$. Then $P = \{a = x_0 < x_1 < \cdots < x_n = b\}$. Hence, by def,
+\begin{align*}
+    V(f, P) &:= \sum_{i=1}^{n}\big|f(x_i) - f(x_{i - 1})\big| = \sum_{i=1}^{k}\big|f(x_i) - f(x_{i - 1})\big| + \sum_{i=k + 1}^{n}\big|f(x_i) - f(x_{i - 1})\big|\\
+    &:= V\big(f_{[a, c]}, P_1\big) + V\big(f_{[c, b]}, P_2\big).
+\end{align*}
+For the further part, we prove both sides ``$\le$'' and ``$\ge$'':
+
+\noindent ($\le$): $\forall$ partition $P$ of $[a, b]$, if $c\in P$, then $\exists$ partitions $P_1$ and $P_2$ of $[a, c]$ resp. $[c, b]$, s.t.: $P_1\cup P_2$. Hence,
+\[
+V(f, P) = V\big(f_{[a, c]}, P_1\big) + V\big(f_{[c, b]}, P_2\big)\le TV\big(f_{[a, c]}\big) + TV\big(f_{[c, b]}\big).
+\]
+Otherwise, if $c\notin P$ and $P = \{a = x_0 < x_1 < \cdots < x_n = b\}$, then $\exists\ k$, s.t.: $c\in(x_{k - 1}, x_k)$. Then set a refinement $P' = \{a = x_0' < x_1' < \cdots < x_{n + 1}' = b\}$ by
+\[
+x_i' := x_i, \quad \forall i = 0, 1, \cdots, k - 1, \quad x_k' := c, \quad\text{and}\quad x_i' := x_{i - 1}, \quad \forall i = k + 1, \cdots, n + 1
+\]
+and then let $P_1' := \{a = x_0' < x_1' < \cdots < x_k' = c\}$ and $P_2' := \{c = x_k' < x_{k + 1}' < \cdots < x_{n + 1}' = b\}$ be the partitions of $[a, c]$ respectively $[c, b]$. Hence, by the triangle inequality, we have:
+\[
+V(f, P)\le V(f, P') = V\big(f_{[a, c]}, P_1'\big) + V\big(f_{[c, b]}, P_2'\big)\le TV\big(f_{[a, c]}\big) + TV\big(f_{[c, b]}\big)
+\]
+Therefore, $V(f, P)\le TV\big(f_{[a, c]}\big) + TV\big(f_{[c, b]}\big)$, $\forall$ partition $P$ of $[a, b]$. Since the right-hand-side of the above inequality is independent of the choice of $P$, then
+\[
+TV(f) := \sup_{P}V(f, P)\le TV\big(f_{[a, c]}\big) + TV\big(f_{[c, b]}\big).
+\]
+
+\noindent ($\ge$): $\forall\varepsilon > 0$, by def, $\exists$ partitions $P_1, P_2$ of $[a, c]$ respectively $[c, b]$, s.t.:
+\[
+V\big(f_{[a, c]}, P_1\big)\ge TV\big(f_{[a, c]}\big) - \frac{\varepsilon}{2} \quad\text{and}\quad V\big(f_{[c, b]}, P_2\big)\ge TV\big(f_{[c, b]}\big) - \frac{\varepsilon}{2}.
+\]
+Hence,
+\[
+TV(f)\ge V(f, P_1\cup P_2) = V\big(f_{[a, c]}, P_1\big) + V\big(f_{[c, b]}, P_2\big)\ge TV\big(f_{[a, c]}\big) + TV\big(f_{[c, b]}\big) - \varepsilon
+\]
+Therefore, we're done.
+\end{proof}
+
+\definition{Total Variation Function}\\
+Let $f$ be a real-valued function on $[a, b]$ with $-\infty < a < b < \infty$. Then we define the \textit{total variation function} of $f$ on $[a, b]$ by
+\[
+x\longmapsto TV\big(f_{[a, x]}\big), \quad \forall x\in[a, b].
+\]
+
+\begin{proposition}
+\textit{Monotonicity of total variation function}. Let $f$ be a real-valued function on $[a, b]$ with $-\infty < a < b < \infty$. Then the total variation function of $f$ on $[a, b]$ is increasing. Furthermore, the function $x\mapsto f(x) + TV\big(f_{[a, x]}\big)$ is increasing on $[a, b]$.
+\end{proposition}
+
+\begin{proof}
+For the first statement, $\forall a\le x\le y\le b$, by the Additivity over Variation Prop,
+\[
+TV\big(f_{[a, y]}\big) = TV\big(f_{[a, x]}\big) + TV\big(f_{[x, y]}\big)
+\]
+By def, $TV\big(f_{[x, y]}\big)\ge 0$, so $TV\big(f_{[a, y]}\big)\ge TV\big(f_{[a, x]}\big)$. Then we're done.
+
+\noindent For the second statement, let $G(x) := f(x) + TV\big(f_{[a, x]}\big)$ and let $a\le x\le y\le b$. Then
+\[
+G(y) - G(x) := f(y) + TV\big(f_{[a, y]}\big) - f(x) - TV\big(f_{[a, x]}\big)
+\]
+\[
+= f(y) - f(x) + TV\big(f_{[x, y]}\big).
+\]
+Consider $P = \{x, y\}$, a partition of $[x, y]$. Then by def,
+\[
+TV\big(f_{[x, y]}\big)\ge V\big(f_{[x, y]}, P\big) = \big|f(y) - f(x)\big|
+\]
+Hence, $G(y) - G(x)\ge 0$. Therefore, we're done.
+\end{proof}
+
+\begin{theorem}
+\textit{Jordan's decomposition}. $f$ is of bounded variation on $[a, b]$ iff $f$ is the difference of two increasing functions.
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$): It's immediately from the further part of the Monotonicity of total variation function Prop, i.e.: $\forall x\in[a, b]$, $f(x)$ can be expressed by
+\[
+f(x) = \Big(f(x) + TV\big(f_{[a, x]}\big)\Big) - TV\big(f_{[a, x]}\big)
+\]
+where $x\mapsto f(x) + TV\big(f_{[a, x]}\big)$ and $x\mapsto TV\big(f_{[a, x]}\big)$ are increasing.
+
+\noindent ($\Leftarrow$): Let $f = g - h$ where $g$ and $h$ are increasing, and let $P = \{a = x_0 < x_1 < \cdots < x_n = b\}$ be a partition of $[a, b]$. Then
+\begin{align*}
+    V(f, P) &:= \sum_{k=1}^{n}\big|f(x_k) - f(x_{k - 1})\big| = \sum_{k=1}^{n}\big|g(x_k) - g(x_{k - 1}) - h(x_k) + h(x_{k - 1})\big|\\
+    &\le\sum_{k=1}^{n}\Big(\big|g(x_k) - g(x_{k - 1})\big| + \big|h(x_k) - h(x_{k - 1})\big|\Big)\\
+    &= \sum_{k=1}^{n}\Big(g(x_k) - g(x_{k - 1}) + h(x_k) - h(x_{k - 1})\Big)\\
+    &= g(b) - g(a) + h(b) - h(a) < \infty.
+\end{align*}
+\end{proof}
+
+\begin{proposition}
+\textit{Differentiability and Integrability of BV Functions}. If $f$ is of BV on $[a, b]$ with $-\infty < a < b < \infty$, then
+\begin{enumerate}
+\item $f'$ exists a.e. on $[a, b]$, and
+\item $f'$ is integrable over $[a, b]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+1. is immediately from Jordan Thm and Lebesgue Thm.
+
+\noindent 2. By Jordan Thm, let $f = g - h$ where $g$ and $h$ are increasing. Then
+\[
+\int_a^b\big|f'(x)\big|\,dx = \int_a^b\big|g'(x) - h'(x)\big|\,dx\le\int_a^b\big|g'(x)\big|\,dx + \int_a^b\big|h'(x)\big|\,dx
+\]
+\[
+= \int_a^b g'(x)\,dx + \int_a^b h'(x)\,dx
+\]
+By the Coro of Lebesgue Thm,
+\[
+\int_a^b\big|f'(x)\big|\,dx\le g(b) - g(a) + h(b) - h(a) < \infty.
+\]
+\end{proof}
+
+\noindent\textbf{Remark}: We summarize the basic properties of BV functions:
+\begin{enumerate}
+\item $V\big(f_{[a, b]}, P\big) = V\big(f_{[a, c]}, P_1\big) + V\big(f_{[c, b]}, P_2\big)$ where $c\in(a, b)$ and $P = P_1\cup P_2$.
+\[
+TV\big(f_{[a, b]}\big) = TV\big(f_{[a, c]}\big) + TV\big(f_{[c, b]}\big), \quad\text{where } c\in(a, b).
+\]
+\item The functions $x\mapsto TV\big(f_{[a, x]}\big)$ and $x\mapsto f(x) + TV\big(f_{[a, x]}\big)$ are increasing.
+\item Jordan Thm. In particular, $f(x) = \Big(f(x) + TV\big(f_{[a, x]}\big)\Big) - TV\big(f_{[a, x]}\big)$.
+\item $f$ is of BV on $[a, b]$ $\Rightarrow$ $f'$ exists a.e. on $[a, b]$ and is integrable over $[a, b]$.
+\end{enumerate}
+
+
+
+\section{Absolute Continuity}
+
+\noindent Before we start this section, we firstly \underline{recall}:
+\begin{itemize}
+\item $f$ is \underline{continuous} at $c$ if $\forall\varepsilon > 0$, $\exists\ \delta = \delta(\varepsilon, c) > 0$, s.t.: $|f(x) - f(c)|\le\varepsilon$, $\forall|x - c|\le\delta$.
+\item $f$ is \underline{uniformly continuous} on $[a, b]$ if $\forall\varepsilon > 0$, $\exists\ \delta = \delta(\varepsilon) > 0$, s.t.: $|f(x) - f(y)|\le\varepsilon$, $\forall|x - y| < \delta$.
+\item $f$ is \underline{Lipschitz} on $[a, b]$ if $\exists L > 0$, s.t.: $|f(x) - f(y)|\le L|x - y|$, $\forall x, y\in[a, b]$.
+\end{itemize}
+
+\definition{Absolute Continuity}\\
+$f$ is \textit{absolutely continuous} (\textit{AC}) on $[a, b]$ if $\forall\varepsilon > 0$, $\exists\ \delta = \delta(\varepsilon) > 0$, s.t.: for any \underline{finite disjoint} open intervals $\{(c_k, d_k)\}_{k=1}^{n}$ with $\sum_{k=1}^{n}(d_k - c_k) < \delta$, we have
+\[
+\sum_{k=1}^{n}\big|f(d_k) - f(c_k)\big| < \varepsilon.
+\]
+
+\noindent\textbf{Example}:
+\begin{itemize}
+\item Any Lipschitz function w.r.t. the Lipschitz number $L > 0$ is absolutely continuous, with $\delta = \frac{\varepsilon}{L}$, since
+\[
+\sum_{k=1}^n |f(d_k)-f(c_k)| \leq \sum_{k=1}^n L|d_k-c_k| < L\delta =\varepsilon
+\]
+\item The Cantor-Lebesgue function is \underline{not} absolutely continuous, which is a counterexample for (continuity $\not\Rightarrow$ AC): Let $\varepsilon = \frac{1}{2}$. Then $\forall\delta > 0$, since $m(C) = 0$, i.e.: the Cantor set is of measure zero, then $\exists\{(c_k, d_k)\}_{k=1}^{n}$ with $\sum_{k=1}^{n}(d_k - c_k) < \delta$, s.t.: it can cover a large part of $C$, so
+\[
+\sum_{k=1}^{n}\big|\varphi(d_k) - \varphi(c_k)\big|\ge\frac{1}{2}
+\]
+(in fact, it is approximately 1, since $\varphi$ only increases on $C$).
+\item $f(x) = \sqrt{x}$, $x\in[0, 1]$, is absolutely continuous but \underline{not} Lipschitz, which is a counterexample for (AC $\not\Rightarrow$ Lipschitz):
+\begin{itemize}
+\item $\forall\varepsilon > 0$, take $\eta := \frac{\varepsilon^2}{4^2}$. For any \underline{finite disjoint} open intervals $\{(c_k, d_k)\}_{k=1}^{n}$,
+\begin{align*}
+    \sum_{k=1}^{n}\big|f(d_k) - f(c_k)\big| &= \sum_{k=1}^{n}\Big(\sqrt{d_k} - \sqrt{c_k}\Big) = \sum_{k=1}^{n}\int_{c_k}^{d_k}\frac{dx}{2\sqrt{x}} = \int_{\bigcup\limits_{k=1}^{n}(c_k, d_k)}\frac{dx}{2\sqrt{x}}\\
+    &= \int_{\left(\bigcup\limits_{k=1}^{n}(c_k, d_k)\right)\cap[0, \eta)}\frac{dx}{2\sqrt{x}} + \int_{\left(\bigcup\limits_{k=1}^{n}(c_k, d_k)\right)\cap[\eta, 1]}\frac{dx}{2\sqrt{x}}\\
+    &\le\int_0^{\eta}\frac{dx}{2\sqrt{x}} + m\left(\bigcup_{k=1}^{n}(c_k, d_k)\right)\cdot\frac{1}{2\sqrt{\eta}}\\
+    &= \sqrt{\eta} - \sqrt{0} + \frac{1}{2\sqrt{\eta}}\sum_{k=1}^{n}\big(d_k - c_k\big)
+\end{align*}
+Set $\delta := \varepsilon\sqrt{\eta}$. If $\sum_{k=1}^{n}(d_k - c_k) < \delta$, then compute:
+\[
+\sum_{k=1}^{n}\big|f(d_k) - f(c_k)\big|\le\sqrt{\eta} + \frac{1}{2\sqrt{\eta}}\sum_{k=1}^{n}\big(d_k - c_k\big) < \frac{\varepsilon}{4} + \frac{\varepsilon}{2} = \frac{3}{4}\varepsilon < \varepsilon.
+\]
+Hence, $f(x) = \sqrt{x}$ is absolute continuous on $[0, 1]$. Moreover, here is a method to prove that $f$ is AC, getting rid of integral: Take $\eta =\delta= \varepsilon^2/8$
+\begin{align*}
+    \sum_{k=1}^n |f(d_k)- f(c_k)| &= \sum_{k=1}^n (\sqrt{d_k}- \sqrt{c_k}) = \Big(\sum_{(c_k,d_k) \cap [0,\eta) \neq\emptyset} + \sum_{(c_k,d_k) \cap [0,\eta) = \emptyset} \Big) (\sqrt{d_k}-\sqrt{c_k})\\
+    &\leq \sqrt{\eta+\delta} + \sum_{(c_k,d_k) \cap [0,\eta) = \emptyset} \frac{d_k-c_k}{\sqrt{d_k}+\sqrt{c_k}} \leq \sqrt{\eta+\delta} + \sum_{(c_k,d_k) \cap [0,\eta) = \emptyset} \frac{1}{2\sqrt{\eta}} (d_k-c_k)\\
+    &< \sqrt{\eta+\delta} + \frac{1}{2\sqrt{\eta}} \delta = \frac{\varepsilon}{2}+ \frac{\varepsilon}{2\sqrt{2}}<\varepsilon
+\end{align*}
+\item Suppose on the contrary that $f$ is Lipschitz, i.e.: $\exists L > 0$, s.t.: $|x - y|\le L|xy|$, $\forall x, y\in[0, 1]$. Take $y = 0$, then for $x > 0$,
+\[
+L\ge\frac{\big|\sqrt{x} - 0\big|}{|x - 0|} = \frac{\sqrt{x}}{x} = \frac{1}{\sqrt{x}}\xrightarrow{x\to 0^+}\infty
+\]
+contradiction. Hence, $f(x) = \sqrt{x}$ is \underline{not} Lipschitz on $[0, 1]$. 
+\end{itemize}
+\end{itemize}
+
+\noindent\textbf{Remark}:
+\begin{itemize}
+    \item Lipschitz $\Rightarrow$ AC $\Rightarrow$ uniform continuity $\Rightarrow$ continuity.
+    \item We denote:
+\[
+\mathcal{F}_{\mathrm{AC}} := \text{the family of all absolutely continuous functions on } [a, b]
+\]
+\[
+\mathcal{F}_{\mathrm{BV}} := \text{the family of all BV functions on } [a, b]
+\]
+\[
+\mathcal{F}_{\mathrm{Lip}} := \text{the family of all Lipschitz functions on } [a, b].
+\]
+\end{itemize}
+
+
+\begin{proposition}
+\textit{Bounded variability of AC functions}. If $f\in\mathcal{F}_{\mathrm{AC}}$, then $f\in\mathcal{F}_{\mathrm{BV}}$ and $x\mapsto TV\big(f_{[a, x]}\big)$ is also AC on $[a, b]$.
+\end{proposition}
+
+\begin{proof}
+Let $\varepsilon = 1$ and $\delta = \delta(1) > 0$. Consider a partition $P = \{a = x_0 < x_1 < \cdots < x_N = b\}$ of $[a, b]$ with:
+\[
+N := \Big[\frac{b - a}{\delta}\Big] + 1, \quad x_k - x_{k - 1} = \frac{b - a}{N} < \delta \quad \forall k, \quad\text{and then define } c_k := x_{k - 1},\ d_k := x_k.
+\]
+Then by the def of AC, since $d_k - c_k < \delta$, then $TV\big(f_{[c_k, d_k]}\big)\le 1$, $\forall k$. Hence, by the Additivity over Variations Prop,
+\[
+TV(f) = \sum_{k=1}^{N}TV\big(f_{[c_k, d_k]}\big)\le N < \infty
+\]
+Therefore, $f$ is of bounded variation on $[a, b]$.
+
+For the second statement, $\forall\varepsilon > 0$, let $\delta = \delta(\varepsilon/2) > 0$ and let $\{(c_k, d_k)\}_{k=1}^{n}$ be a disjoint collection of open intervals with $\sum_{k=1}^{n}(d_k - c_k) < \delta$. Consider, for $1\le k\le n$, any partition $P_k$ of $[c_k, d_k]$. Then by the close of $\delta$,
+\[
+\sum_{k=1}^{n}V\big(f_{[c_k, d_k]}, P_k\big)\le\frac{\varepsilon}{2}
+\]
+Hence, $\sum_{k=1}^{n}TV\big(f_{[c_k, d_k]}\big)\le\frac{\varepsilon}{2} < \varepsilon$. Therefore,
+\[
+\varepsilon>\sum_{k=1}^{n}TV\big(f_{[c_k, d_k]}\big) = \sum_{k=1}^{n}\Big(TV\big(f_{[a, d_k]}\big) - TV\big(f_{[a, c_k]}\big)\Big) = \sum_{k=1}^{n}\Big|TV\big(f_{[a, d_k]}\big) - TV\big(f_{[a, c_k]}\big)\Big|
+\]
+Then we're done.
+\end{proof}
+
+\begin{proposition}
+\textit{Equi-integrability characterization of AC functions}. Let $f$ be continuous on $[a, b]$. Then
+\[
+f\in\mathcal{F}_{\mathrm{AC}} \iff \big\{\mathrm{Diff}_h\, f\big\}_{0<h\le 1} \text{ is equi-integrable over } [a, b].
+\]
+\end{proposition}
+
+\begin{proof}
+($\Leftarrow$): $\forall\varepsilon > 0$, by the equi-integrability of $\big\{\mathrm{Diff}_{h}\, f\big\}_{0<h\le 1}$, $\exists\ \delta = \delta(\varepsilon) > 0$, s.t.: if $m(E)\le\delta$, then $\int_E\big|\mathrm{Diff}_{\frac{1}{n}}\, f\big| < \frac{\varepsilon}{2}$, $\forall h\in(0, 1]$. For disjoint open intervals $\{(c_k, d_k)\}_{k=1}^{n}$ with $\sum_{k=1}^{n}(d_k - c_k) < \delta$, take $E := \bigcup_{k=1}^{n}(c_k, d_k)$, so $m(E) = \sum_{k=1}^{n}(d_k - c_k) < \delta$. Hence,
+\[
+\sum_{k=1}^{n}\big|\mathrm{Av}_h\, f(d_k) - \mathrm{Av}_h\, f(c_k)\big| = \sum_{k=1}^{n}\Big|\int_{c_k}^{d_k}\mathrm{Diff}_h\, f(x)\,dx\Big| \leq \int_E\big|\mathrm{Diff}_h\, f\big| < \frac{\varepsilon}{2}.
+\]
+Since $\frac{\varepsilon}{2}$ is independent of $h$, then
+\[
+\sum_{k=1}^{n}\big|f(d_k) - f(c_k)\big| \overset{f \text{ cts}}{=} \lim_{h\to 0^+}\sum_{k=1}^{n}\big|\mathrm{Av}_h\, f(d_k) - \mathrm{Av}_h\, f(c_k)\big|\le\frac{\varepsilon}{2} < \varepsilon.
+\]
+
+\noindent ($\Rightarrow$): By the second part of the Bounded variability of AC functions and the ($\Rightarrow$) direction of Jordan Thm, $f$ can be expressed as the difference of increasing absolutely continuous functions. Hence, we may assume that $f$ is increasing, so that the divided difference functions are nonnegative. $\forall\varepsilon > 0$, $\exists\ \delta > 0$, s.t.: if $\sum_{k=1}^{n}(d_k - c_k) < \delta$, then $\sum_{k=1}^{n}\big|f(d_k) - f(c_k)\big| = \sum_{k=1}^{n}\big(f(d_k) - f(c_k)\big) < \frac{\varepsilon}{2}$. Then
+\begin{align*}
+    \sum_{k=1}^{n}\int_{c_k}^{d_k}\mathrm{Diff}_h\, f &= \sum_{k=1}^{n}\Big(\mathrm{Av}_h\, f(d_k) - \mathrm{Av}_h\, f(c_k)\Big) := \frac{1}{h}\sum_{k=1}^{n}\left(\int_{d_k}^{d_k + h} - \int_{c_k}^{c_k + h}\right) f\\
+    &= \frac{1}{h}\sum_{k=1}^{n}\left(\int_0^h f(x + d_k)\,dx - \int_0^h f(x + c_k)\,dx\right)\\
+    &= \frac{1}{h}\sum_{k=1}^{n}\int_0^h\Big(f(x + d_k) - f(x + c_k)\Big)\,dx\\
+    &= \frac{1}{h}\int_0^h\sum_{k=1}^{n}\Big(f(x + d_k) - f(x + c_k)\Big)\,dx < \frac{1}{h}\int_0^h\frac{\varepsilon}{2}\,dx = \frac{\varepsilon}{2}.
+\end{align*}
+Let $E$ be such that $m(E) < \delta$. Then by the Outer Approximation by Open sets, we can find an open $O$, s.t.: $m(O)<\delta,E\subseteq O$. Since $O=\bigcup_{n=1}^\infty O_n$ with $O_n$ finite union of intervals and $\{O_n\}$ increasing, then $m(O_n)<\delta, O_n=\{(c_k,d_k)\}_{k=1}^{m_n}$, so
+\[
+\int_{O_n} |\text{Diff}_hf| <\varepsilon/2 \Rightarrow \int_{E} |\text{Diff}_hf| \leq |\text{Diff}_hf| \leq\varepsilon/2<\varepsilon
+\]
+\end{proof}
+
+\begin{proposition}
+\textit{Chain of function families}.
+\[
+\mathcal{F}_{\mathrm{Lip}}\subseteq\mathcal{F}_{\mathrm{AC}}\subseteq\mathcal{F}_{\mathrm{BV}}.
+\]
+\end{proposition}
+
+\begin{proof}
+The first inclusion is immediately from the first example and the second inclusion is immediately from the Bounded variability of AC functions.
+\end{proof}
+
+\begin{proposition}
+\textit{Invariant of total variation function under function families}. Let $\mathcal{F}$ be one of $\mathcal{F}_{\mathrm{Lip}}$, $\mathcal{F}_{\mathrm{AC}}$ and $\mathcal{F}_{\mathrm{BV}}$. If $f\in\mathcal{F}$, then
+\[
+\Big(x\mapsto TV\big(f_{[a, x]}\big)\Big)\in\mathcal{F}.
+\]
+\end{proposition}
+
+\begin{proof}
+    It suffices to show that $f\in \mathcal{F}_{\text{Lip}} \Rightarrow (x\mapsto TV(f_{[a,x]})) \in \mathcal{F}_{\text{Lip}}$: $\forall x<y$
+    \[
+    |TV(f_{[a,y]})-TV(f_{[a,x]})| \leq |TV(f_{[x,y]})| \leq \sup_P \{ V(f_{[x,y]},P) \}\leq L|x-y|
+    \]
+\end{proof}
+
+\noindent\textbf{Remark}: We summarize the basic properties of AC functions:
+\begin{enumerate}
+\item $f$ continuous on $[a, b]$. Then $f\in\mathcal{F}_{\mathrm{AC}} \iff \big\{\mathrm{Diff}_{\frac{1}{n}}\, f\big\}_{n\ge 1}$ is equi-integrable over $[a, b]$.
+\item $\mathcal{F}_{\mathrm{Lip}}\subseteq\mathcal{F}_{\mathrm{AC}}\subseteq\mathcal{F}_{\mathrm{BV}}$.
+\item $\mathcal{F}\in\big\{\mathcal{F}_{\mathrm{Lip}}, \mathcal{F}_{\mathrm{AC}}, \mathcal{F}_{\mathrm{BV}}\big\}$. Then $f\in\mathcal{F} \Rightarrow TV\big(f_{[a, x]}\big)\in\mathcal{F}$.
+\end{enumerate}
+
+\section{Fundamental Theorem of Calculus}
+
+\definition{Indefinite Integral}\\
+Let $-\infty < a < b < \infty$. Then we say that a function $f$ on $[a, b]$ is the \textit{indefinite integral} of $g$ if $g$ is integrable over $[a, b]$ and $f(x) = f(a) + \int_a^x g(t)\,dt$ $\forall a\le x\le b$.
+
+\begin{theorem}
+\textit{Fundamental Theorem of Calculus}. \begin{enumerate}
+    \item If $f\in \mathcal{F}_{\text{AC}}$, then $f$ is an indefinite integral and
+    \[
+    f(x)= f(a)+ \int_a^x f'(t)dt
+    \]
+    \item If $f$ is an indefinite integral, i.e.: $\exists$ integrable $g$, s.t.: $f(x) = f(a)+\int_a^xg(t)dt$, then $f\in \mathcal{F}_{\text{AC}}$ and $f'(x)=g(x)$ a.e.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    \begin{enumerate}
+        \item By the Equi-integrability characterization of AC functions Prop, $\{ \text{Diff}_hf\}_{0<h\leq 1}$ is equi-integrable. Hence, by the Vitali Convergence Thm, 
+        \[
+        \int_a^x \text{Diff}_hf(t)dt \overset{h\to0^+}{\longrightarrow} \int_a^x f'(t)dt 
+        \]
+        Since $f$ is continuous, then as $h\to 0^+$, $\text{Av}_hf(x) \to f(x) $ and $\text{Av}_hf(a) \to f(a)$. Therefore, 
+        \[
+        \int_a^xf'(t)dt =f(x)-f(a)
+        \]
+        \item 
+        \begin{lemma}
+            \textit{Vanishing Lemma}. Let $h$ be a integrable function on $[a,b]$. Then $h=0$ a.e. iff $\int_c^d h(t)dt=0, \forall c<d \in (a,b)$.
+        \end{lemma}
+
+        \noindent\textit{Proof.} The $\Rightarrow$ direction is trivial. Conversely, we claim that $\forall E (\subseteq [a,b]) \in \mathcal{M}$, we have $\int_Eh(t)dt=0$. 
+        
+        If the claim holds, then consider $E_+:= \{ t\in [a,b]: h(t)>0\}$ and $E_-:= \{ t\in [a,b] :h(t)<0\}$, both measurable. Then by claim and the Chebychev's inequality, $\int_{E_+} h(t)dt=0$ can imply that $h(t)=0$ a.e. on $E_+$ and similarly for $E_-$.
+
+        Now we prove the claim: $\forall E(\subseteq[a,b])\in \mathcal{M}$, $\exists G_\delta$ set $G$, s.t.: $E\subseteq G$ and $m(G\setminus E)=0$. Then it suffices to show that $\int_Gh(t)dt=0$: Since every open set can be written as a union of countably many disjoint open intervals, then $G= \bigcap_{n=1}^\infty \bigcup_{k=1}^\infty O_{n,k}$, where $O_{n,k}=$ union of finite disjoint open intervals. Then 
+        \[
+        0=\int_{O_{n,k}} h(t)dt \to \int_{O_n}h(t)dt \to \int_Gh(t)dt \;
+        \;\square
+        \]
+    \end{enumerate}
+
+    \noindent Now we go back to the proof of 2: Since $g$ is integrable, then $\forall \varepsilon$, for small $\delta$, $\int_{O}|g(t)|dt< \varepsilon$ for $m(O)<\delta$. Hence,
+    \[
+    \sum_{k=1}^n |f(d_k)-f(c_k)| = \sum_{k=1}^n |\int_{a}^{d_k} g(t)dt - \int_{a}^{c_k} g(t)dt| =\sum_{k=1}^n |\int_{c_k}^{d_k}g(t)dt| \leq \sum_{k=1}^n \int_{c_k}^{d_k} |g(t)|dt = \int_{\bigcup_{k=1}^n{(c_k,d_k)}} |g(t)|<\varepsilon
+    \]
+    which gives that $f$ is AC. For the second statement, by 1, $f(a)+\int_a^xg(t)dt=f(x)=f(a)+ \int_a^xf'(t)dt$. Then by the Vanishing Lemma, $\forall x_1,x_2$,
+    \[
+    \int_{x_1}^{x_2} (f'(t)-g(t))dt =\int_{a}^{x_2}(f'(t)-g(t))dt  - \int_{a}^{x_1} (f'(t)-g(t))dt =0-0 \overset{\text{lemma}}{\Rightarrow} f'=g \text{ a.e.}
+    \]
+\end{proof}
+
+\begin{corollary}
+    If $f$ is integrable, then
+    $\frac{d}{dt} \int_a^x f(t)dt=f(x)$
+    a.e.
+\end{corollary}
+
+\section{Lebesgue Decomposition}
+
+\begin{lemma}
+\textit{Criterion of zero integral}. Let $h$ be an integrable function over $[a, b]$. Then
+\[
+h = 0 \text{ a.e. on } [a, b] \iff \int_c^d h = 0, \quad \forall c, d\in[a, b].
+\]
+\end{lemma}
+
+\begin{proof}
+($\Rightarrow$): Obvious.
+
+\noindent ($\Leftarrow$): $\forall$ open $O\subseteq[a, b]$, $O = \bigcup_{i=1}^{\infty}(c_i, d_i)$. Then by assumption, $\int_O h = 0$. let $E$ be a measurable set. By the Outer Approximation by $G_\delta$ Sets, $\exists\ G_\delta$ set $G\supseteq E$, s.t.: $m(G\setminus E) = 0$. Hence,
+\[
+\int_E h = \int_G h - \int_{G\setminus E} h = 0 - 0 = 0 \quad (*)
+\]
+Define $E^+ := \big\{x\in[a, b] \mid h(x)\ge 0\big\}$ and $E^- := \big\{x\in[a, b] \mid h(x)\le 0\big\}$, which are both measurable. Hence, by $(*)$,
+\[
+\int_{[a, b]} h_+ = \int_{E^+} h = 0 \quad\text{and}\quad \int_{[a, b]} h_- = \int_{E^-} h = 0
+\]
+Since $h_+$ and $h_-$ are nonnegative, then $h_+ = h_- = 0$ a.e. on $[a, b]$ and hence is $h = h_+ - h_-$.
+\end{proof}
+
+\begin{lemma}
+\textit{Differentiability of upper integral}. If $f$ is integrable over $[a, b]$, then $\frac{d}{dx}\int_a^x f(t)\,dt = f(x)$ a.e. on $[a, b]$.
+\end{lemma}
+
+\begin{proof}
+Set $F(x) := \int_a^x f(t)\,dt$, which is an indefinite integral of $f$. Hence, by the Fundamental Thm of Calculus,
+\[
+F(x) = F(a) + \int_a^x F'(t)\,dt = \int_a^x F'(t)\,dt
+\]
+Hence, $\int_a^x\big(f(t) - F'(t)\big)\,dt = F(x) - F(x) = 0$. Therefore, by the Criterion of zero integral lemma, $f(x) = F'(x)$ a.e. on $[a, b]$.
+\end{proof}
+
+\definition{Singular}\\
+$f\in\mathcal{F}_{\mathrm{BV}}$ is said to be \textit{singular} if $f' = 0$ a.e.
+
+\begin{theorem}
+\textit{Lebesgue Decomposition}. Let $f\in\mathcal{F}_{\mathrm{BV}}$. Then $f = g + h$ for some $g\in\mathcal{F}_{\mathrm{AC}}$ and some singular $h$.
+\end{theorem}
+
+\begin{proof}
+Set $g(x) := \int_a^x f'(t)\,dt$, which by the Differentiability and Integrability of BV Functions Prop, is an indefinite integral of $f'$. Hence, by the Fundamental Thm of Calculus, $g\in\mathcal{F}_{\mathrm{AC}}$ and $g' = f'$ a.e.
+
+\noindent Define $h := f - g$. Then $h' = 0$ a.e., so $h$ is singular.
+\end{proof}
+
+\section{Convex Functions}
+
+\definition{Convex Functions}\\
+A \underline{real-valued} function $\varphi$ on $(a, b)$ is said to be \textit{convex} if: $\forall x_1, x_2\in(a, b)$, $\forall\lambda\in[0, 1]$, we have
+\[
+\varphi\big(\lambda x_1 + (1 - \lambda)x_2\big)\le\lambda\varphi(x_1) + (1 - \lambda)\varphi(x_2).
+\]
+
+\noindent\textbf{Remark}: The slope of secant line is ``increasing''. More precisely, if $a < x_1 < x < x_2 < b$, then let $\lambda := \frac{x_2 - x}{x_2 - x_1}\in[0, 1]$. Then compute:
+\[
+x = \frac{x_2 - x}{x_2 - x_1}x_1 + \frac{x - x_1}{x_2 - x_1}x_2 := \lambda x_1 + (1 - \lambda)x_2 \Rightarrow \varphi(x)\le\frac{x_2 - x}{x_2 - x_1}\varphi(x_1) + \frac{x - x_1}{x_2 - x_1}\varphi(x_2).
+\]
+Hence,
+\[
+\frac{x_2 - x}{x_2 - x_1}\Big(\varphi(x) - \varphi(x_1)\Big)\le\frac{x - x_1}{x_2 - x_1}\Big(\varphi(x_2) - \varphi(x)\Big) \Rightarrow \frac{\varphi(x) - \varphi(x_1)}{x_2 - x_1}\le\frac{\varphi(x_2) - \varphi(x)}{x_2 - x}.
+\]
+
+\begin{theorem}
+\textit{Convexity Inequality}. Let $\varphi$ be convex and let $x_1 < x < x_2$. Then
+\[
+\frac{\varphi(x) - \varphi(x_1)}{x - x_1}\le\frac{\varphi(x_2) - \varphi(x_1)}{x_2 - x_1}\le\frac{\varphi(x_2) - \varphi(x)}{x_2 - x}
+\]
+\end{theorem}
+
+\begin{proof}
+As in the preceding remark,
+\[
+\varphi(x)\le\frac{x_2 - x}{x_2 - x_1}\varphi(x_1) + \frac{x - x_1}{x_2 - x_1}\varphi(x_2)
+\]
+Since $x_2 - x_1 > 0$, then
+\[
+(x_2 - x_1)\varphi(x)\le(x_2 - x)\varphi(x_1) + (x - x_1)\varphi(x_2)
+\]
+For the first statement, note that $x_2 - x = (x_2 - x_1) - (x - x_1)$. Hence,
+\[
+(x_2 - x_1)\Big(\varphi(x) - \varphi(x_1)\Big)\le(x - x_1)\Big(\varphi(x_2) - \varphi(x_1)\big) \Rightarrow \frac{\varphi(x) - \varphi(x_1)}{x - x_1}\le\frac{\varphi(x_2) - \varphi(x)}{x_2 - x_1}
+\]
+Similarly, for the second statement, note that $x_2 - x = (x_2 - x_1) - (x_2 - x)$.
+\end{proof}
+
+\begin{proposition}
+\textit{Properties of convex functions}. Let $\varphi$ be a convex function on $(a, b)$.
+\begin{enumerate}
+\item At any point in $(a, b)$, $\varphi$ has both left-handed and right-handed derivatives. Furthermore, $\varphi'\big(x^-\big)$ and $\varphi'\big(x^+\big)$ both are increasing, and $\forall x\leq y\in(a, b)$,
+\[
+\varphi'\big(x^-\big)\le\varphi'\big(x^+\big)\le\frac{\varphi(y) - \varphi(x)}{y - x}\le\varphi'\big(y^-\big)\le\varphi'\big(y^+\big)
+\]
+\item $\varphi$ is Lipschitz on $[c, d]\subseteq(a, b)$, $\forall c < d\in(a, b)$.
+\item $\varphi$ is differentiable except possibly for a set of countably many points.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+1. It suffices to show that $\varphi'(x^-)$ is well-defined:
+\[
+\frac{\varphi(x)-\varphi(x_1)}{x-x_1} \leq \frac{\varphi(x)- \varphi(x_1')}{x-x_1'}
+\]
+for any $x_1<x_1'<x$. Hence, the function $x_1 \mapsto \frac{\varphi(x)- \varphi(x_1)}{x-x_1}$ is increasing. Therefore,
+\[
+\lim_{x_1\to x_-} \frac{\varphi(x)- \varphi(x_1)}{x-x_1} =\varphi'(x_-)
+\]
+is well-defined.
+
+\noindent 2. By 1, $\big|\varphi'\big(c^+\big)\big|, \big|\varphi'\big(d^-\big)\big| < \infty$. Then take $M := \max\big\{\big|\varphi'\big(c^+\big)\big|, \big|\varphi'\big(d^-\big)\big|\big\}$. Since $\forall c\le u < v\le d$, by 1,
+\[
+\varphi'\big(c^-\big)\overset{1}{\le}\varphi'\big(u^-\big)\overset{1}{\le}\frac{\varphi(v) - \varphi(u)}{v - u}\overset{1}{\le}\varphi'\big(v^+\big)\overset{1}{\le}\varphi'\big(d^+\big)
+\]
+then we're done:
+\[
+\big|\varphi(u) - \varphi(v)\big|\le M|u - v|
+\]
+
+\noindent 3. We denote $\varphi'_{\pm} (x):= \varphi'(x_{\pm})$ By the Monotonicity Function Continuity Prop and 1, $\varphi'_-(x)$ and $\varphi'_+(x)$ are continuous on $(a, b)\setminus E_1$, respectively $(a, b)\setminus E_2$, where $E_1$ and $E_2$ are countable. Set $E := E_1\cup E_2$, which is still countable.
+
+\noindent $\forall x_0\in(a, b)\setminus E$, both $\varphi'_-(x_0)$ and $\varphi'_+(x_0)$ are continuous at $x_0$. $\forall y > x_0$, since by 1,
+\[
+\varphi'_-(x_0)\le\varphi'_+(x_0)\le\varphi'_-(y)
+\]
+then by the continuity of $\varphi'_-(x)$ at $x_0$, $\varphi'_-(y)\to\varphi'_-(x_0)$ as $y\to x_0^+$, so $\varphi'_-(x_0) = \varphi'_+(x_0)$.
+\end{proof}
+
+\definition{Supporting line}\\
+Let $\varphi$ be a function on $(a, b)$. Then a line $y = \varphi(x_0) + m(x - x_0)$ is called a \textit{supporting line} at $x_0$ for $\varphi$ if this line always lies below the graph of $\varphi$, i.e.: $\varphi(x)\ge\varphi(x_0) + m(x - x_0)$, $\forall x\in(a, b)$.
+
+\noindent\textbf{Remark}: Suppose $\varphi$ is convex.
+\begin{itemize}
+\item A line $y = \varphi(x_0) + m(x - x_0)$ is a supporting line iff $\varphi'\big(x_0^-\big)\le m\le\varphi'\big(x_0^+\big)$.
+\item $\forall x\in(a, b)$, there must be a supporting line.
+\end{itemize}
+
+\begin{theorem}
+\textit{Jensen's Inequality}. Let $\varphi$ be a convex on $(-\infty, \infty)$ and let $f$ be an integrable function over $[0, 1]$. If $\varphi\circ f$ is also integrable over $[0, 1]$, then
+\[
+\varphi\left(\int_0^1 f(x)\,dx\right)\le\int_0^1\big(\varphi\circ f\big)(x)\,dx.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\alpha := \int_0^1 f(x)\,dx$. Then $\exists$ a supporting line $y = \varphi(\alpha) + m(x - \alpha)$ and $\varphi(x)\ge\varphi(\alpha) + m(x - \alpha)$. Hence, $\forall t\in[0, 1]$,
+\[
+\varphi(f(t))\ge\varphi(\alpha) + m\big(f(t) - \alpha\big).
+\]
+Therefore,
+\[
+\int_0^1\varphi(f(t))\,dt\ge\int_0^1\varphi(\alpha)\,dt + m\int_0^1\big(f(t) - \alpha\big)\,dt = \varphi(\alpha) + m(\alpha - \alpha) = \varphi(\alpha).
+\]
+\end{proof}
+
+\begin{corollary}
+    \textit{of Jensen's Inequality}. For $\varphi(x)=x^2$, we have
+    \[
+    \Big(\int_0^1 fdx\Big)^2 \leq \int_0^1f^2dx
+    \]
+\end{corollary}
