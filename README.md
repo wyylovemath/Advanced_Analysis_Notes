@@ -1,41 +1,134 @@
-<summary><strong>中文导读 · 高等分析笔记</strong></summary>
+# Advanced Analysis
 
-这份英文笔记从区间的长度出发，逐步建立实直线上的勒贝格测度与积分，再推广到高维空间，最后讨论 $L^p$ 空间的完备性、对偶性与弱收敛。
+**[Read the Notes (PDF)](./Advanced_Analysis.pdf)** · Wang Yuyao · 10 Chapters · 145 Pages
 
-如果想从具体问题读起，可以先看下面三处。页码按 PDF 阅读器的顺序计算，封面为第 1 页。
+## Overview
 
-- **导数几乎处处为零，函数一定是常数吗？** 第 21–25 页构造了康托集和康托函数。翻到第 76 页，你会看到这个函数从 0 增长到 1，导数的积分却等于 0。
-- **交换积分次序会改变结果吗？** 第 101 页的例 5.5.8 中，两个累次积分分别等于 $\pi/4$ 和 $-\pi/4$。这个例子解释了富比尼定理中绝对可积条件的作用。
-- **取子列能得到更强的收敛性吗？** 第 130–131 页用三个反例和两张表，比较强收敛、弱收敛、几乎处处收敛与依测度收敛，并说明 $p=1$ 时哪些结论会失效。
+These notes present a systematic introduction to Lebesgue measure theory, integration, and the foundations of functional analysis.
 
-</details>
+Beginning with the extension of length from intervals to measurable sets, the notes develop Lebesgue integration on $\mathbb{R}$ and $\mathbb{R}^n$, explore the relationship between differentiation and integration, and conclude with $L^p$ spaces, weak convergence, and convolution.
 
-## One sequence, two counterexamples
+Particular emphasis is placed on mathematical intuition, rigorous proofs, counterexamples, and the connections between different modes of convergence.
 
-Can a sequence of functions tend to zero at every point while its integrals stay equal to one? Consider these functions on $[0,1]$.
+## Contents
+
+### Part I — Lebesgue Theory in $\mathbb{R}$
+
+| Chapter | Topics | PDF Pages |
+| :--- | :--- | :---: |
+| 1. Lebesgue Measure | Outer measure, measurability, approximation of measurable sets, Borel–Cantelli lemma, Vitali sets, Cantor sets and functions | 6–28 |
+| 2. Measurable Functions | Simple function approximation, Littlewood’s principles, Egoroff’s theorem, Lusin’s theorem | 29–42 |
+| 3. Lebesgue Integration | Fatou’s lemma, monotone convergence, dominated convergence, equi-integrability, Vitali convergence theorem, convergence in measure | 43–71 |
+| 4. Differentiation and the Fundamental Theorem of Calculus | Monotone functions, bounded variation, absolute continuity, Lebesgue decomposition, convexity, Jensen’s inequality | 72–89 |
+
+### Part II — Lebesgue Theory in $\mathbb{R}^n$
+
+| Chapter | Topics | PDF Pages |
+| :--- | :--- | :---: |
+| 5. Lebesgue Measure on $\mathbb{R}^n$ | Higher-dimensional measure and integration, measurable sections, Tonelli’s theorem, Fubini’s theorem | 91–101 |
+| 6. Change of Variables | Linear transformations, Jacobians, polar coordinates, radial integration, Gaussian integrals | 102–108 |
+| 7. Distribution Functions and Equi-integrability | Layer cake representation, Chebyshev’s inequality, weak $L^p$ spaces, equi-integrability and tightness | 109–112 |
+| 8. Differentiation of Integrals | Hardy–Littlewood maximal function, weak and strong type estimates, approximation by continuous functions, Lebesgue differentiation theorem | 113–118 |
+
+### Part III — Prospect of Functional Analysis
+
+| Chapter | Topics | PDF Pages |
+| :--- | :--- | :---: |
+| 9. $L^p$ Spaces on $\mathbb{R}$ | Hölder’s and Minkowski’s inequalities, completeness, separability, duality, weak convergence and weak sequential compactness | 120–140 |
+| 10. Convolution | Continuity of translation, convolution inequalities, standard mollifiers and smooth approximation | 141–145 |
+
+*Page numbers refer to the PDF, counting the cover as page 1.*
+
+## Selected Highlights
+
+### 1. Different Modes of Convergence
+
+A recurring theme throughout these notes is the relationship between different notions of convergence.
+
+- Pointwise almost everywhere convergence
+- Convergence in measure
+- Strong convergence in $L^p$
+- Weak convergence in $L^p$
+
+Particular attention is given to the existence of convergent subsequences and the role of the assumptions $m(E)<\infty$ and $1<p<\infty$.
+
+Chapter 9 concludes with a collection of counterexamples and comparison tables illustrating these relationships.
+
+### 2. The Role of Counterexamples
+
+Consider the following sequence of functions on $[0,1]$:
 
 $$
-f_n(x) = n\mathbf{1}_{(0,1/n)}(x).
+f_n(x)=n\mathbf{1}_{(0,1/n)}(x).
 $$
 
-Each graph has a spike of height $n$ and width $1/n$. The spike eventually misses every fixed point, but its area stays equal to one.
+Although
 
-- **Chapter 3, PDF p. 54.** The integral of the limit is zero. The limit of the integrals is one. This is a case of strict inequality in Fatou’s lemma.
-- **Chapter 8, PDF p. 131.** The same sequence is bounded in $L^1$ and has no weakly convergent subsequence. Any weak limit would have to integrate to one over every interval $(0,1/k)$. For an integrable function, those integrals must tend to zero as $k$ grows.
+$$
+f_n(x)\to 0 \quad \text{for every } x\in[0,1],
+$$
 
-## Chapter guide
+we have
 
-Page numbers count the cover as PDF page 1.
+$$
+\int_0^1 f_n(x)\,dx=1
+$$
 
-| Chapter | A question from the notes | PDF pages |
-| --- | --- | ---: |
-| 1. Lebesgue measure | Can an uncountable set have measure zero? | 6–28 |
-| 2. Measurable functions | When does pointwise convergence become uniform after removing a set of arbitrarily small measure? | 29–42 |
-| 3. Lebesgue integration | When can we pass a limit through an integral? | 43–71 |
-| 4. Differentiation and absolute continuity | When can we recover a function’s increments by integrating its derivative? | 72–89 |
-| 5. Lebesgue measure on $\mathbb{R}^n$ | When can we reverse the order of integration? | 91–101 |
-| 6. Change of variables | How do polar coordinates help evaluate the Gaussian integral? | 102–108 |
-| 7. Distribution functions | Can the measures of a nonnegative function’s superlevel sets determine its integral? | 109 |
-| 8. $L^p$ spaces | For which values of $p$ does every bounded sequence have a weakly convergent subsequence? | 111–131 |
+for every $n$.
 
-If you spot an error, please open an issue with the page number and the relevant statement or proof.
+This simple example connects several fundamental concepts throughout the notes.
+
+- **Chapter 3:** Strict inequality in Fatou’s lemma and the failure of interchanging limits and integrals.
+- **Chapter 7:** Concentration of mass and the necessity of uniform control over small measurable sets.
+- **Chapter 9:** Failure of weak sequential compactness for bounded sequences in $L^1$.
+
+### 3. From Lebesgue Differentiation to Smooth Approximation
+
+The Lebesgue differentiation theorem establishes that, for every $f\in L^1_{\mathrm{loc}}(\mathbb{R}^n)$,
+
+$$
+\lim_{r\to0^+}
+\frac{1}{m(B_r(x))}
+\int_{B_r(x)}|f(y)-f(x)|\,dy=0
+$$
+
+for almost every $x\in\mathbb{R}^n$.
+
+This result provides a natural foundation for understanding approximation by standard mollifiers.
+
+For $1\leq p<\infty$ and $f\in L^p(\mathbb{R}^n)$,
+
+$$
+\rho_\varepsilon*f\longrightarrow f
+\quad\text{in }L^p(\mathbb{R}^n)
+$$
+
+as $\varepsilon\to0^+$, with pointwise convergence at every Lebesgue point of $f$.
+
+## Prerequisites
+
+Readers are expected to be familiar with:
+
+- Undergraduate mathematical analysis
+- Sequences and series of functions
+- Riemann integration
+- Elementary topology of Euclidean spaces
+- Basic linear algebra
+
+## About These Notes
+
+These notes are part of my ongoing study of real analysis and functional analysis. They aim to develop a deeper understanding of the subject through detailed proofs, motivating questions, and carefully selected examples.
+
+The notes will continue to be revised and expanded as my studies progress.
+
+## Feedback
+
+Corrections, suggestions, and mathematical discussions are always welcome.
+
+If you encounter any errors, typos, or gaps in the proofs, please feel free to open an issue.
+
+---
+
+**Author:** Wang Yuyao  
+**Language:** English  
+**Typeset with:** LaTeX
