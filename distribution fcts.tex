@@ -1,5 +1,5 @@
 \chapter{Distribution Functions and Equi-integrability}
-\section{Layer Cake Representation}
+\section{Layer Cake Representation and Chebychev's Inequality}
 
 \begin{question}
 Suppose \(f\ge0\). If we are given \(m\{x:f(x)>t\}\) for every \(t>0\),
@@ -16,3 +16,223 @@ For a measurable function \(f\) on \(E\), define
 \begin{remark}
 The function \(\mu_f\) is nonincreasing and hence measurable.
 \end{remark}
+
+\begin{proposition}[Layer cake representation]
+Let \(f\) be measurable on \(E\) and let \(0<p<\infty\). Then
+\[
+    \int_E |f|^p\,dm
+    =p\int_0^\infty t^{p-1}\mu_f(t)\,dt.
+\]
+\end{proposition}
+
+\begin{proof}
+For \(0\le a\le\infty\),
+\[
+    \int_0^\infty pt^{p-1}\chi_{(0,a)}(t)\,dt
+    =\int_0^a pt^{p-1}\,dt=a^p.
+\]
+Put \(a=|f(x)|\). The set
+\[
+    \{(x,t)\in E\times\mathbb{R}:|f(x)|>t>0\}
+    =\bigcup_{s\in\mathbb{Q}_+}
+      \{x\in E:|f(x)|>s\}\times(0,s)
+\]
+is measurable. Hence Tonelli's theorem gives
+\begin{align*}
+    \int_E |f|^p\,dm
+    &=\int_E\int_0^\infty pt^{p-1}
+      \chi_{(0,|f(x)|)}(t)\,dt\,dm(x)\\
+    &=\int_0^\infty pt^{p-1}
+      \left(\int_E\chi_{\{|f|>t\}}(x)\,dm(x)\right)dt
+      =p\int_0^\infty t^{p-1}\mu_f(t)\,dt.
+\end{align*}
+\end{proof}
+
+\begin{corollary}[Chebyshev's inequality]
+Let \(E\in\mathcal{M}_n\) and let \(f\) be measurable on \(E\).
+If \(0<p<\infty\), then for every \(t>0\),
+\[
+    m\{x\in E:|f(x)|>t\}\le\frac{1}{t^p}\int_E |f|^p\,dm.
+\]
+\end{corollary}
+
+\begin{proof}
+Fix \(t>0\). Since \(\mu_f\) is nonincreasing,
+\(\mu_f(s)\ge\mu_f(t)\) for \(0<s\le t\). By the layer cake representation,
+\begin{align*}
+    \int_E |f|^p\,dm
+    &=p\int_0^\infty s^{p-1}\mu_f(s)\,ds
+      \ge p\int_0^t s^{p-1}\mu_f(s)\,ds\\
+    &\ge p\mu_f(t)\int_0^t s^{p-1}\,ds=t^p\mu_f(t).
+\end{align*}
+\end{proof}
+
+\begin{definition}[Weak \(L^p\)-space]
+For \(0<p<\infty\), we say that \(f\in L^{p,\infty}(E)\) if
+\[
+    \sup_{t>0}t\,\mu_f(t)^{1/p}<\infty.
+\]
+\end{definition}
+
+\begin{example}
+Let \(f(x):=|x|^{-n/p}\chi_{B_1(0)}(x)\) for \(x\ne0\), and let \(f(0)=0\).
+Then
+\[
+    \mu_f(t)=
+    \begin{cases}
+        \omega_n, & 0<t<1,\\
+        \omega_n t^{-p}, & t\ge1.
+    \end{cases}
+\]
+Hence \(\sup_{t>0}t^p\mu_f(t)=\omega_n<\infty\), so
+\(f\in L^{p,\infty}(\mathbb{R}^n)\). On the other hand, by the layer cake representation, 
+\[
+    \int_{\mathbb{R}^n}|f|^p\,dm
+    =p\int_0^\infty t^{p-1}\mu_f(t)\,dt
+    \ge p\omega_n\int_1^\infty\frac{dt}{t}=\infty.
+\]
+\end{example}
+
+\begin{proposition}[An estimate on sets of finite measure]
+Suppose \(\mu_f(t)\le A^p t^{-p}\) for every \(t>0\), where \(A\ge0\).
+If \(m(E)<\infty\) and \(0<r<p\), then
+\[
+    \int_E |f|^r\,dm\le\frac{p}{p-r}A^r m(E)^{1-r/p}.
+\]
+\end{proposition}
+
+\begin{proof}
+Write \(M:=m(E)\). By the layer cake representation, the result holds
+if \(A=0\) or \(M=0\), so assume \(A,M>0\). Since
+\(\mu_f(t)\le\min\{M,A^p t^{-p}\}\), split the integral at
+\(T:=AM^{-1/p}\). Then
+\begin{align*}
+    \int_E |f|^r\,dm
+    &=r\int_0^T t^{r-1}\mu_f(t)\,dt
+      +r\int_T^\infty t^{r-1}\mu_f(t)\,dt\\
+    &\le rM\int_0^T t^{r-1}\,dt
+      +rA^p\int_T^\infty t^{r-p-1}\,dt\\
+    &=MT^r+\frac{rA^p}{p-r}T^{r-p}
+      =\frac{p}{p-r}A^r M^{1-r/p}.
+\end{align*}
+\end{proof}
+
+\section{Equi-integrability and Tightness Revisited}
+
+\begin{definition}[Uniformly absolutely continuous integrals]
+Let \(\{f_k\}_{k=1}^\infty\) be a sequence of measurable functions on
+\(E\in\mathcal{M}_n\). We say that \(\{f_k\}\) has
+\emph{uniformly absolutely continuous integrals} if for every
+\(\varepsilon>0\) there exists \(\delta>0\) such that for every
+measurable \(A\subseteq E\) with \(m_n(A)<\delta\),
+\[
+    \sup_k\int_A |f_k|\,dm_n<\varepsilon.
+\]
+\end{definition}
+
+\begin{definition}[Tightness]
+We say that \(\{f_k\}_{k=1}^\infty\) is \emph{tight} if for every
+\(\varepsilon>0\) there exists \(R>0\) such that
+\[
+    \sup_k\int_{E\cap B_R(0)^c}|f_k|\,dm<\varepsilon.
+\]
+\end{definition}
+
+\begin{theorem}[A form of the general Vitali convergence theorem]
+Let \(\{f_k\}\subseteq L^1(\mathbb{R}^n)\) and \(f\in L^1(\mathbb{R}^n)\).
+Suppose that \(f_k\to f\) in measure, i.e., for every \(\eta>0\),
+\[
+    \lim_{k\to\infty}m\{x\in\mathbb{R}^n:|f_k(x)-f(x)|>\eta\}=0.
+\]
+Then
+\[
+    \lim_{k\to\infty}\int_{\mathbb{R}^n}|f_k-f|\,dm_n=0
+    \quad\Longleftrightarrow\quad
+    \begin{gathered}
+        \{f_k\}\text{ has uniformly absolutely}\\
+        \text{continuous integrals and is tight.}
+    \end{gathered}
+\]
+\end{theorem}
+
+\begin{proof}
+\((\Leftarrow)\) Consider \(\mathcal{F}:=\{f,f_1,f_2,\ldots\}\).
+Since \(f\in L^1(\mathbb{R}^n)\), adjoining \(f\) preserves both
+properties. Given \(\varepsilon>0\), choose \(\delta,R>0\) such that
+for every measurable \(A\) with \(m_n(A)<\delta\),
+\begin{equation}
+    \int_A|f|\,dm<\frac{\varepsilon}{5},
+    \qquad
+    \int_A|f_k|\,dm<\frac{\varepsilon}{5}\quad\text{for every }k,
+    \tag{*}\label{eq:vitali-small-set}
+\end{equation}
+and
+\begin{equation}
+    \int_{B_R(0)^c}|f|\,dm<\frac{\varepsilon}{5},
+    \qquad
+    \int_{B_R(0)^c}|f_k|\,dm<\frac{\varepsilon}{5}\quad\text{for every }k.
+    \tag{**}\label{eq:vitali-tail}
+\end{equation}
+Set
+\[
+    \eta:=\frac{\varepsilon}{5m(B_R(0))},
+    \qquad A_k:=\{x\in B_R(0):|f_k(x)-f(x)|>\eta\}.
+\]
+Since \(f_k\to f\) in measure, \(m(A_k)<\delta\) for all sufficiently
+large \(k\). Split the integral into three parts:
+\begin{align*}
+    \int_{\mathbb{R}^n}|f_k-f|\,dm
+    &=
+    \underbrace{\int_{B_R(0)^c}|f_k-f|\,dm}_{I_1}
+    +\underbrace{\int_{A_k}|f_k-f|\,dm}_{I_2}
+    +\underbrace{\int_{B_R(0)\setminus A_k}|f_k-f|\,dm}_{I_3}.
+\end{align*}
+By tightness and \eqref{eq:vitali-tail},
+\[
+    I_1\le\int_{B_R(0)^c}(|f_k|+|f|)\,dm<\frac{2\varepsilon}{5}.
+\]
+By uniform absolute continuity and \eqref{eq:vitali-small-set},
+\[
+    I_2\le\int_{A_k}(|f_k|+|f|)\,dm<\frac{2\varepsilon}{5}.
+\]
+On \(B_R(0)\setminus A_k\), we have \(|f_k-f|\le\eta\), so
+\[
+    I_3\le\eta\,m(B_R(0)\setminus A_k)
+        \le\eta\,m(B_R(0))=\frac{\varepsilon}{5}.
+\]
+Thus \(\int_{\mathbb{R}^n}|f_k-f|\,dm<\varepsilon\) for all sufficiently large \(k\).
+
+\smallskip
+\noindent
+\((\Rightarrow)\) Given \(\varepsilon>0\), choose \(N\) such that
+\(\int_{\mathbb{R}^n}|f_k-f|\,dm<\varepsilon/2\) for every \(k\ge N\).
+For any \(A\in\mathcal{M}_n\) and \(k\ge N\),
+\[
+    \int_A|f_k|\,dm\le\int_A|f|\,dm+\int_A|f_k-f|\,dm
+    <\int_A|f|\,dm+\frac{\varepsilon}{2}.
+\]
+For the finite family \(\{f,f_1,\ldots,f_{N-1}\}\subseteq L^1(\mathbb{R}^n)\),
+choose a common \(\delta\) and a common \(R\) with error \(\varepsilon/2\).
+Applying the last inequality to sets of measure less than \(\delta\)
+and to \(B_R(0)^c\) proves both assertions.
+\end{proof}
+
+\begin{example}
+\begin{itemize}
+    \item Let \(f_k:=k^n\chi_{B_{1/k}(0)}\). Then \(f_k\to0\) in measure
+    and the family is tight. Its integrals are not uniformly absolutely
+    continuous, since \(m(B_{1/k}(0))\to0\) while
+    \[
+        \int_{B_{1/k}(0)}|f_k|\,dm=\omega_n\quad\text{for every }k.
+    \]
+    \item Let \(g_k:=k^{-n}\chi_{B_k(0)}\). Then \(g_k\to0\) uniformly
+    and \(\int_A|g_k|\,dm\le m(A)\). The family is not tight, since
+    for each \(R>0\) and \(k>R\),
+    \[
+        \int_{B_R(0)^c}|g_k|\,dm
+        =\omega_n\left(1-\left(\frac{R}{k}\right)^n\right)
+        \longrightarrow\omega_n.
+    \]
+\end{itemize}
+\end{example}
+

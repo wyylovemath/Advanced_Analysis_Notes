@@ -1,0 +1,325 @@
+\chapter{Convolution}
+
+\section{Continuity of Translation}
+
+\begin{definition}[Translation operator]
+For \(h\in\mathbb{R}^n\), define
+\[
+    \tau_h f(x):=f(x-h).
+\]
+\end{definition}
+
+\begin{remark}
+By translation invariance, \(\|\tau_h f\|_p=\|f\|_p\).
+\end{remark}
+
+\begin{proposition}
+If \(1\le p<\infty\) and \(f\in L^p(\mathbb{R}^n)\), then
+\[
+    \|\tau_h f-f\|_p\longrightarrow0
+    \qquad\text{as }h\to0.
+\]
+\end{proposition}
+
+\begin{proof}
+Given \(\varepsilon>0\), choose \(g\in\mathcal{C}_c(\mathbb{R}^n)\)
+such that \(\|f-g\|_p<\varepsilon\). There is a bounded ball \(B\)
+containing both \(\operatorname{supp}g\) and
+\(\operatorname{supp}(\tau_h g)\) for all \(|h|<1\).
+By uniform continuity of \(g\),
+\[
+    \|\tau_h g-g\|_p
+    \le m(B)^{1/p}\sup_{x\in\mathbb{R}^n}|g(x-h)-g(x)|
+    \longrightarrow0
+    \qquad\text{as }h\to0.
+\]
+Therefore,
+\begin{align*}
+    \|\tau_h f-f\|_p
+    &\le \|\tau_h f-\tau_h g\|_p+\|\tau_h g-g\|_p+\|g-f\|_p\\
+    &<2\varepsilon+\|\tau_h g-g\|_p.
+\end{align*}
+Let \(h\to0\) and then \(\varepsilon\to0^+\).
+\end{proof}
+
+\begin{example}
+Equip \(L^\infty(\mathbb{R}^n)\) with the essential supremum norm.
+The preceding proposition fails for \(p=\infty\). Consider
+\(f=\chi_{\mathbb{H}^n}\), where
+\[
+    \mathbb{H}^n:=\{x\in\mathbb{R}^n:x^n>0\},
+\]
+and take \(h=se_n=(0,\ldots,0,s)\) with \(s\ne0\). Then
+\[
+    \|\tau_h f-f\|_\infty
+    =\left\|\chi_{\{x\in\mathbb{R}^n:
+       \min(0,s)<x^n\le\max(0,s)\}}\right\|_\infty
+    =1
+    \qquad\text{for every }s\ne0.
+\]
+\end{example}
+
+\section{Convolution}
+
+\begin{definition}[Convolution]
+The \emph{convolution} of \(g\) and \(f\) is defined by
+\[
+    (g*f)(x):=\int_{\mathbb{R}^n}g(y)f(x-y)\,dy
+\]
+provided this integral exists.
+\end{definition}
+
+\begin{remark}
+Whenever the integral is absolutely convergent, the substitution
+\(z=x-y\) gives
+\begin{align*}
+    (g*f)(x)
+    &=\int_{\mathbb{R}^n}g(y)f(x-y)\,dy\\
+    &=\int_{\mathbb{R}^n}g(x-z)f(z)|\det(-I_n)|\,dz
+      =(f*g)(x).
+\end{align*}
+\end{remark}
+
+\begin{proposition}
+If \(g\in L^1(\mathbb{R}^n)\) and \(f\in L^p(\mathbb{R}^n)\),
+where \(1\le p\le\infty\), then \(g*f\) exists a.e. and
+\[
+    \|g*f\|_p\le\|g\|_1\|f\|_p.
+\]
+\end{proposition}
+
+\begin{proof}
+Write \(G:=\|g\|_1\). If \(G=0\), then \(g=0\) a.e. and the result
+follows. Assume \(G>0\) and define
+\[
+    \nu(E):=\frac{1}{G}\int_E|g(y)|\,dy
+    \qquad (E\in\mathcal{M}_n).
+\]
+Since \(\nu(\mathbb{R}^n)=1\), this is a probability measure.
+
+First let \(1\le p<\infty\). Applying H\"older's inequality to
+\(|f(x-\cdot)|\) and \(1\) on this probability space gives
+\[
+    \left(\int_{\mathbb{R}^n}|f(x-y)|\,d\nu(y)\right)^p
+    \le\int_{\mathbb{R}^n}|f(x-y)|^p\,d\nu(y).
+\]
+Integrating in \(x\) and applying Tonelli's theorem, we get
+\begin{align*}
+    \int_{\mathbb{R}^n}
+    \left(\int_{\mathbb{R}^n}|f(x-y)|\,d\nu(y)\right)^p dx
+    &\le\int_{\mathbb{R}^n}
+        \left(\int_{\mathbb{R}^n}|f(x-y)|^p\,d\nu(y)\right)dx\\
+    &=\int_{\mathbb{R}^n}
+        \left(\int_{\mathbb{R}^n}|f(x-y)|^p\,dx\right)d\nu(y)\\
+    &=\|f\|_p^p\int_{\mathbb{R}^n}d\nu(y)
+      =\|f\|_p^p<\infty.
+\end{align*}
+Write \(A(x):=\int_{\mathbb{R}^n}|f(x-y)|\,d\nu(y)\).
+Since \(d\nu(y)=|g(y)|\,dy/G\), we have
+\[
+    \int_{\mathbb{R}^n}|g(y)|\,|f(x-y)|\,dy=G A(x)<\infty
+    \qquad\text{for a.e. }x.
+\]
+Thus \(g*f\) exists a.e., and \(|(g*f)(x)|\le G A(x)\). Hence
+\[
+    \|g*f\|_p\le G\|A\|_p\le G\|f\|_p=\|g\|_1\|f\|_p.
+\]
+
+For \(p=\infty\), fix \(x\). Since \(|f(x-y)|\le\|f\|_\infty\)
+for a.e.\ \(y\),
+\[
+    \int_{\mathbb{R}^n}|g(y)|\,|f(x-y)|\,dy
+    \le\|g\|_1\|f\|_\infty.
+\]
+Taking the essential supremum in \(x\) gives the desired estimate.
+\end{proof}
+
+\section{Standard Mollifiers}
+
+\begin{definition}[Standard mollifier]
+Let \(b:\mathbb{R}\to\mathbb{R}\) be given by
+\[
+    b(t):=
+    \begin{cases}
+        e^{-1/t}, & t>0,\\
+        0, & t\le0.
+    \end{cases}
+\]
+Then \(b\in\mathcal{C}^\infty(\mathbb{R})\). Define
+\(\rho:\mathbb{R}^n\to\mathbb{R}\) by
+\[
+    \rho(x):=c\,b(1-|x|^2)
+    =
+    \begin{cases}
+        c\exp\!\left(-\dfrac{1}{1-|x|^2}\right), & |x|<1,\\
+        0, & |x|\ge1,
+    \end{cases}
+\]
+where \(c>0\) is the normalizing constant
+\[
+    c:=\left(\int_{\mathbb{R}^n}b(1-|x|^2)\,dx\right)^{-1}.
+\]
+For every \(\varepsilon>0\), define the \emph{standard mollifier} by
+\[
+    \rho_\varepsilon(x):=
+    \frac{1}{\varepsilon^n}\rho\!\left(\frac{x}{\varepsilon}\right).
+\]
+\end{definition}
+
+\begin{proposition}[Properties of standard mollifiers]
+For every \(\varepsilon>0\), the standard mollifier \(\rho_\varepsilon\)
+satisfies the following properties.
+\begin{enumerate}
+    \item \(\rho_\varepsilon\in\mathcal{C}_c^\infty(\mathbb{R}^n)\),
+          i.e., it is smooth with compact support.
+    \item \(\rho_\varepsilon\ge0\).
+    \item \(\operatorname{supp}\rho_\varepsilon
+          =\overline{B_\varepsilon(0)}\).
+    \item \(\displaystyle\int_{\mathbb{R}^n}\rho_\varepsilon(x)\,dx=1\).
+    \item \(\rho_\varepsilon(x)=\rho_\varepsilon(-x)\) for every
+          \(x\in\mathbb{R}^n\).
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Smoothness and convergence of mollifications]
+Let \(f_\varepsilon:=\rho_\varepsilon*f\).
+If \(f\in L^1_{\mathrm{loc}}(\mathbb{R}^n)\), then \(f_\varepsilon\)
+is infinitely differentiable and
+\[
+    \partial^\alpha f_\varepsilon=(\partial^\alpha\rho_\varepsilon)*f
+\]
+for every multi-index \(\alpha\).
+If \(f\in L^p(\mathbb{R}^n)\), where \(1\le p<\infty\), then
+\(f_\varepsilon\to f\) in \(L^p\) as \(\varepsilon\to0^+\).
+At every Lebesgue point \(x\) of \(f\), we have
+\(f_\varepsilon(x)\to f(x)\) as \(\varepsilon\to0^+\).
+\end{theorem}
+
+\begin{proof}
+\noindent\textit{1. Smoothness.}
+Write
+\[
+    f_\varepsilon(x)
+    =\int_{\mathbb{R}^n}\rho_\varepsilon(y)f(x-y)\,dy
+    =\int_{\mathbb{R}^n}f(y)\rho_\varepsilon(x-y)\,dy.
+\]
+Fix \(x\) and \(i\). For \(0<|h|<1\),
+\[
+    \frac{f_\varepsilon(x+he_i)-f_\varepsilon(x)}{h}
+    =\int_{\mathbb{R}^n}f(y)
+      \frac{\rho_\varepsilon(x+he_i-y)-\rho_\varepsilon(x-y)}{h}\,dy.
+\]
+By the mean value theorem and the support of \(\rho_\varepsilon\),
+the absolute value of the integrand is bounded by
+\[
+    \|\partial_i\rho_\varepsilon\|_\infty
+    |f(y)|\chi_{B_{\varepsilon+1}(x)}(y).
+\]
+This function is integrable because \(f\in L^1_{\mathrm{loc}}\).
+Hence DCT gives
+\begin{align*}
+    \partial_i f_\varepsilon(x)
+    &=\int_{\mathbb{R}^n}f(y)\lim_{h\to0}
+      \frac{\rho_\varepsilon(x+he_i-y)-\rho_\varepsilon(x-y)}{h}\,dy\\
+    &=\int_{\mathbb{R}^n}f(y)\partial_i\rho_\varepsilon(x-y)\,dy
+      =\bigl((\partial_i\rho_\varepsilon)*f\bigr)(x).
+\end{align*}
+Every derivative of \(\rho_\varepsilon\) is smooth with compact
+support. Repeating the argument gives
+\(\partial^\alpha f_\varepsilon=(\partial^\alpha\rho_\varepsilon)*f\)
+for every \(\alpha\).
+
+\smallskip
+\noindent\textit{2. Convergence in \(L^p\).}
+Since \(\int_{\mathbb{R}^n}\rho_\varepsilon\,dm=1\),
+\begin{align*}
+    f_\varepsilon(x)-f(x)
+    &=\int_{\mathbb{R}^n}\rho_\varepsilon(y)f(x-y)\,dy
+      -f(x)\int_{\mathbb{R}^n}\rho_\varepsilon(y)\,dy\\
+    &=\int_{\mathbb{R}^n}\rho_\varepsilon(y)
+      \bigl(f(x-y)-f(x)\bigr)\,dy.
+\end{align*}
+Applying H\"older's inequality with the probability measure
+\(d\nu_\varepsilon(y)=\rho_\varepsilon(y)\,dy\), and then Tonelli's
+theorem, gives
+\begin{align*}
+    \|f_\varepsilon-f\|_p^p
+    &\le\int_{\mathbb{R}^n}
+        \left(\int_{\mathbb{R}^n}\rho_\varepsilon(y)
+        |f(x-y)-f(x)|^p\,dy\right)dx\\
+    &=\int_{\mathbb{R}^n}\rho_\varepsilon(y)
+      \left(\int_{\mathbb{R}^n}|f(x-y)-f(x)|^p\,dx\right)dy\\
+    &=\int_{\{|y|\le\varepsilon\}}\rho_\varepsilon(y)
+      \|\tau_y f-f\|_p^p\,dy\\
+    &\le\sup_{|y|\le\varepsilon}\|\tau_y f-f\|_p^p
+      \longrightarrow0
+      \qquad\text{as }\varepsilon\to0^+,
+\end{align*}
+by continuity of translation in \(L^p\).
+
+\smallskip
+\noindent\textit{3. Pointwise convergence.}
+Let \(x\) be a Lebesgue point of \(f\). By definition,
+\(\rho_\varepsilon\le\varepsilon^{-n}\|\rho\|_\infty\). Hence
+\begin{align*}
+    |f_\varepsilon(x)-f(x)|
+    &=\left|\int_{\mathbb{R}^n}\rho_\varepsilon(x-y)
+      \bigl(f(y)-f(x)\bigr)\,dy\right|\\
+    &\le\int_{\mathbb{R}^n}\rho_\varepsilon(x-y)|f(y)-f(x)|\,dy\\
+    &\le\varepsilon^{-n}\|\rho\|_\infty
+      \int_{B_\varepsilon(x)}|f(y)-f(x)|\,dy\\
+    &=\frac{\omega_n\|\rho\|_\infty}{m(B_\varepsilon(x))}
+      \int_{B_\varepsilon(x)}|f(y)-f(x)|\,dy\\
+    &=\omega_n\|\rho\|_\infty
+      \operatorname{Avg}_{B_\varepsilon(x)}|f-f(x)|
+      \longrightarrow0
+      \qquad\text{as }\varepsilon\to0^+.
+\end{align*}
+\end{proof}
+
+\begin{remark}
+For \(1\le p<\infty\) and \(\Omega\subseteq\mathbb{R}^n\) open, the
+\(L^p\) convergence above extends to \(L^p_{\mathrm{loc}}(\Omega)\).
+\end{remark}
+
+\begin{proof}
+Let \(f\in L^p_{\mathrm{loc}}(\Omega)\) and let \(K\subseteq\Omega\)
+be compact. Choose \(r>0\) such that
+\[
+    F:=\{x\in\mathbb{R}^n:\operatorname{dist}(x,K)\le2r\}
+    \subseteq\Omega.
+\]
+Define \(g=f\) on \(F\) and \(g=0\) on \(\mathbb{R}^n\setminus F\).
+Since \(F\) is compact,
+\[
+    \int_{\mathbb{R}^n}|g|^p\,dm=\int_F|f|^p\,dm<\infty.
+\]
+Thus \(g\in L^p(\mathbb{R}^n)\). With \(g_\varepsilon:=\rho_\varepsilon*g\),
+the preceding theorem gives
+\(\|g_\varepsilon-g\|_{L^p(\mathbb{R}^n)}\to0\) as \(\varepsilon\to0^+\).
+
+If \(x\in K\) and \(y\in B_\varepsilon(0)\), then
+\[
+    \operatorname{dist}(x-y,K)
+    =\inf_{z\in K}|x-y-z|\le|x-y-x|=|y|<\varepsilon.
+\]
+Thus \(x-y\in F\) when \(\varepsilon<2r\). For such \(\varepsilon\),
+\[
+    g_\varepsilon(x)
+    =\int_{B_\varepsilon(0)}\rho_\varepsilon(y)g(x-y)\,dy
+    =\int_{B_\varepsilon(0)}\rho_\varepsilon(y)f(x-y)\,dy
+    =f_\varepsilon(x).
+\]
+On \(K\), we therefore have \(g=f\) and \(g_\varepsilon=f_\varepsilon\).
+Consequently,
+\begin{align*}
+    \|f_\varepsilon-f\|_{L^p(K)}^p
+    &=\int_K|f_\varepsilon(x)-f(x)|^p\,dx
+      =\int_K|g_\varepsilon(x)-g(x)|^p\,dx\\
+    &\le\int_{\mathbb{R}^n}|g_\varepsilon(x)-g(x)|^p\,dx
+      =\|g_\varepsilon-g\|_{L^p(\mathbb{R}^n)}^p
+      \longrightarrow0.
+\end{align*}
+Since \(K\subseteq\Omega\) was arbitrary,
+\(f_\varepsilon\to f\) in \(L^p_{\mathrm{loc}}(\Omega)\).
+\end{proof}

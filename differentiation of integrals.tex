@@ -1,0 +1,358 @@
+\chapter{Differentiation of Integrals}
+\section{Hardy--Littlewood Maximal Function}
+
+\begin{question}
+Can we recover \(f\in L^1\) a.e.\ by taking averages over small balls?
+\end{question}
+
+\begin{definition}[Local integrability, averages, and the Hardy--Littlewood maximal function]
+Let \(f\) be measurable on open \(\Omega\).
+\begin{itemize}
+    \item We say that \(f\) is \emph{locally integrable} on \(\Omega\),
+    written \(f\in L^1_{\mathrm{loc}}(\Omega)\), if
+    \(\int_K|f|\,dm<\infty\) for every compact \(K\subseteq\Omega\).
+    \item For measurable \(E\subseteq\Omega\) with \(0<m(E)<\infty\),
+    the \emph{integral average} of \(f\) on \(E\) is
+    \[
+        \operatorname{Avg}_E f:=\frac{1}{m(E)}\int_E f\,dm
+    \]
+    whenever the integral exists.
+    \item For \(f\in L^1_{\mathrm{loc}}(\mathbb{R}^n)\), define the
+    \emph{Hardy--Littlewood maximal function} by
+    \[
+        Mf(x):=\sup_{r>0}\operatorname{Avg}_{B_r(x)}|f|.
+    \]
+\end{itemize}
+\end{definition}
+
+\begin{proposition}
+The Hardy--Littlewood maximal function \(Mf\) is measurable.
+\end{proposition}
+
+\begin{proof}
+Fix \(r>0\) and let \(x_j\to x\). Then
+\(\chi_{B_r(x_j)}\to\chi_{B_r(x)}\) off \(\partial B_r(x)\), hence a.e.
+Thus \(|f|\chi_{B_r(x_j)}\to |f|\chi_{B_r(x)}\) a.e. Choose a ball \(B\)
+containing all these balls. By DCT, with dominating function
+\(|f|\chi_B\), the average \(\operatorname{Avg}_{B_r(x)}|f|\) is
+continuous in \(x\). For every \(t\in\mathbb{R}\),
+\[
+    \{x:Mf(x)>t\}
+    =\bigcup_{r>0}\{x:\operatorname{Avg}_{B_r(x)}|f|>t\}.
+\]
+The union is open, hence measurable.
+\end{proof}
+
+\section{Type estimates}
+
+\begin{lemma}[Finite covering lemma]
+From any finite collection of balls one can select pairwise disjoint
+balls \(B_j\) such that their concentric triples \(3*B_j\) cover the
+union of the given balls. Here \(3*B_r(x):=B_{3r}(x)\).
+\end{lemma}
+
+\begin{proof}
+Choose a ball of largest radius. Delete it and all the balls
+intersecting it. Repeat this procedure on the remaining collection.
+If \(B_s(y)\) was deleted on account of \(B_r(x)\), then \(s\le r\)
+and \(|x-y|<r+s\). Hence for every \(z\in B_s(y)\),
+\[
+    |z-x|\le |z-y|+|y-x|<s+(r+s)=r+2s\le3r.
+\]
+Thus \(z\in 3*B_r(x)\).
+\end{proof}
+
+\begin{theorem}[Weak type \((1,1)\) estimate]
+If \(f\in L^1(\mathbb{R}^n)\), then for every \(t>0\),
+\[
+    m\{Mf>t\}\le\frac{3^n}{t}\int_{\mathbb{R}^n}|f|\,dm.
+\]
+\end{theorem}
+
+\begin{proof}
+Let \(K\) be a compact subset of \(\{Mf>t\}\). For every \(x\in K\),
+there exists \(r>0\) such that \(\operatorname{Avg}_{B_r(x)}|f|>t\).
+By compactness and the finite covering lemma, there are pairwise disjoint
+balls \(\{B_j\}_{j=1}^N\) such that
+\[
+    K\subseteq\bigcup_{j=1}^N(3*B_j),
+    \qquad \frac{1}{m(B_j)}\int_{B_j}|f|\,dm>t.
+\]
+Hence
+\begin{align*}
+    m(K)&\le\sum_{j=1}^N m(3*B_j)=3^n\sum_{j=1}^N m(B_j)\\
+        &\le\frac{3^n}{t}\sum_{j=1}^N\int_{B_j}|f|\,dm
+         \le\frac{3^n}{t}\int_{\mathbb{R}^n}|f|\,dm.
+\end{align*}
+Apply inner approximation to \(\{Mf>t\}\cap B_k(0)\) and let \(k\to\infty\).
+\end{proof}
+
+\begin{theorem}[Strong type extimate]
+Let \(1<p<\infty\). Then for every \(f\in L^p(\mathbb{R}^n)\),
+\[
+    \|Mf\|_p\le C_{n,p}\|f\|_p
+\]
+for some constant \(C_{n,p}\) depending only on \(n\) and \(p\).
+\end{theorem}
+
+\begin{proof}
+Fix \(t>0\). Consider \(g:=f\chi_{\{|f|>t/2\}}\) and \(h:=f-g\).
+Then \(h=f\chi_{\{|f|\le t/2\}}\), so \(Mh\le t/2\).
+If \(|f(x)|\le t/2\), then \(g(x)=0\). If \(|f(x)|>t/2\), then
+\[
+    |g(x)|=|f(x)|=\frac{|f(x)|^p}{|f(x)|^{p-1}}
+    \le\left(\frac{2}{t}\right)^{p-1}|f(x)|^p.
+\]
+Hence
+\[
+    \int_{\mathbb{R}^n}|g|\,dm
+    \le\left(\frac{2}{t}\right)^{p-1}\|f\|_p^p<\infty.
+\]
+Thus \(g\in L^1(\mathbb{R}^n)\), and the weak type \((1,1)\) estimate gives
+\[
+    m\{Mg>t/2\}\le\frac{3^n}{t/2}\|g\|_1
+    =\frac{2\cdot3^n}{t}\int_{\{|f|>t/2\}}|f|\,dm.
+\]
+Since \(Mf\le Mg+Mh\le Mg+t/2\), we obtain
+\[
+    m\{Mf>t\}\le m\{Mg>t/2\}
+    \le\frac{2\cdot3^n}{t}\int_{\{|f|>t/2\}}|f|\,dm.
+\]
+By the layer cake representation,
+\[
+    \|Mf\|_p^p
+    \le 2\cdot3^n p\int_0^\infty t^{p-2}
+       \left(\int_{\{|f|>t/2\}}|f(x)|\,dx\right)dt.
+\]
+Tonelli's theorem now gives
+\begin{align*}
+    \|Mf\|_p^p
+    &\le 2\cdot3^n p\int_0^\infty t^{p-2}
+       \left(\int_{\mathbb{R}^n}|f(x)|
+       \chi_{\{|f|>t/2\}}(x)\,dx\right)dt\\
+    &=2\cdot3^n p\int_{\mathbb{R}^n}|f(x)|
+      \left(\int_0^{2|f(x)|}t^{p-2}\,dt\right)dx\\
+    &=\frac{2^p3^n p}{p-1}\|f\|_p^p. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{example}[Failure of the strong type \((1,1)\) estimate]
+Consider \(f=\chi_{B_1(0)}\) on \(\mathbb{R}^n\). Then
+\(\|f\|_1=m(B_1(0))=\omega_n<\infty\).
+For \(|x|>1\), we have \(B_1(0)\subseteq B_{2|x|}(x)\), so
+\[
+    Mf(x)
+    \ge \frac{1}{m(B_{2|x|}(x))}
+        \int_{B_{2|x|}(x)}|f(y)|\,dy
+    =\frac{\omega_n}{\omega_n(2|x|)^n}
+    =\frac{1}{2^n|x|^n}.
+\]
+By the radial integration formula,
+\begin{align*}
+    \|Mf\|_1
+    &\ge \int_{\{|x|>1\}} Mf(x)\,dx
+     \ge \frac{1}{2^n}\int_{\{|x|>1\}}\frac{1}{|x|^n}\,dx\\
+    &=\frac{n\omega_n}{2^n}\int_1^\infty r^{-n}r^{n-1}\,dr
+     =\frac{n\omega_n}{2^n}\int_1^\infty\frac{dr}{r}
+     =\infty.
+\end{align*}
+\end{example}
+
+\section{Approximation by Continuous Functions}
+
+\begin{definition}[Support]
+Let \(f:\mathbb{R}^n\to\mathbb{R}\). The \emph{support} of \(f\) is
+\[
+    \operatorname{supp}f:=\overline{\{x\in\mathbb{R}^n:f(x)\ne0\}}.
+\]
+We say that \(f\) has \emph{compact support} if
+\(\operatorname{supp}f\) is compact in \(\mathbb{R}^n\).
+\end{definition}
+
+\begin{definition}[Continuous functions with compact support]
+Denote the space of continuous real-valued functions on \(\mathbb{R}^n\)
+having compact support by
+\[
+    \mathcal{C}_c(\mathbb{R}^n)
+    :=\{f\in\mathcal{C}(\mathbb{R}^n):\operatorname{supp}f
+       \text{ is compact}\}.
+\]
+\end{definition}
+
+\begin{definition}[\(L^p\)-spaces]
+Let \(1\le p<\infty\). A measurable function
+\(f:\mathbb{R}^n\to\mathbb{R}\) is \emph{\(p\)-integrable} if
+\(\int_{\mathbb{R}^n}|f|^p\,dm<\infty\). Define
+\[
+    L^p(\mathbb{R}^n):=
+    \left\{f:\mathbb{R}^n\to\mathbb{R}:
+    f\text{ is measurable},\ \int_{\mathbb{R}^n}|f|^p\,dm<\infty\right\}
+    \big/\!\sim_{\mathrm{a.e.}},
+\]
+where \(f\sim_{\mathrm{a.e.}}g\) means that \(f=g\) a.e.
+\end{definition}
+
+\begin{remark}
+For \(f\in\mathcal{C}_c(\mathbb{R}^n)\), let \(K:=\operatorname{supp}f\).
+Since \(K\) is compact and \(f\) is continuous, there exists \(M>0\)
+such that \(|f|\le M\). Hence for every \(1\le p<\infty\),
+\[
+    \int_{\mathbb{R}^n}|f|^p\,dm\le M^p m(K)<\infty.
+\]
+Therefore \(\mathcal{C}_c(\mathbb{R}^n)\subseteq L^p(\mathbb{R}^n)\).
+\end{remark}
+
+\begin{proposition}
+For \(1\le p<\infty\), \(\mathcal{C}_c(\mathbb{R}^n)\) is dense in
+\(L^p(\mathbb{R}^n)\) with respect to the norm
+\[
+    \|f\|_p:=\left(\int_{\mathbb{R}^n}|f|^p\,dm\right)^{1/p}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(f\in L^p(\mathbb{R}^n)\) and fix \(\varepsilon>0\). Consider
+\[
+    f_k:=f\chi_{B_k(0)\cap\{|f|\le k\}},
+\]
+a bounded measurable function with compact support. By DCT,
+\(\|f-f_k\|_p\to0\). Choose \(k\) such that
+\(\|f-f_k\|_p<\varepsilon/3\).
+
+For every \(\delta>0\), there is a simple function \(\varphi\) such
+that \(\varphi=0\) off \(B_k(0)\) and \(|f_k-\varphi|\le\delta\)
+on \(B_k(0)\). Taking \(\delta=\varepsilon/(6m(B_k(0))^{1/p})\), we get
+\[
+    \|f_k-\varphi\|_p^p
+    =\int_{B_k(0)}|f_k-\varphi|^p\,dm
+    \le\delta^p m(B_k(0))
+    =\left(\frac{\varepsilon}{6}\right)^p
+    <\left(\frac{\varepsilon}{3}\right)^p.
+\]
+
+To approximate \(\varphi\), it suffices by linearity to approximate
+\(\chi_E\) for each bounded measurable set \(E\). By regularity of
+measure, choose \(K\subseteq E\subseteq G\), with \(K\) compact and
+\(G\) bounded and open, such that \(m(G\setminus K)<(\varepsilon/3)^p\).
+If \(K\ne\varnothing\), define
+\[
+    g(x):=\frac{\operatorname{dist}(x,G^c)}
+    {\operatorname{dist}(x,K)+\operatorname{dist}(x,G^c)}.
+\]
+If \(K=\varnothing\), take \(g\equiv0\). In the first case, the
+denominator is positive everywhere, so \(g\) is continuous. In either
+case,
+\[
+    0\le g\le1,\qquad g|_K=1,\qquad g|_{G^c}=0,\qquad
+    \operatorname{supp}g=\overline{\{x:g(x)\ne0\}}\subseteq\overline G.
+\]
+Since \(G\) is bounded, \(g\in\mathcal{C}_c(\mathbb{R}^n)\). Moreover,
+\[
+    \|g-\chi_E\|_p^p
+    \le\int_{\mathbb{R}^n}\chi_{G\setminus K}\,dm
+    =m(G\setminus K)<\left(\frac{\varepsilon}{3}\right)^p.
+\]
+For a general simple \(\varphi=\sum_j a_j\chi_{E_j}\), choose the
+individual errors small enough that their sum weighted by \(|a_j|\)
+is less than \(\varepsilon/3\). The corresponding linear combination
+\(g\) then satisfies \(\|\varphi-g\|_p<\varepsilon/3\). Therefore
+\[
+    \|f-g\|_p\le\|f-f_k\|_p+\|f_k-\varphi\|_p+\|\varphi-g\|_p
+    <\frac{\varepsilon}{3}+\frac{\varepsilon}{3}
+     +\frac{\varepsilon}{3}=\varepsilon. \qedhere
+\]
+\end{proof}
+
+\section{Lebesgue Differentiation Theorem}
+
+\begin{theorem}[Lebesgue differentiation theorem]
+Let \(f\in L^1_{\mathrm{loc}}(\mathbb{R}^n)\). Then for a.e.\
+\(x\in\mathbb{R}^n\),
+\[
+    \lim_{r\to0^+}\frac{1}{m(B_r(x))}
+    \int_{B_r(x)}|f(y)-f(x)|\,dy=0.
+\]
+\end{theorem}
+
+\begin{proof}
+First assume \(f\in L^1(\mathbb{R}^n)\). Define
+\[
+    F_r(x):=\frac{1}{m(B_r(x))}\int_{B_r(x)}|f(y)-f(x)|\,dy,
+    \qquad Df(x):=\limsup_{r\to0^+}F_r(x).
+\]
+For fixed \(x\) with \(|f(x)|<\infty\), DCT gives continuity of
+\(F_r(x)\) in \(r>0\). Hence, at such \(x\),
+\[
+    Df(x)=\inf_{k\ge1}
+       \sup_{\substack{0<r<1/k\\r\in\mathbb{Q}}}F_r(x).
+\]
+For each fixed \(r\), \(F_r\) is measurable by Tonelli's theorem.
+Thus \(Df\) is measurable.
+
+For \(g\in\mathcal{C}_c(\mathbb{R}^n)\), continuity gives \(Dg(x)=0\)
+at every \(x\). Since
+\[
+    |f(y)-f(x)|
+    \le |f(y)-g(y)|+|g(y)-g(x)|+|g(x)-f(x)|,
+\]
+taking averages and then the limit superior gives
+\[
+    Df(x)\le M(f-g)(x)+|g(x)-f(x)|.
+\]
+For every \(t>0\), the weak type \((1,1)\) estimate and Chebyshev's
+inequality give
+\begin{align*}
+    m\{Df>2t\}
+    &\le m\{M(f-g)>t\}+m\{|f-g|>t\}\\
+    &\le\frac{3^n+1}{t}\|f-g\|_1.
+\end{align*}
+Taking \(g\) to approximate \(f\) in \(L^1\) gives \(Df=0\) a.e.
+
+For locally integrable \(f\), apply the preceding result to
+\(f_k:=f\chi_{B_k(0)}\). Then \(Df_k=0\) a.e. For each \(x\in B_k(0)\),
+all sufficiently small balls centered at \(x\) lie in \(B_k(0)\), so
+\(Df=Df_k\) there. Since a countable union of null sets is null,
+\(Df=0\) a.e.\ on \(\mathbb{R}^n\).
+\end{proof}
+
+\begin{definition}[Lebesgue points]
+A point \(x\) with \(|f(x)|<\infty\) is called a \emph{Lebesgue point}
+of \(f\) if
+\[
+    \lim_{r\to0^+}\frac{1}{m(B_r(x))}
+    \int_{B_r(x)}|f(y)-f(x)|\,dy=0.
+\]
+\end{definition}
+
+\begin{remark}
+Let \(f\in L^1(a,b)\) and \(F(x):=\int_a^x f\,dm\).
+At an interior Lebesgue point \(x\) of \(f\), for all sufficiently
+small \(h>0\),
+\[
+    \left|\frac{F(x+h)-F(x)}{h}-f(x)\right|
+    \le \frac{1}{h}\int_x^{x+h}|f(t)-f(x)|\,dt
+    \le 2\operatorname{Avg}_{(x-h,x+h)}|f-f(x)|.
+\]
+The last average tends to zero as \(h\to0^+\). Hence
+\[
+    F'_+(x)=\lim_{h\to0^+}\frac{F(x+h)-F(x)}{h}=f(x).
+\]
+Similarly, for sufficiently small \(h<0\), using \(|h|\) gives
+\(F'_-(x)=f(x)\). By the Lebesgue differentiation theorem, almost
+every \(x\in(a,b)\) is a Lebesgue point of \(f\). Thus \(F'=f\) a.e.,
+recovering the fundamental theorem of calculus.
+\end{remark}
+
+\begin{corollary}[Lebesgue density theorem]
+For \(E\in\mathcal{M}_n\) and a.e.\ \(x\in\mathbb{R}^n\),
+\[
+    \frac{m(E\cap B_r(x))}{m(B_r(x))}
+    \longrightarrow\chi_E(x)\qquad\text{as }r\to0^+.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply the Lebesgue differentiation theorem to \(f=\chi_E\).
+\end{proof}
+
+
