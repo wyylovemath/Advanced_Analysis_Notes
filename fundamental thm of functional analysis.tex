@@ -1,0 +1,380 @@
+\chapter{Fundamental Theorems of Functional Analysis}
+
+\section{Norm-Preserving Extension --- Hahn--Banach Theorem}
+
+\begin{lemma}[Equivalence of continuity and boundedness]
+Let \(X,Y\) be normed linear spaces and let \(T:X\to Y\) be linear.
+Then \(T\) is continuous if and only if it is bounded, i.e., there
+exists \(C\ge0\) such that
+\[
+    \|T(x)\|\le C\|x\|\qquad\text{for every }x\in X.
+\]
+\end{lemma}
+
+\begin{proof}
+\((\Rightarrow)\) By continuity at \(0\), choose \(\delta>0\) such that
+\(\|T(u)\|<1\) whenever \(\|u\|<\delta\). For \(x\ne0\), linearity gives
+\[
+    \frac{\delta}{2\|x\|}\|T(x)\|
+    =\left\|T\!\left(\frac{\delta x}{2\|x\|}\right)\right\|<1.
+\]
+Thus \(\|T(x)\|<(2/\delta)\|x\|\) for \(x\ne0\), and \(T(0)=0\).
+
+\smallskip
+\noindent
+\((\Leftarrow)\) If \(T\) is bounded, then
+\(\|T(x)-T(y)\|=\|T(x-y)\|\le C\|x-y\|\).
+Thus \(T\) is Lipschitz continuous.
+\end{proof}
+
+\begin{theorem}[Hahn--Banach]
+Let \(M\) be a linear subspace of a real normed linear space \(X\)
+and let \(f\in M^*\). Then there exists \(F\in X^*\) such that
+\[
+    F|_M=f
+    \qquad\text{and}\qquad
+    \|F\|_*=\|f\|_*.
+\]
+The subspace \(M\) need not be closed.
+\end{theorem}
+
+\begin{proof}
+\noindent\textit{Step 1. Extension in one direction.}
+Define \(p:X\to\mathbb{R}\) by \(p(x):=\|f\|_*\|x\|\).
+Take \(z\in X\setminus M\). Every element of \(M+\mathbb{R}z\)
+has a unique representation \(u+tz\), with \(u\in M\) and
+\(t\in\mathbb{R}\). We seek a linear extension of the form
+\[
+    F(u+tz):=f(u)+ta,
+\]
+where \(a\in\mathbb{R}\) is to be chosen. Since \(F|_M=f\), it
+suffices to ensure \(F\le p\). Indeed, applying this inequality to
+\(x\) and \(-x\) gives \(|F(x)|\le p(x)\).
+
+We therefore need \(f(u)+ta\le p(u+tz)\). This already holds for \(t=0\).
+For \(t>0\), it suffices that
+\[
+    a\le\inf_{v\in M}\{p(v+z)-f(v)\},
+\]
+since then
+\[
+    f(u/t)+a\le f(u/t)+p(u/t+z)-f(u/t)=p(u/t+z).
+\]
+For \(t<0\), it suffices that
+\[
+    a\ge\sup_{v\in M}\{f(v)-p(v-z)\},
+\]
+since then
+\[
+    f(u/|t|)-a
+    \le f(u/|t|)-\bigl(f(u/|t|)-p(u/|t|-z)\bigr)
+    =p(u/|t|-z).
+\]
+Multiplying by \(|t|\) gives the desired bound in each case.
+
+For every \(u,v\in M\),
+\[
+    f(u)+f(v)=f(u+v)\le p(u+v)
+    =p\bigl((u-z)+(v+z)\bigr)\le p(u-z)+p(v+z).
+\]
+Hence \(f(u)-p(u-z)\le p(v+z)-f(v)\), so the interval
+\[
+    \left[
+        \sup_{u\in M}\{f(u)-p(u-z)\},\
+        \inf_{v\in M}\{p(v+z)-f(v)\}
+    \right]
+\]
+is nonempty. Choosing \(a\) in this interval gives the required extension.
+
+\smallskip
+\noindent\textit{Step 2. Extension to the whole space.}
+Consider the collection
+\[
+    \mathcal{P}:=
+    \left\{(N,g):
+    \begin{array}{l}
+        M\subseteq N\subseteq X,\quad N\text{ a linear subspace},\\
+        g\in N^*,\quad g|_M=f,\quad g\le p\text{ on }N
+    \end{array}
+    \right\},
+\]
+with partial order
+\[
+    (N_1,g_1)\le(N_2,g_2)
+    \quad\Longleftrightarrow\quad
+    N_1\subseteq N_2\ \text{ and }\ g_2|_{N_1}=g_1.
+\]
+Since \((M,f)\in\mathcal{P}\), the collection is nonempty.
+Let \(\mathcal{C}=\{(N_i,g_i):i\in I\}\) be a nonempty chain in
+\(\mathcal{P}\). Set \(N:=\bigcup_{i\in I}N_i\) and define
+\(G:N\to\mathbb{R}\) by \(G(x):=g_i(x)\) if \(x\in N_i\).
+
+\begin{itemize}
+    \item For \(x,y\in N\), choose \(i,j\) with \(x\in N_i\) and
+    \(y\in N_j\). Since \(\mathcal{C}\) is a chain, we may assume
+    \(N_i\subseteq N_j\). Thus \(x,y\in N_j\), so
+    \(\alpha x+\beta y\in N_j\subseteq N\) for all
+    \(\alpha,\beta\in\mathbb{R}\). Hence \(N\) is a linear subspace.
+    \item The \(g_i\)'s agree on overlapping domains by the definition
+    of the order. Thus \(G\) is well defined and \(G|_M=f\).
+    \item Given \(x,y\in N_j\),
+    \[
+        G(\alpha x+\beta y)=g_j(\alpha x+\beta y)
+        =\alpha g_j(x)+\beta g_j(y)=\alpha G(x)+\beta G(y).
+    \]
+    Hence \(G\) is linear.
+    \item For \(x\in N_i\), \(G(x)=g_i(x)\le p(x)\). Applying the
+    same bound at \(-x\) gives \(|G(x)|\le p(x)\), so \(G\) is bounded.
+\end{itemize}
+
+Thus \((N,G)\in\mathcal{P}\) is an upper bound of \(\mathcal{C}\).
+By Zorn's lemma, \(\mathcal{P}\) has a maximal element
+\((N_{\max},F)\). It remains to show that \(N_{\max}=X\).
+Suppose on the contrary that there exists \(z\in X\setminus N_{\max}\).
+By Step 1, \(F\) has an extension \(\widetilde F\) to
+\(N_{\max}+\mathbb{R}z\) satisfying the same bound. Then
+\((N_{\max}+\mathbb{R}z,\widetilde F)\in\mathcal{P}\), contradicting
+maximality. Thus \(N_{\max}=X\). Finally, \(F|_M=f\) and
+\(|F(x)|\le\|f\|_*\|x\|\) give \(\|F\|_*=\|f\|_*\).
+\end{proof}
+
+\begin{corollary}
+For every \(0\ne x\in X\), there exists \(F\in X^*\) such that
+\(\|F\|_*=1\) and \(F(x)=\|x\|\). Consequently,
+\[
+    \|x\|=\sup_{\substack{F\in X^*\\\|F\|_*\le1}}|F(x)|.
+\]
+\end{corollary}
+
+\begin{proof}
+Define \(f(tx):=t\|x\|\) on \(\mathbb{R}x\). Then \(\|f\|_*=1\).
+Apply the Hahn--Banach theorem to extend \(f\) to \(F\in X^*\)
+with the same norm. This \(F\) attains the supremum, since
+\(|G(x)|\le\|x\|\) whenever \(\|G\|_*\le1\).
+\end{proof}
+
+\begin{corollary}
+Let \(M\) be a closed linear subspace of \(X\) and let \(z\notin M\).
+There exists a continuous linear functional on \(X\) that vanishes
+on \(M\) and is nonzero at \(z\). In particular, a weak limit of
+elements of \(M\) belongs to \(M\).
+\end{corollary}
+
+\begin{proof}
+Set \(d:=\operatorname{dist}(z,M)>0\) and define
+\(f(u+tz):=td\) on \(M+\mathbb{R}z\). For \(t\ne0\),
+\[
+    \|u+tz\|=|t|\,\|u/t+z\|\ge |t|d=|f(u+tz)|.
+\]
+The bound also holds for \(t=0\), so \(f\) is bounded.
+By Hahn--Banach, extend \(f\) to \(F\in X^*\).
+Then \(F|_M=0\) and \(F(z)=d>0\).
+
+Suppose on the contrary that \(x_k\rightharpoonup z\) for some
+\(x_k\in M\) and \(z\notin M\). By weak convergence,
+\(F(z)=\lim_{k\to\infty}F(x_k)=0\), contradicting \(F(z)=d>0\).
+\end{proof}
+
+\section{Uniform Boundedness Principle}
+
+\begin{lemma}[Baire's theorem]
+If a nonempty complete metric space \(X\) is a countable union of
+closed sets \(E_k\), then at least one \(E_k\) has nonempty interior.
+\end{lemma}
+
+\begin{proof}
+Suppose on the contrary that \(\operatorname{int}(E_k)=\varnothing\)
+for every \(k\). Then each \(E_k^c\) is open and dense, since
+\[
+    \overline{E_k^c}=(\operatorname{int}E_k)^c=X.
+\]
+Choose a closed ball \(C_1\subseteq E_1^c\) of radius \(0<r_1<1/2\).
+Then choose a closed ball
+\(C_2\subseteq\operatorname{int}(C_1)\cap E_2^c\) of radius
+\(0<r_2<1/4\). Continuing in this way gives nested closed balls
+\(C_k\subseteq E_k^c\) of radii \(0<r_k<2^{-k}\).
+Their centers form a Cauchy sequence. By completeness and closedness,
+its limit \(x\) belongs to every \(C_k\). Thus \(x\in X\) but
+\(x\notin\bigcup_{k=1}^\infty E_k=X\), a contradiction.
+\end{proof}
+
+\begin{theorem}[Uniform boundedness principle]
+Let \(X\) be a Banach space, let \(Y\) be a normed linear space,
+and let \(\{T_i:X\to Y\}_{i\in I}\) be a family of continuous linear maps.
+If \(\sup_{i\in I}\|T_i(x)\|<\infty\) for every \(x\in X\), then
+\(\sup_{i\in I}\|T_i\|<\infty\).
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+    E_k:=\bigcap_{i\in I}\{x\in X:\|T_i(x)\|\le k\}.
+\]
+Each \(E_k\) is closed, and \(X=\bigcup_{k=1}^\infty E_k\).
+By Baire's theorem, there exist \(k\), \(x_0\in X\), and \(r>0\)
+such that \(B_r(x_0)\subseteq E_k\).
+
+If \(\|h\|<1\), both \(x_0+(r/2)h\) and \(x_0\) belong to \(E_k\).
+Hence, for every \(i\in I\),
+\[
+    \frac{r}{2}\|T_i(h)\|
+    \le\left\|T_i\!\left(x_0+\frac{r}{2}h\right)\right\|
+       +\|T_i(x_0)\|\le2k.
+\]
+Taking the supremum over \(h\) and \(i\) gives the common bound \(4k/r\).
+\end{proof}
+
+\begin{corollary}
+Every weakly convergent sequence in a normed linear space is bounded.
+\end{corollary}
+
+\begin{proof}
+Let \(x_k\rightharpoonup x\) in \(X\). Define \(S_k:X^*\to\mathbb{R}\)
+by \(S_k(F):=F(x_k)\). Each \(S_k\) is linear and bounded, since
+\(|S_k(F)|\le\|F\|_*\|x_k\|\). For each fixed \(F\in X^*\),
+\(S_k(F)\to F(x)\), so \(\{S_k(F)\}\) is bounded.
+
+The dual space \(X^*\) is Banach, as will be proved later. Applying
+the uniform boundedness principle on \(X^*\) gives
+\(\sup_k\|S_k\|_{X^{**}}<\infty\). By Hahn--Banach,
+\[
+    \sup_k\|S_k\|_{X^{**}}
+    =\sup_k\sup_{\|F\|_*\le1}|S_k(F)|
+    =\sup_k\sup_{\|F\|_*\le1}|F(x_k)|
+    =\sup_k\|x_k\|.
+\]
+Thus \(\{x_k\}\) is bounded.
+\end{proof}
+
+\begin{proposition}
+Let \(X\) be a normed linear space. Then \(X^*\) is a Banach space.
+\end{proposition}
+
+\begin{proof}
+Let \(\{F_n\}\) be a Cauchy sequence in \(X^*\). Given \(\varepsilon>0\),
+choose \(N\in\mathbb{N}_+\) such that
+\[
+    \|F_n-F_m\|_*<\frac{\varepsilon}{2}
+    \qquad\text{for all }n,m\ge N.
+\]
+For each \(x\in X\), we have
+\[
+    |F_n(x)-F_m(x)|\le\|F_n-F_m\|_*\,\|x\|.
+\]
+Thus \(\{F_n(x)\}\) is Cauchy in \(\mathbb{R}\). Define its pointwise
+limit by \(F(x):=\lim_{m\to\infty}F_m(x)\). Since each \(F_m\) is
+linear, passing to the limit gives a linear functional \(F\).
+
+For \(n\ge N\) and \(x\in X\), letting \(m\to\infty\) gives
+\[
+    |F_n(x)-F(x)|
+    =\lim_{m\to\infty}|F_n(x)-F_m(x)|
+    \le\frac{\varepsilon}{2}\|x\|.
+\]
+Taking \(n=N\), we obtain
+\[
+    |F(x)|\le |F_N(x)|+|F_N(x)-F(x)|
+    \le\left(\|F_N\|_*+\frac{\varepsilon}{2}\right)\|x\|.
+\]
+Hence \(F\in X^*\). Finally, for every \(n\ge N\),
+\[
+    \|F_n-F\|_*=\sup_{\|x\|\le1}|F_n(x)-F(x)|
+    \le\frac{\varepsilon}{2}<\varepsilon.
+\]
+Thus \(F_n\to F\) in \(X^*\), proving that \(X^*\) is complete.
+\end{proof}
+
+\section{Open Mapping Theorem}
+
+\begin{theorem}[Open mapping theorem]
+A continuous linear map \(T\) from a Banach space \(X\) onto a Banach
+space \(Y\) maps open sets onto open sets.
+\end{theorem}
+
+\begin{proof}
+By translation and scaling, it suffices to show that \(T(B_1(0))\)
+contains a neighborhood of \(0\) in \(Y\). By surjectivity,
+\[
+    Y=\bigcup_{k=1}^\infty\overline{T(kB_1(0))}.
+\]
+By Baire's theorem, \(B_r(y_0)\subseteq\overline{T(kB_1(0))}\)
+for some \(k\), \(y_0\in Y\), and \(r>0\). If \(\|y\|<r\), then
+\(y_0+y\) and \(y_0\) both belong to \(B_r(y_0)\).
+Thus there are sequences \(\{u_n\},\{v_n\}\subseteq kB_1(0)\)
+such that
+\[
+    T(u_n)\to y_0+y,\qquad T(v_n)\to y_0.
+\]
+Then \(T(u_n-v_n)\to y\), and \(u_n-v_n\in2kB_1(0)\).
+Hence \(B_r(0)\subseteq\overline{T(2kB_1(0))}\).
+With \(\delta:=r/(2k)\), this gives
+\[
+    B_\delta(0)\subseteq\overline{T(B_1(0))}.
+\]
+
+\smallskip
+\noindent\textit{Claim.} \(B_{\delta/2}(0)\subseteq T(B_1(0))\).
+
+\smallskip
+\noindent\textit{Proof of the claim.}
+Let \(\|y\|<\delta/2\). By scaling, for every \(j\ge1\),
+\[
+    B_{\delta/2^j}(0)\subseteq\overline{T(B_{1/2^j}(0))}.
+\]
+For \(j=1\), choose \(\|x_1\|<1/2\) with
+\(\|y-T(x_1)\|<\delta/4\). For \(j=2\), choose \(\|x_2\|<1/4\)
+with \(\|y-T(x_1)-T(x_2)\|<\delta/8\). Continuing in this way gives
+\(x_j\in B_{1/2^j}(0)\) such that for every \(N\ge1\),
+\[
+    \left\|y-T\!\left(\sum_{j=1}^N x_j\right)\right\|
+    <\delta\,2^{-N-1}.
+\]
+Since \(X\) is Banach, \(x:=\sum_{j=1}^\infty x_j\) exists in \(X\),
+and
+\[
+    \|x\|\le\sum_{j=1}^\infty\|x_j\|
+    <\sum_{j=1}^\infty 2^{-j}=1.
+\]
+By continuity of \(T\), \(T(x)=y\). Thus \(y\in T(B_1(0))\),
+which proves the claim.
+
+Finally, if \(U\subseteq X\) is open and \(x\in U\), choose \(s>0\)
+with \(B_s(x)\subseteq U\). The claim gives
+\(B_{s\delta/2}(T(x))\subseteq T(B_s(x))\subseteq T(U)\).
+Thus \(T(U)\) is open.
+\end{proof}
+
+\begin{corollary}[Bounded inverse theorem]
+Let \(X,Y\) be Banach spaces. If \(T:X\to Y\) is a continuous linear
+bijection, then \(T^{-1}:Y\to X\) is continuous.
+\end{corollary}
+
+\begin{corollary}[Closed graph theorem]
+Let \(X,Y\) be Banach spaces. If the graph of a linear map \(A:X\to Y\)
+is closed in \(X\times Y\), then \(A\) is bounded.
+\end{corollary}
+
+\begin{proof}
+With the sum norm
+\[
+    \|(x,y)\|_{X\times Y}:=\|x\|_X+\|y\|_Y,
+\]
+the space \(X\times Y\) is Banach. Since \(\operatorname{graph}(A)\)
+is a closed linear subspace of \(X\times Y\), it is also Banach.
+The projection
+\[
+    \pi_X:\operatorname{graph}(A)\to X,\qquad (x,A(x))\mapsto x,
+\]
+is a bounded linear bijection. By the bounded inverse theorem,
+\[
+    \varphi:=\pi_X^{-1}:X\to\operatorname{graph}(A),\qquad
+    x\mapsto(x,A(x)),
+\]
+is continuous. By the equivalence of continuity and boundedness,
+\(\varphi\) is bounded. Hence
+\[
+    \|A(x)\|\le\|x\|+\|A(x)\|
+    =\|(x,A(x))\|_{X\times Y}
+    =\|\varphi(x)\|\le\|\varphi\|_*\|x\|. \qedhere
+\]
+\end{proof}

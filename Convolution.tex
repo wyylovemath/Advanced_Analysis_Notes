@@ -80,7 +80,7 @@ Whenever the integral is absolutely convergent, the substitution
 \end{align*}
 \end{remark}
 
-\begin{proposition}
+\begin{proposition}[Special Young's inequality]
 If \(g\in L^1(\mathbb{R}^n)\) and \(f\in L^p(\mathbb{R}^n)\),
 where \(1\le p\le\infty\), then \(g*f\) exists a.e. and
 \[
@@ -322,4 +322,212 @@ Consequently,
 \end{align*}
 Since \(K\subseteq\Omega\) was arbitrary,
 \(f_\varepsilon\to f\) in \(L^p_{\mathrm{loc}}(\Omega)\).
+\end{proof}
+
+\section{Cutoff Functions and Density}
+
+\begin{proposition}
+Let \(\Omega\subseteq\mathbb{R}^n\) be open and let \(K\subseteq\Omega\)
+be compact. For \(s>0\), define
+\[
+    K_s:=\{x\in\mathbb{R}^n:\operatorname{dist}(x,K)<s\}.
+\]
+Let \(r>0\) be such that \(\overline{K_{3r}}\subseteq\Omega\).
+Then there exists \(\eta\in\mathcal{C}_c^\infty(\Omega)\) satisfying
+\begin{enumerate}
+    \item \(0\le\eta\le1\).
+    \item \(\eta\equiv1\) on \(K_r\).
+    \item \(\operatorname{supp}\eta\subseteq\overline{K_{3r}}\).
+    \item \(\|\nabla\eta\|_\infty\le C/r\), where \(C>0\) is
+          independent of \(K\) and \(r\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let \(\rho_r\) be a standard mollifier and set
+\[
+    \eta:=\rho_r*\chi_{K_{2r}}\in\mathcal{C}^\infty(\mathbb{R}^n).
+\]
+Since \(\rho_r\ge0\) and \(\int_{\mathbb{R}^n}\rho_r\,dm=1\), we have
+\(0\le\eta\le1\). For \(x\in K_r\) and \(|y|<r\),
+\[
+    \operatorname{dist}(x-y,K)
+    \le\operatorname{dist}(x,K)+|y|<2r.
+\]
+Thus \(x-y\in K_{2r}\), so
+\[
+    \eta(x)=\int_{B_r(0)}\rho_r(y)\,dy=1
+    \qquad\text{for every }x\in K_r.
+\]
+For \(x\notin\overline{K_{3r}}\) and \(|y|<r\),
+\[
+    \operatorname{dist}(x-y,K)
+    \ge\operatorname{dist}(x,K)-|y|>2r.
+\]
+Thus \(x-y\notin K_{2r}\), so \(\eta=0\) on
+\(\mathbb{R}^n\setminus\overline{K_{3r}}\). Hence
+\(\operatorname{supp}\eta\subseteq\overline{K_{3r}}\).
+Since \(\overline{K_{3r}}\) is a compact subset of \(\Omega\),
+we have \(\eta\in\mathcal{C}_c^\infty(\Omega)\).
+
+Finally, by the special case of Young's inequality,
+\[
+    \|\nabla\eta\|_\infty
+    =\|(\nabla\rho_r)*\chi_{K_{2r}}\|_\infty
+    \le\|\nabla\rho_r\|_1\|\chi_{K_{2r}}\|_\infty
+    \le\frac{1}{r}\|\nabla\rho\|_1.
+\]
+Thus we may take \(C=\|\nabla\rho\|_1\).
+\end{proof}
+
+\begin{theorem}
+Let \(\Omega\subseteq\mathbb{R}^n\) be open and let \(1\le p<\infty\).
+Then \(\mathcal{C}_c^\infty(\Omega)\) is dense in \(L^p(\Omega)\).
+\end{theorem}
+
+\begin{proof}
+Let \(f\in L^p(\Omega)\). For \(j\ge1\), set
+\[
+    K_j:=\left\{x\in\Omega:|x|\le j,\ 
+           \operatorname{dist}(x,\Omega^c)\ge\frac{1}{j}\right\}.
+\]
+Then \(K_j\) is compact and \(K_j\uparrow\Omega\).
+Set \(g_j:=f\chi_{K_j}\) on \(\Omega\) and extend \(g_j\) by zero
+outside \(\Omega\). By DCT,
+\begin{equation}
+    \|g_j-f\|_{L^p(\Omega)}\longrightarrow0
+    \qquad\text{as }j\to\infty.
+    \tag{*}\label{eq:cutoff-density-truncation}
+\end{equation}
+
+Fix \(j\). Since \(g_j\in L^p(\mathbb{R}^n)\), convergence of
+mollifications gives \(\rho_\varepsilon*g_j\to g_j\) in
+\(L^p(\mathbb{R}^n)\) as \(\varepsilon\to0^+\). Choose
+\(\varepsilon_j>0\) such that
+\begin{equation}
+    \varepsilon_j<\frac{1}{2j}
+    \qquad\text{and}\qquad
+    \|\rho_{\varepsilon_j}*g_j-g_j\|_{L^p(\mathbb{R}^n)}<\frac{1}{j}.
+    \tag{**}\label{eq:cutoff-density-mollification}
+\end{equation}
+Set \(\varphi_j:=\rho_{\varepsilon_j}*g_j\). By smoothness of
+mollifications, \(\varphi_j\in\mathcal{C}^\infty(\mathbb{R}^n)\).
+Since \(\operatorname{supp}g_j\subseteq K_j\) and
+\(\operatorname{supp}\rho_{\varepsilon_j}
+ \subseteq\overline{B_{\varepsilon_j}(0)}\), we have
+\[
+    \operatorname{supp}\varphi_j
+    \subseteq\{x\in\mathbb{R}^n:
+        \operatorname{dist}(x,K_j)\le\varepsilon_j\}
+    \subseteq\Omega.
+\]
+The last inclusion follows from \(\varepsilon_j<1/(2j)\) and the
+definition of \(K_j\). The closed \(\varepsilon_j\)-neighborhood of
+\(K_j\) is compact, so \(\varphi_j\in\mathcal{C}_c^\infty(\Omega)\).
+Finally, by \eqref{eq:cutoff-density-mollification} and
+\eqref{eq:cutoff-density-truncation},
+\begin{align*}
+    \|\varphi_j-f\|_{L^p(\Omega)}
+    &\le\|\varphi_j-g_j\|_{L^p(\mathbb{R}^n)}
+       +\|g_j-f\|_{L^p(\Omega)}\\
+    &<\frac{1}{j}+\|g_j-f\|_{L^p(\Omega)}
+      \longrightarrow0
+      \qquad\text{as }j\to\infty. \qedhere
+\end{align*}
+\end{proof}
+
+\section{Young's Inequality for Convolutions}
+
+\begin{theorem}[Young's convolution inequality]
+Let \(1\le p,s,r\le\infty\) satisfy
+\[
+    \frac{1}{p}+\frac{1}{s}=1+\frac{1}{r}.
+\]
+If \(f\in L^p(\mathbb{R}^n)\) and \(g\in L^s(\mathbb{R}^n)\),
+then \(f*g\) exists a.e. and
+\[
+    \|f*g\|_r\le\|f\|_p\|g\|_s.
+\]
+\end{theorem}
+
+\begin{proof}
+If \(p=1\) or \(s=1\), apply the special case of Young's inequality.
+If \(r=\infty\), then \(1/p+1/s=1\), so the result follows from
+H\"older's inequality.
+
+Assume \(1<p,s<r<\infty\). Let \(q,t\) be the conjugate exponents
+of \(p,s\), respectively. Then
+\[
+    \frac{1}{r}+\frac{1}{q}+\frac{1}{t}=1,\qquad
+    \frac{p}{r}+\frac{p}{t}=1,\qquad
+    \frac{s}{r}+\frac{s}{q}=1.
+\]
+For fixed \(x\), write \(A:=|f(x-y)|\) and \(B:=|g(y)|\). Then
+\[
+    AB=A^{p/r+p/t}B^{s/r+s/q}
+      =(A^pB^s)^{1/r}A^{p/t}B^{s/q}.
+\]
+Recall the generalized H\"older inequality
+\[
+    \int_{\mathbb{R}^n}|uvw|\,dy
+    \le\|u\|_a\|v\|_b\|w\|_c
+    \qquad\text{if }\frac{1}{a}+\frac{1}{b}+\frac{1}{c}=1.
+\]
+Applying it to the three factors with exponents \(r,t,q\) gives
+\begin{equation}
+    \begin{aligned}
+        \int_{\mathbb{R}^n}AB\,dy
+        &=\int_{\mathbb{R}^n}(A^pB^s)^{1/r}A^{p/t}B^{s/q}\,dy\\
+        &\le\left(\int_{\mathbb{R}^n}A^pB^s\,dy\right)^{1/r}
+           \|f\|_p^{p/t}\|g\|_s^{s/q}.
+    \end{aligned}
+    \tag{*}\label{eq:young-three-factors}
+\end{equation}
+By Tonelli's theorem and translation invariance,
+\begin{equation}
+    \begin{aligned}
+        \int_{\mathbb{R}^n}
+        \left(\int_{\mathbb{R}^n}A^pB^s\,dy\right)dx
+        &=\int_{\mathbb{R}^n}
+          \left(\int_{\mathbb{R}^n}A^pB^s\,dx\right)dy\\
+        &=\int_{\mathbb{R}^n}|g(y)|^s
+          \left(\int_{\mathbb{R}^n}|f(z)|^p\,dz\right)dy\\
+        &=\|f\|_p^p\|g\|_s^s<\infty.
+    \end{aligned}
+    \tag{**}\label{eq:young-tonelli}
+\end{equation}
+Hence \(\int_{\mathbb{R}^n}A^pB^s\,dy<\infty\) for a.e.\ \(x\).
+By \eqref{eq:young-three-factors}, \(\int_{\mathbb{R}^n}AB\,dy<\infty\)
+for such \(x\). Thus \(f*g\) exists a.e. and
+\[
+    |(f*g)(x)|
+    =\left|\int_{\mathbb{R}^n}f(x-y)g(y)\,dy\right|
+    \le\int_{\mathbb{R}^n}AB\,dy.
+\]
+
+Moreover,
+\begin{align*}
+    \int_{\mathbb{R}^n}|f*g|^r\,dm
+    &=\int_{\mathbb{R}^n}
+      \left|\int_{\mathbb{R}^n}f(x-y)g(y)\,dy\right|^r dx\\
+    &\le\int_{\mathbb{R}^n}
+      \left(\int_{\mathbb{R}^n}|f(x-y)g(y)|\,dy\right)^r dx\\
+    &=\int_{\mathbb{R}^n}
+      \left(\int_{\mathbb{R}^n}AB\,dy\right)^r dx\\
+    &\le\|f\|_p^{rp/t}\|g\|_s^{rs/q}
+      \int_{\mathbb{R}^n}
+      \left(\int_{\mathbb{R}^n}A^pB^s\,dy\right)dx
+      <\infty,
+\end{align*}
+where the last line follows from \eqref{eq:young-three-factors}
+and \eqref{eq:young-tonelli}. Thus \(f*g\in L^r(\mathbb{R}^n)\).
+Taking the \(r\)-th root and using \eqref{eq:young-tonelli} gives
+\begin{align*}
+    \|f*g\|_r
+    &\le\|f\|_p^{p/t}\|g\|_s^{s/q}
+      \left(\int_{\mathbb{R}^n}
+      \left(\int_{\mathbb{R}^n}A^pB^s\,dy\right)dx\right)^{1/r}\\
+    &=\|f\|_p^{p/t+p/r}\|g\|_s^{s/q+s/r}
+      =\|f\|_p\|g\|_s. \qedhere
+\end{align*}
 \end{proof}

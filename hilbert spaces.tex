@@ -1,0 +1,311 @@
+\chapter{Hilbert Spaces}
+
+
+\section{Definition and Projection Theorem}
+
+\begin{definition}[Hilbert space]
+An inner product space that is complete with respect to the induced norm
+\[
+    \|x\|:=\sqrt{\langle x,x\rangle}
+\]
+is called a \emph{Hilbert space}.
+\end{definition}
+
+\begin{example}
+By the Riesz--Fischer theorem, \(L^2(E)\) is a Hilbert space with
+inner product
+\[
+    \langle f,g\rangle:=\int_E fg\,dm.
+\]
+\end{example}
+
+\begin{theorem}[Projection theorem]
+Let \(K\) be a nonempty closed convex subset of a Hilbert space \(H\),
+and let \(x\in H\). There exists a unique \(p\in K\) such that
+\[
+    \|x-p\|=\inf_{y\in K}\|x-y\|.
+\]
+\end{theorem}
+
+\begin{proof}
+Let \(d:=\operatorname{dist}(x,K)\). Choose \(\{p_j\}\subseteq K\)
+such that \(\|x-p_j\|\to d\). Since \(K\) is convex,
+\((p_j+p_k)/2\in K\) for all \(j,k\). By the parallelogram identity,
+\begin{align*}
+    \|p_j-p_k\|^2
+    &=2\|x-p_j\|^2+2\|x-p_k\|^2
+      -4\left\|x-\frac{p_j+p_k}{2}\right\|^2\\
+    &\le 2\|x-p_j\|^2+2\|x-p_k\|^2-4d^2
+      \longrightarrow 0
+      \qquad\text{as }j,k\to\infty.
+\end{align*}
+Thus \(\{p_j\}\) is Cauchy. Since \(H\) is complete, \(p_j\to p\)
+for some \(p\in H\). Closedness of \(K\) gives \(p\in K\), and
+continuity of the norm gives \(\|x-p\|=d\).
+
+For uniqueness, let \(p,p'\in K\) both attain the distance \(d\).
+Then \((p+p')/2\in K\), so \(\|x-(p+p')/2\|\ge d\). Hence
+\begin{align*}
+    0\le\|p-p'\|^2
+    &=2\|x-p\|^2+2\|x-p'\|^2
+      -4\left\|x-\frac{p+p'}{2}\right\|^2\\
+    &\le 2d^2+2d^2-4d^2=0.
+\end{align*}
+Thus \(p=p'\).
+\end{proof}
+
+\begin{definition}[Metric projection]
+The point \(p\) in the projection theorem is called the
+\emph{metric projection} of \(x\) onto \(K\), denoted by \(P_Kx\).
+\end{definition}
+
+\begin{corollary}[Characterization of the metric projection]
+For \(p\in K\),
+\[
+    p=P_Kx
+    \quad\Longleftrightarrow\quad
+    \langle x-p,y-p\rangle\le0
+    \quad\text{for every }y\in K.
+\]
+\end{corollary}
+
+\begin{proof}
+\((\Rightarrow)\) Let \(p=P_Kx\) and \(y\in K\). For \(0<t\le1\),
+convexity gives \(p+t(y-p)\in K\). By minimality of \(p\),
+\begin{align*}
+    0
+    &\le\|x-p-t(y-p)\|^2-\|x-p\|^2\\
+    &=-2t\langle x-p,y-p\rangle+t^2\|y-p\|^2.
+\end{align*}
+Dividing by \(2t\) and letting \(t\to0^+\) gives
+\(\langle x-p,y-p\rangle\le0\).
+
+\smallskip
+\noindent
+\((\Leftarrow)\) Conversely, suppose that
+\(\langle x-p,y-p\rangle\le0\) for every \(y\in K\).
+Setting \(t=1\) in the expansion above gives
+\[
+    \|x-y\|^2-\|x-p\|^2
+    =-2\langle x-p,y-p\rangle+\|y-p\|^2\ge0.
+\]
+Thus \(p=P_Kx\).
+\end{proof}
+
+\begin{corollary}[Orthogonal decomposition theorem]
+If \(M\) is a closed linear subspace of a Hilbert space \(H\), then
+\(H=M\oplus M^\perp\). The operator \(P_M\) is linear and
+\(\|P_Mx\|\le\|x\|\) for every \(x\in H\).
+\end{corollary}
+
+\begin{proof}
+For every \(z\in M\), take \(y=P_Mx+z\) and \(y=P_Mx-z\) in the
+characterization of the metric projection. The two inequalities give
+\(\langle x-P_Mx,z\rangle=0\). Hence
+\[
+    x=P_Mx+(x-P_Mx),\qquad P_Mx\in M,\quad x-P_Mx\in M^\perp.
+\]
+This decomposition is unique since \(M\cap M^\perp=\{0\}\).
+
+Let \(x,y\in H\) and \(\alpha,\beta\in\mathbb{R}\). On the one hand,
+\begin{align*}
+    \alpha x+\beta y
+    &=\alpha\bigl(P_Mx+(x-P_Mx)\bigr)
+      +\beta\bigl(P_My+(y-P_My)\bigr)\\
+    &=\underbrace{\alpha P_Mx+\beta P_My}_{\in M}
+      +\underbrace{\bigl(\alpha(x-P_Mx)+\beta(y-P_My)\bigr)}_{\in M^\perp}.
+\end{align*}
+On the other hand,
+\[
+    \alpha x+\beta y
+    =\underbrace{P_M(\alpha x+\beta y)}_{\in M}
+     +\underbrace{\bigl(\alpha x+\beta y-P_M(\alpha x+\beta y)\bigr)}
+        _{\in M^\perp}.
+\]
+By uniqueness, the components in \(M\) agree. Thus \(P_M\) is linear.
+Finally, orthogonality gives
+\[
+    \|x\|^2=\|P_Mx\|^2+\|x-P_Mx\|^2\ge\|P_Mx\|^2. \qedhere
+\]
+\end{proof}
+
+\section{Riesz Representation Theorem}
+
+\begin{theorem}[Riesz representation theorem]
+Let \(H\) be a Hilbert space. For every \(F\in H^*\), there exists
+a unique \(u\in H\) such that
+\[
+    F(x)=\langle x,u\rangle\qquad\text{for every }x\in H.
+\]
+Moreover, \(\|F\|_*=\|u\|\).
+\end{theorem}
+
+\begin{proof}
+If \(F=0\), take \(u=0\). Otherwise, let \(M:=\ker F\), which is
+closed since \(F\) is continuous. Choose \(x_0\in H\) with
+\(F(x_0)\ne0\). Define
+\[
+    y:=\frac{x_0}{F(x_0)},\qquad z:=y-P_My.
+\]
+Then \(F(z)=F(y)-F(P_My)=1\), and the orthogonal decomposition
+theorem gives \(z\in M^\perp\). For every \(x\in H\),
+\(F(x-F(x)z)=0\), so \(x-F(x)z\in M\). Thus
+\[
+    0=\langle x-F(x)z,z\rangle
+     =\langle x,z\rangle-F(x)\|z\|^2.
+\]
+Since \(z\ne0\), we obtain
+\[
+    F(x)=\left\langle x,\frac{z}{\|z\|^2}\right\rangle.
+\]
+Take \(u:=z/\|z\|^2\).
+
+For uniqueness, if \(u,v\in H\) both represent \(F\), then
+\[
+    \langle x,u-v\rangle
+    =\langle x,u\rangle-\langle x,v\rangle=0
+    \qquad\text{for every }x\in H.
+\]
+Taking \(x=u-v\) gives \(\|u-v\|^2=0\), so \(u=v\).
+
+By Cauchy--Schwarz, \(|F(x)|\le\|x\|\|u\|\), so
+\(\|F\|_*\le\|u\|\). If \(u\ne0\), take \(x=u/\|u\|\) to obtain
+\[
+    \|F\|_*\ge\left|F\!\left(\frac{u}{\|u\|}\right)\right|
+    =\frac{\langle u,u\rangle}{\|u\|}=\|u\|.
+\]
+The equality also holds when \(u=0\).
+\end{proof}
+
+\begin{example}
+On \(L^2(\mathbb{R}^n)\), the functional \(F(f)=\operatorname{Avg}_B f\)
+is represented by \(\chi_B/m(B)\), since
+\[
+    F(f)=\frac{1}{m(B)}\int_B f\,dm
+        =\left\langle f,\frac{\chi_B}{m(B)}\right\rangle.
+\]
+Consequently, \(\|F\|_*=m(B)^{-1/2}\). As the ball \(B\) shrinks
+to a point, these norms tend to infinity.
+\end{example}
+
+\section{Orthogonal Series and Weak Convergence}
+
+\begin{definition}[Orthonormal sequence]
+Let \(H\) be a Hilbert space. A sequence \(\{e_j\}_{j=1}^\infty\)
+in \(H\) is called \emph{orthonormal} if
+\[
+    \langle e_i,e_j\rangle=\delta_{ij}
+    \qquad\text{for all }i,j.
+\]
+\end{definition}
+
+\begin{example}
+The sequence \((1,0,0,\ldots),(0,1,0,\ldots),\ldots\) is
+orthonormal in \(\ell^2\).
+\end{example}
+
+\begin{remark}
+Let \(x\in H\) and let \(\{e_j\}_{j=1}^\infty\) be an orthonormal
+sequence in \(H\). The series
+\[
+    \sum_{j=1}^\infty\langle x,e_j\rangle e_j
+\]
+is called the \emph{Fourier series} of \(x\) with respect to
+\(\{e_j\}_{j=1}^\infty\). Its coefficients \(\langle x,e_j\rangle\)
+are the \emph{Fourier coefficients}, and
+\[
+    s_k:=\sum_{j=1}^k\langle x,e_j\rangle e_j
+\]
+is the \emph{\(k\)-th Fourier partial sum}. The series sums to \(x\)
+when \(x\) belongs to the closed linear span of the \(e_j\)'s.
+\end{remark}
+
+\begin{proposition}[Bessel's inequality]
+Let \(\{e_j\}_{j=1}^\infty\) be an orthonormal sequence in a Hilbert
+space \(H\), and let \(x\in H\). Then
+\[
+    \sum_{j=1}^\infty|\langle x,e_j\rangle|^2\le\|x\|^2.
+\]
+\end{proposition}
+
+\begin{proof}
+Consider \(s_k=\sum_{j=1}^k\langle x,e_j\rangle e_j\). For \(i\le k\),
+\[
+    \langle x-s_k,e_i\rangle
+    =\langle x,e_i\rangle
+     -\sum_{j=1}^k\langle x,e_j\rangle\langle e_j,e_i\rangle=0.
+\]
+Thus \(x-s_k\) is orthogonal to \(s_k\), and
+\[
+    \|x\|^2=\|x-s_k\|^2+\|s_k\|^2
+           =\|x-s_k\|^2+\sum_{j=1}^k|\langle x,e_j\rangle|^2.
+\]
+Since \(\|x-s_k\|^2\ge0\), letting \(k\to\infty\) gives the inequality.
+\end{proof}
+
+\begin{proposition}[Weak convergence of an orthonormal sequence]
+Every orthonormal sequence in a Hilbert space converges weakly to \(0\).
+\end{proposition}
+
+\begin{proof}
+For every fixed \(x\in H\), Bessel's inequality gives
+\(\sum_{j=1}^\infty|\langle x,e_j\rangle|^2<\infty\).
+Hence \(\langle x,e_j\rangle\to0\) as \(j\to\infty\).
+By the Riesz representation theorem, this gives \(e_j\rightharpoonup0\).
+\end{proof}
+
+\begin{remark}
+For \(i\ne j\),
+\[
+    \|e_i-e_j\|^2=\langle e_i-e_j,e_i-e_j\rangle=2.
+\]
+Hence \(\{e_j\}_{j=1}^\infty\) does not converge strongly.
+\end{remark}
+
+\begin{proposition}[Parseval's equality]
+Let \(\{e_j\}_{j=1}^\infty\) be an orthonormal sequence in a Hilbert
+space \(H\). If \(\operatorname{span}\{e_1,e_2,\ldots\}\) is dense in
+\(H\), then
+\[
+    \|x\|^2=\sum_{j=1}^\infty|\langle x,e_j\rangle|^2
+    \qquad\text{for every }x\in H.
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(x\in H\) and \(\varepsilon>0\). By density, there is a finite
+linear combination \(v\in\operatorname{span}\{e_1,e_2,\ldots\}\)
+such that \(\|x-v\|<\varepsilon/2\). Choose \(N\in\mathbb{N}_+\)
+such that \(v\in\operatorname{span}\{e_1,\ldots,e_k\}\) for every
+\(k\ge N\).
+
+Since \(x-s_k\) is orthogonal to each \(e_j\) for \(j\le k\), the
+orthogonal decomposition theorem gives
+\[
+    s_k=P_{\operatorname{span}\{e_1,\ldots,e_k\}}x.
+\]
+By minimality of the projection, for every \(k\ge N\),
+\[
+    \|x-s_k\|\le\|x-v\|<\frac{\varepsilon}{2}.
+\]
+Thus \(s_k\to x\), so \(x=\sum_{j=1}^\infty\langle x,e_j\rangle e_j\).
+Letting \(k\to\infty\) in
+\[
+    \|x\|^2=\|x-s_k\|^2+\sum_{j=1}^k|\langle x,e_j\rangle|^2
+\]
+gives Parseval's equality.
+\end{proof}
+
+\begin{proposition}[Radon--Riesz property of Hilbert spaces]
+Let \(H\) be a Hilbert space. If \(x_j\rightharpoonup x\) in \(H\)
+and \(\|x_j\|\to\|x\|\), then \(x_j\to x\) strongly.
+\end{proposition}
+
+\begin{proof}
+By weak convergence, \(\langle x_j,x\rangle\to\langle x,x\rangle
+=\|x\|^2\). Hence
+\[
+    \|x_j-x\|^2=\|x_j\|^2-2\langle x_j,x\rangle+\|x\|^2
+    \longrightarrow0. \qedhere
+\]
+\end{proof}

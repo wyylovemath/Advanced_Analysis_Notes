@@ -1,0 +1,413 @@
+\chapter{\texorpdfstring{\(L^p\)}{Lp} Revisited}
+
+\section{Duality}
+\subsection{Radon--Nikodym Theorem}
+
+\begin{definition}[Absolute continuity and mutual singularity of measures]
+Let $\mu$ and $\nu$ be finite positive measures on $(S,\mathcal F)$.
+\begin{itemize}
+    \item We say that $\nu$ is \emph{absolutely continuous} with respect
+    to $\mu$, denoted by $\nu\ll\mu$, if $\mu(E)=0$ implies $\nu(E)=0$
+    for every $E\in\mathcal F$.
+    \item We say that $\mu$ and $\nu$ are \emph{mutually singular},
+    denoted by $\mu\perp\nu$, if there exists $N\in\mathcal F$ such that
+    $\mu(N)=\nu(S\setminus N)=0$.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Radon--Nikodym]
+Let $\mu$ and $\nu$ be finite positive measures on $(S,\mathcal F)$.
+If $\nu\ll\mu$, then there exists a nonnegative $g\in L^1(\mu)$ such that
+\[
+    \nu(E)=\int_E g\,d\mu
+    \qquad\text{for every }E\in\mathcal F.
+\]
+Here $L^1(\mu)$ consists of measurable functions $f:S\to\mathbb R$
+with $\int_S |f|\,d\mu<\infty$, identified up to equality $\mu$-a.e.
+Moreover, $g$ is unique $\mu$-a.e.
+\end{theorem}
+
+\begin{proof}
+Let $\lambda:=\mu+\nu$. Define $F:L^2(\lambda)\to\mathbb R$ by
+$F(v):=\int_S v\,d\nu$. Since $\nu\leq\lambda$, this integral is
+independent of the representative of $v$. By Cauchy--Schwarz,
+\[
+    |F(v)|
+    \leq \nu(S)^{1/2}\left(\int_S |v|^2\,d\nu\right)^{1/2}
+    \leq \nu(S)^{1/2}\|v\|_{L^2(\lambda)}.
+\]
+By the Riesz representation theorem, there exists $h\in L^2(\lambda)$
+such that $\int_S v\,d\nu=\int_S vh\,d\lambda$ for every $v\in L^2(\lambda)$.
+Taking $v=\chi_E$ gives
+\[
+    \nu(E)=\int_E h\,d\lambda,
+    \qquad
+    \mu(E)=\lambda(E)-\nu(E)=\int_E(1-h)\,d\lambda.
+\]
+Since $E$ is arbitrary and both measures are positive, $0\leq h\leq 1$
+$\lambda$-a.e. Redefine $h$ to be zero on the exceptional set so that
+$0\leq h\leq 1$ everywhere on $S$.
+
+Set $N:=\{h=1\}$. Then $\mu(N)=\int_N(1-h)\,d\lambda=0$.
+Since $\nu\ll\mu$, we also have $\nu(N)=0$. Define
+\[
+    g:=\begin{cases}
+        h/(1-h), & \text{on }N^c,\\
+        0,       & \text{on }N.
+    \end{cases}
+\]
+By approximation with nonnegative simple functions,
+\[
+    \int_E g\,d\mu
+    =\int_E g(1-h)\,d\lambda
+    =\int_{E\setminus N}h\,d\lambda
+    =\nu(E).
+\]
+Taking $E=S$ gives $g\in L^1(\mu)$ because $\nu(S)<\infty$.
+
+For uniqueness, let $g_1,g_2$ be two such functions. For $k\geq 1$,
+set $E_k:=\{g_1-g_2\geq 1/k\}$. Then
+\[
+    0=\nu(E_k)-\nu(E_k)
+    =\int_{E_k}(g_1-g_2)\,d\mu
+    \geq \frac{1}{k}\mu(E_k)\geq 0.
+\]
+Thus $\mu(E_k)=0$ for every $k$. Since $\{g_1>g_2\}=\bigcup_{k=1}^\infty E_k$,
+we have $g_1\leq g_2$ $\mu$-a.e. Interchanging $g_1$ and $g_2$ gives
+the reverse inequality.
+\end{proof}
+
+\begin{remark}
+By uniqueness, we write $g=d\nu/d\mu$.
+
+If we drop the assumption $\nu\ll\mu$, the same construction gives
+\[
+    \nu(E)=\int_E g\,d\mu+\nu(E\cap N),
+    \qquad \mu(N)=0.
+\]
+This is the \emph{Lebesgue decomposition} for finite positive measures:
+\[
+    \nu=\nu_{\mathrm{ac}}+\nu_s,
+    \qquad \nu_{\mathrm{ac}}\ll\mu,
+    \qquad \nu_s\perp\mu.
+\]
+\end{remark}
+
+\subsection{Representation Theorem}
+
+\begin{lemma}
+Let $m_n(E)<\infty$, $1\leq p<\infty$, and $T\in(L^p(E))^*$.
+There exists $g\in L^1(E)$ such that
+\[
+    T(f)=\int_E fg\,dm
+    \qquad\text{for every bounded measurable }f\text{ on }E.
+\]
+\end{lemma}
+
+\begin{proof}
+For each measurable $A\subseteq E$, set $\nu(A):=T(\chi_A)$.
+Let $\{A_j\}_{j=1}^\infty$ be pairwise disjoint measurable sets
+with union $A$. Since
+\[
+    \left\|\chi_A-\sum_{j=1}^k\chi_{A_j}\right\|_p
+    =m\left(\bigcup_{j=k+1}^\infty A_j\right)^{1/p}
+    \longrightarrow 0,
+\]
+the continuity of $T$ gives countable additivity of $\nu$. Moreover,
+if $m(A)=0$, then $|\nu(A)|\leq\|T\|_*\|\chi_A\|_p=0$.
+Thus $\nu$ is a signed measure and $\nu\ll m$.
+
+Let $\{A_i\}_{i=1}^N$ be a finite measurable partition of $A$, and set
+$s_i:=\operatorname{sgn}(\nu(A_i))$. Then
+\begin{equation}
+    \sum_{i=1}^N|\nu(A_i)|
+    =\sum_{i=1}^N s_iT(\chi_{A_i})
+    =T\left(\sum_{i=1}^N s_i\chi_{A_i}\right)
+    \leq\|T\|_*m(A)^{1/p}.
+    \tag{*}\label{eq:lprev-variation}
+\end{equation}
+Let $V(A)$ be the supremum of $\sum_{i=1}^N|\nu(A_i)|$ over all such
+partitions. By \eqref{eq:lprev-variation}, $V$ is finite and vanishes
+on $m$-null sets.
+
+\emph{Claim.} $V$ is a measure. It suffices to prove countable
+additivity. Let $A=\bigsqcup_{j=1}^\infty B_j$. For every finite
+measurable partition $\{A_i\}_{i=1}^N$ of $A$,
+\[
+    \sum_{i=1}^N|\nu(A_i)|
+    \leq\sum_{i=1}^N\sum_{j=1}^\infty|\nu(A_i\cap B_j)|
+    \leq\sum_{j=1}^\infty V(B_j).
+\]
+Taking the supremum gives $V(A)\leq\sum_{j=1}^\infty V(B_j)$.
+
+Conversely, fix $\varepsilon>0$ and $k\geq 1$. For each $1\leq j\leq k$,
+choose a finite measurable partition $\{B_{j,t}\}_{t=1}^{N_j}$
+of $B_j$ such that
+\[
+    \sum_{t=1}^{N_j}|\nu(B_{j,t})|>V(B_j)-\frac{\varepsilon}{k}.
+\]
+Together with $A\setminus\bigcup_{j=1}^k B_j$, these sets form a finite
+partition of $A$. Hence
+\[
+    V(A)\geq
+    \left|\nu\left(A\setminus\bigcup_{j=1}^k B_j\right)\right|
+    +\sum_{j=1}^k\sum_{t=1}^{N_j}|\nu(B_{j,t})|
+    >\sum_{j=1}^k V(B_j)-\varepsilon.
+\]
+Letting $k\to\infty$ and then $\varepsilon\to 0^+$ proves the claim.
+
+By definition, $V(A)\geq|\nu(A)|$, so $(V+\nu)/2$ and $(V-\nu)/2$
+are finite positive measures. Both are absolutely continuous with
+respect to $m$. By the Radon--Nikodym theorem, they have densities
+$g_+$ and $g_-$ in $L^1(E)$, respectively. Set $g:=g_+-g_-$.
+Then
+\[
+    T(\chi_A)=\nu(A)=\int_E\chi_Ag\,dm.
+\]
+By linearity, the identity holds for simple functions. Uniform
+approximation by simple functions extends it to every bounded
+measurable $f$, since $m(E)<\infty$ and $g\in L^1(E)$.
+\end{proof}
+
+\begin{theorem}[Representation theorem]
+Let $E\in\mathcal M_n$, $1\leq p<\infty$, and $1/p+1/q=1$.
+For every $T\in(L^p(E))^*$, there exists a unique $g\in L^q(E)$
+up to equality a.e. such that
+\[
+    T(f)=\int_E fg\,dm \qquad\text{for every }f\in L^p(E).
+\]
+Moreover, $\|T\|_*=\|g\|_q$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1.} Assume $m(E)<\infty$ and $p>1$.
+Let $g$ be as in the preceding lemma. For $k\geq 1$, take
+\[
+    f_k:=\operatorname{sgn}(g)|g|^{q-1}\chi_{\{|g|\leq k\}}.
+\]
+Since $(q-1)p=q$, we have
+\[
+    A_k:=\int_{\{|g|\leq k\}}|g|^q\,dm
+    =\int_E f_kg\,dm=T(f_k)\leq\|T\|_*A_k^{1/p}.
+\]
+If $A_k>0$, division by $A_k^{1/p}$ gives $A_k^{1/q}\leq\|T\|_*$.
+The same bound holds when $A_k=0$. By monotone convergence,
+$\|g\|_q\leq\|T\|_*$.
+
+\textbf{Step 2.} Assume $m(E)<\infty$ and $p=1$.
+Let $g$ be as in the lemma. For $\varepsilon>0$,
+set $B:=\{|g|>\|T\|_*+\varepsilon\}$ and
+$f:=\operatorname{sgn}(g)\chi_B$. Then
+\[
+    (\|T\|_*+\varepsilon)m(B)
+    \leq\int_B|g|\,dm
+    =\int_E fg\,dm=T(f)\leq\|T\|_*m(B).
+\]
+Hence $m(B)=0$. Taking $\varepsilon=1/k$ gives
+$\|g\|_\infty\leq\|T\|_*$.
+
+In both steps, bounded measurable functions are dense in $L^p(E)$.
+By H\"older's inequality, $f\mapsto\int_E fg\,dm$ is continuous on
+$L^p(E)$, so the representation extends to every $f\in L^p(E)$
+and $\|T\|_*\leq\|g\|_q$.
+
+For uniqueness, let $g_1,g_2$ both represent $T$ and take
+$f:=\operatorname{sgn}(g_1-g_2)$. Since $m(E)<\infty$, $f\in L^p(E)$.
+Then
+\[
+    0=T(f)-T(f)=\int_E f(g_1-g_2)\,dm=\int_E|g_1-g_2|\,dm.
+\]
+Thus $g_1=g_2$ a.e. on $E$.
+
+\textbf{Step 3.} Let $E$ be general and set $E_k:=E\cap B_k(0)$.
+Extending each $f\in L^p(E_k)$ by zero to $E$ gives
+\[
+    \|T|_{L^p(E_k)}\|_{(L^p(E_k))^*}\leq\|T\|_{(L^p(E))^*}.
+\]
+Let $g_k\in L^q(E_k)$ represent the restriction of $T$ to $L^p(E_k)$.
+By uniqueness, $g_{k+1}=g_k$ a.e. on $E_k$. Thus the $g_k$ define a
+measurable $g$ on $E$ with $g=g_k$ a.e. on each $E_k$.
+The bounds $\|g_k\|_{L^q(E_k)}\leq\|T\|_*$ give $\|g\|_q\leq\|T\|_*$
+by monotone convergence if $q<\infty$, and by taking the countable
+union of the exceptional null sets if $q=\infty$.
+
+For $f\in L^p(E)$, we have $f\chi_{E_k}\to f$ in $L^p(E)$. Hence
+continuity of $T$ and H\"older's inequality give
+\[
+    T(f)=\lim_{k\to\infty}T(f\chi_{E_k})
+    =\lim_{k\to\infty}\int_{E_k}fg\,dm
+    =\int_E fg\,dm.
+\]
+Again, H\"older's inequality gives $\|T\|_*\leq\|g\|_q$.
+Uniqueness on each $E_k$ gives uniqueness on $E$.
+\end{proof}
+
+\section{Weak Convergence}
+\subsection{Weak-$*$ Convergence and Reflexive Spaces}
+
+\begin{definition}[Weak-$*$ convergence]
+Let $X$ be a normed linear space and let $F_k,F\in X^*$.
+We say that $F_k\overset{*}{\rightharpoonup}F$ in $X^*$ if
+\[
+    F_k(x)\to F(x)\qquad\text{for every }x\in X.
+\]
+\end{definition}
+
+\begin{definition}[Weak topology]
+Let $X$ be a normed linear space. A \emph{basic weak neighborhood}
+of $x\in X$ is a set of the following form, where
+$F_1,\ldots,F_N\in X^*$ and $\varepsilon>0$:
+\begin{align*}
+    U(x;F_1,\ldots,F_N;\varepsilon)
+    &:=\{y\in X:|F_i(y-x)|<\varepsilon,\ i=1,\ldots,N\}\\
+    &=\bigcap_{i=1}^N\{y\in X:|F_i(y-x)|<\varepsilon\}.
+\end{align*}
+These neighborhoods form a basis for the \emph{weak topology} on $X$.
+\end{definition}
+
+\begin{definition}[Weak-$*$ topology]
+Let $X$ be a normed linear space. A \emph{basic weak-$*$ neighborhood}
+of $F\in X^*$ is a set of the following form, where
+$x_1,\ldots,x_N\in X$ and $\varepsilon>0$:
+\begin{align*}
+    V(F;x_1,\ldots,x_N;\varepsilon)
+    &:=\{G\in X^*:|(F-G)(x_i)|<\varepsilon,\ i=1,\ldots,N\}\\
+    &=\bigcap_{i=1}^N\{G\in X^*:|(F-G)(x_i)|<\varepsilon\}.
+\end{align*}
+These neighborhoods form a basis for the \emph{weak-$*$ topology} on $X^*$.
+\end{definition}
+
+\begin{definition}[Reflexive spaces]
+Let $X$ be a normed linear space. Define the canonical map
+$J:X\to X^{**}$ by $J(x)(F):=F(x)$ for $F\in X^*$.
+If $J$ is onto, we say that $X$ is \emph{reflexive}.
+\end{definition}
+
+\begin{remark}
+If $X$ is reflexive, then
+\begin{align*}
+    F_k\rightharpoonup F\text{ in }X^*
+    &\iff G(F_k)\to G(F) &&\text{for every }G\in X^{**}\\
+    &\iff J(x)(F_k)\to J(x)(F) &&\text{for every }x\in X\\
+    &\iff F_k(x)\to F(x) &&\text{for every }x\in X\\
+    &\iff F_k\overset{*}{\rightharpoonup}F\text{ in }X^*.
+\end{align*}
+Thus weak convergence and weak-$*$ convergence coincide on $X^*$.
+For any normed linear space $X$, testing against $J(x)$ shows that
+weak convergence in $X^*$ implies weak-$*$ convergence.
+\end{remark}
+
+\begin{proposition}
+\begin{enumerate}
+    \item For $1<p<\infty$, $L^p$ spaces are reflexive.
+    \item Hilbert spaces are reflexive.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the first assertion, apply the $L^p$ representation theorem twice.
+For the second, apply the Riesz representation theorem twice.
+\end{proof}
+
+\subsection{Helly's Theorem Revisited}
+
+\begin{theorem}[Helly]
+Let $X$ be a separable normed linear space, and let
+$\{F_j\}_{j=1}^\infty\subseteq X^*$ with $\|F_j\|\leq M$ for every $j$.
+Then $\{F_j\}_{j=1}^\infty$ has a weak-$*$ convergent subsequence.
+\end{theorem}
+
+\begin{proof}
+Let $\{f_i\}_{i=1}^\infty$ be a countable dense subset of $X$.
+Since $|F_j(f_1)|\leq M\|f_1\|$, choose a subsequence
+$\{F_{j,1}\}_{j=1}^\infty$ for which $\{F_{j,1}(f_1)\}_{j=1}^\infty$
+converges. From it choose a subsequence $\{F_{j,2}\}_{j=1}^\infty$
+for which $\{F_{j,2}(f_2)\}_{j=1}^\infty$ converges. Continuing in this
+way and taking the diagonal $G_k:=F_{k,k}$, we obtain a subsequence
+such that $\{G_k(f_i)\}_{k=1}^\infty$ converges for every fixed $i$.
+
+For $x\in X$ and any $f_i$,
+\[
+    |G_k(x)-G_\ell(x)|
+    \leq 2M\|x-f_i\|+|G_k(f_i)-G_\ell(f_i)|.
+\]
+By density, $\{G_k(x)\}$ is Cauchy. Set $G(x):=\lim_{k\to\infty}G_k(x)$.
+Then $G$ is linear and $|G(x)|\leq M\|x\|$, so $G\in X^*$ and
+$G_k\overset{*}{\rightharpoonup}G$ in $X^*$.
+\end{proof}
+
+\begin{corollary}
+Let $E\in\mathcal M_n$. For $1<p<\infty$, every bounded sequence
+in $L^p(E)$ has a weakly convergent subsequence. Every bounded
+sequence in $L^\infty(E)$ has a weak-$*$ convergent subsequence.
+\end{corollary}
+
+\subsection{Relation to Strong Convergence}
+
+\begin{proposition}
+Let $1\leq p<\infty$ and $1/p+1/q=1$. If $u_k\rightharpoonup u$ in
+$L^p$ and $v_k\to v$ strongly in $L^q$, then
+\[
+    \int u_kv_k\,dm\longrightarrow\int uv\,dm.
+\]
+\end{proposition}
+
+\begin{proof}
+By the uniform boundedness principle, $\sup_j\|u_j\|_p<\infty$.
+Hence, by H\"older's inequality,
+\begin{equation}
+    \left|\int u_k(v_k-v)\,dm\right|
+    \leq\int |u_k||v_k-v|\,dm
+    \leq\|u_k\|_p\|v_k-v\|_q\longrightarrow 0.
+    \tag{*}\label{eq:lprev-product}
+\end{equation}
+By weak convergence, $\int (u_k-u)v\,dm\to 0$, since $v$ is fixed.
+Together with \eqref{eq:lprev-product}, this gives
+\[
+    \left|\int u_kv_k\,dm-\int uv\,dm\right|
+    \leq\left|\int u_k(v_k-v)\,dm\right|
+        +\left|\int(u_k-u)v\,dm\right|\longrightarrow 0.
+    \qedhere
+\]
+\end{proof}
+
+\begin{example}
+Let $u_k(x)=v_k(x)=\sin(kx)$ on $[0,2\pi]$, $k\geq 1$.
+Both sequences converge weakly to zero in $L^2([0,2\pi])$, but
+\[
+    \int_0^{2\pi}u_kv_k\,dm
+    =\int_0^{2\pi}\sin^2(kx)\,dx=\pi
+    \qquad\text{for every }k.
+\]
+\end{example}
+
+\begin{theorem}[Mazur's lemma in Hilbert spaces]
+If $x_k\rightharpoonup x$ in a Hilbert space $H$, then there exist
+finite convex combinations $y_k$ of $\{x_j:j\geq k\}$ such that
+$\|y_k-x\|\to 0$.
+\end{theorem}
+
+\begin{proof}
+For each $k\geq 1$, let $K_k$ be the norm closure of all finite
+convex combinations of $\{x_j:j\geq k\}$:
+\[
+    K_k:=
+    \overline{\left\{
+        \sum_{j=k}^N\lambda_jx_j :
+        N\geq k,\quad \lambda_j\geq 0,\quad
+        \sum_{j=k}^N\lambda_j=1
+    \right\}}^{\|\cdot\|}.
+\]
+Suppose on the contrary that $x\notin K_k$ for some $k$, and set
+$p:=P_{K_k}x$. Since $K_k$ is closed and convex and $x_j\in K_k$
+for $j\geq k$, the projection theorem gives
+\[
+    \operatorname{Re}\langle x-p,x_j-p\rangle\leq 0
+    \qquad\text{for every }j\geq k.
+\]
+Letting $j\to\infty$ and using $x_j\rightharpoonup x$, we obtain
+$\|x-p\|^2\leq 0$, a contradiction. Hence $x\in K_k$ for every $k$.
+By the definition of the closure, choose a finite convex combination
+$y_k$ of $\{x_j:j\geq k\}$ with $\|x-y_k\|\leq 1/k$.
+Then $\|y_k-x\|\to 0$.
+\end{proof}
