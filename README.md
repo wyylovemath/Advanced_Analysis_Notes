@@ -1,14 +1,14 @@
 # Advanced Analysis
 
-**[Read the Notes (PDF)](./Advanced_Analysis.pdf)** · Wang Yuyao · 10 Chapters · 145 Pages
+**[Read the Notes (PDF)](./Advanced_Analysis.pdf)** · Wang Yuyao · 13 Chapters · 166 Pages
 
 ## Overview
 
-These notes present a systematic introduction to Lebesgue measure theory, integration, and the foundations of functional analysis.
+These notes present a systematic introduction to Lebesgue measure theory, integration, and functional analysis.
 
-Beginning with the extension of length from intervals to measurable sets, the notes develop Lebesgue integration on $\mathbb{R}$ and $\mathbb{R}^n$, explore the relationship between differentiation and integration, and conclude with $L^p$ spaces, weak convergence, and convolution.
+Beginning with the extension of length from intervals to measurable sets, the notes develop Lebesgue integration on $\mathbb{R}$ and $\mathbb{R}^n$, explore the relationship between differentiation and integration, and progress toward the theory of Banach and Hilbert spaces.
 
-Particular emphasis is placed on mathematical intuition, rigorous proofs, counterexamples, and the connections between different modes of convergence.
+Particular emphasis is placed on mathematical intuition, rigorous proofs, counterexamples, and the connections between measure theory and functional analysis.
 
 ## Contents
 
@@ -35,7 +35,10 @@ Particular emphasis is placed on mathematical intuition, rigorous proofs, counte
 | Chapter | Topics | PDF Pages |
 | :--- | :--- | :---: |
 | 9. $L^p$ Spaces on $\mathbb{R}$ | Hölder’s and Minkowski’s inequalities, completeness, separability, duality, weak convergence and weak sequential compactness | 120–140 |
-| 10. Convolution | Continuity of translation, convolution inequalities, standard mollifiers and smooth approximation | 141–145 |
+| 10. Convolution | Continuity of translation, standard mollifiers, smooth approximation, cutoff functions, density theorems, Young’s convolution inequality | 141–148 |
+| 11. Fundamental Theorems of Functional Analysis | Hahn–Banach theorem, Baire category theorem, uniform boundedness principle, open mapping theorem, bounded inverse theorem, closed graph theorem | 149–154 |
+| 12. Hilbert Spaces | Projection theorem, orthogonal decomposition, Riesz representation theorem, orthogonal series, Bessel’s inequality, Parseval’s identity | 155–159 |
+| 13. $L^p$ Revisited | Radon–Nikodym theorem, representation theorem, weak and weak-star convergence, reflexivity, Helly’s theorem, Mazur’s lemma in Hilbert spaces | 160–166 |
 
 *Page numbers refer to the PDF, counting the cover as page 1.*
 
@@ -48,11 +51,12 @@ A recurring theme throughout these notes is the relationship between different n
 - Pointwise almost everywhere convergence
 - Convergence in measure
 - Strong convergence in $L^p$
-- Weak convergence in $L^p$
+- Weak convergence
+- Weak-star convergence
 
-Particular attention is given to the existence of convergent subsequences and the role of the assumptions $m(E)<\infty$ and $1<p<\infty$.
+Particular attention is given to the existence of convergent subsequences and the roles of finite measure, separability, and reflexivity.
 
-Chapter 9 concludes with a collection of counterexamples and comparison tables illustrating these relationships.
+Chapter 9 concludes with comparison tables and counterexamples illustrating the relationships between different modes of convergence. Chapter 13 revisits these questions from a more abstract functional-analytic perspective.
 
 ### 2. The Role of Counterexamples
 
@@ -105,6 +109,93 @@ $$
 
 as $\varepsilon\to0^+$, with pointwise convergence at every Lebesgue point of $f$.
 
+The construction of cutoff functions further leads to the density theorem
+
+$$
+\overline{C_c^\infty(\Omega)}^{\|\cdot\|_{L^p(\Omega)}}
+=L^p(\Omega),
+\qquad 1\leq p<\infty,
+$$
+
+for every open set $\Omega\subseteq\mathbb{R}^n$.
+
+### 4. Duality and Representation Theorems
+
+One of the central themes of Part III is the representation of continuous linear functionals.
+
+The notes develop the connections between:
+
+- The Hahn–Banach theorem
+- The Riesz representation theorem for Hilbert spaces
+- The Radon–Nikodym theorem
+- The duality of $L^p$ spaces
+
+In particular, for $1\leq p<\infty$ and its conjugate exponent $q$ satisfying
+
+$$
+\frac{1}{p}+\frac{1}{q}=1,
+$$
+
+the dual space admits the isometric identification
+
+$$
+(L^p(E))^*\cong L^q(E).
+$$
+
+Every bounded linear functional $T\in(L^p(E))^*$ can therefore be represented uniquely, up to almost everywhere equality, by
+
+$$
+T(f)=\int_E fg\,dm,
+\qquad g\in L^q(E),
+$$
+
+with
+
+$$
+\|T\|=\|g\|_q.
+$$
+
+### 5. Weak Convergence and the Geometry of Hilbert Spaces
+
+Consider an orthonormal sequence $\{e_n\}$ in a Hilbert space $H$.
+
+By Bessel’s inequality,
+
+$$
+\sum_{n=1}^{\infty}
+|\langle x,e_n\rangle|^2
+\leq\|x\|^2,
+\qquad x\in H.
+$$
+
+Consequently,
+
+$$
+e_n\rightharpoonup 0,
+$$
+
+while
+
+$$
+\|e_n\|=1
+$$
+
+for every $n$.
+
+This example illustrates the distinction between weak and strong convergence.
+
+The notes further explore the Radon–Riesz property of Hilbert spaces,
+
+$$
+x_n\rightharpoonup x
+\quad\text{and}\quad
+\|x_n\|\to\|x\|
+\quad\Longrightarrow\quad
+x_n\to x,
+$$
+
+as well as the relationship between weak convergence and strong approximation through convex combinations in Mazur’s lemma.
+
 ## Prerequisites
 
 Readers are expected to be familiar with:
@@ -113,19 +204,20 @@ Readers are expected to be familiar with:
 - Sequences and series of functions
 - Riemann integration
 - Elementary topology of Euclidean spaces
+- Multivariable calculus
 - Basic linear algebra
 
 ## About These Notes
 
-These notes are part of my ongoing study of real analysis and functional analysis. They aim to develop a deeper understanding of the subject through detailed proofs, motivating questions, and carefully selected examples.
+These notes are part of my ongoing study of real analysis and functional analysis.
 
-The notes will continue to be revised and expanded as my studies progress.
+They aim to develop a deeper understanding of the subject through detailed proofs, motivating questions, carefully selected counterexamples, and connections between classical analysis and abstract functional analysis.
 
 ## Feedback
 
 Corrections, suggestions, and mathematical discussions are always welcome.
 
-If you encounter any errors, typos, or gaps in the proofs, please feel free to open an issue.
+If you encounter any errors, typos, or gaps in the proofs, please feel free to open an issue with the corresponding page number and theorem number.
 
 ---
 
