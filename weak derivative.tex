@@ -1,0 +1,387 @@
+\chapter{Weak Derivatives}
+
+\section{Motivation --- Densities and Ordinary Derivatives}
+
+\begin{proposition}
+Let $g\in L^1(a,b)$. For each measurable $E\subseteq(a,b)$, define
+$\nu(E):=\int_E g\,dm$, and set
+\[
+    G(x):=\nu((a,x])=\int_a^x g\,dm.
+\]
+Then $G$ is absolutely continuous, and
+\[
+    \lim_{h\to0^+}\frac{\nu((x,x+h])}{h}
+    =G'(x)=g(x)=\frac{d\nu}{dm}(x)
+    \qquad\text{a.e. on }(a,b).
+\]
+\end{proposition}
+
+\begin{proof}
+Apply the fundamental theorem of calculus and the Radon--Nikodym theorem.
+\end{proof}
+
+\begin{proposition}[Jump discontinuities and ordinary derivatives]
+Let $g\in L^1(a,b)$ and $G(x):=\int_a^x g\,dm$. For $a<z<b$ and
+$c\neq0$, define $G_c(x):=G(x)+c\chi_{[z,b)}(x)$.
+Then $G_c$ has a jump of size $c$ at $z$, but $G_c'=G'=g$ a.e.
+\end{proposition}
+
+\begin{corollary}[Integration by parts with a jump]
+Under the assumptions of the preceding proposition, for every
+$\varphi\in\mathcal{C}_c^\infty(a,b)$,
+\[
+    -\int_a^b G_c\varphi'\,dm=\int_a^b g\varphi\,dm+c\varphi(z).
+\]
+\end{corollary}
+
+\begin{proof}
+By the definition of $G_c$,
+\begin{equation}
+    -\int_a^b G_c\varphi'\,dm
+    =-\int_a^b G\varphi'\,dm-c\int_z^b\varphi'\,dm.
+    \tag{*}\label{eq:wd-jump-split}
+\end{equation}
+Since $G$ is absolutely continuous and $\varphi$ vanishes near $a$ and $b$,
+\begin{equation}
+    -\int_a^b G\varphi'\,dm
+    =-[G\varphi]_a^b+\int_a^b G'\varphi\,dm
+    =\int_a^b g\varphi\,dm.
+    \tag{1}\label{eq:wd-jump-ac}
+\end{equation}
+By the fundamental theorem of calculus,
+\begin{equation}
+    -c\int_z^b\varphi'\,dm
+    =-c\bigl(\varphi(b)-\varphi(z)\bigr)=c\varphi(z).
+    \tag{2}\label{eq:wd-jump-atom}
+\end{equation}
+Substituting \eqref{eq:wd-jump-ac} and \eqref{eq:wd-jump-atom}
+into \eqref{eq:wd-jump-split} gives the result.
+\end{proof}
+
+\begin{remark}
+Although $G_c'=g$ a.e., integration by parts gives the extra term
+$c\varphi(z)$. This motivates distributional derivatives.
+\end{remark}
+
+\begin{proposition}[Integration by parts in $\mathbb{R}^n$]
+Let $\Omega\subseteq\mathbb{R}^n$ be open, $u\in\mathcal{C}^1(\Omega)$,
+and $\varphi\in\mathcal{C}_c^\infty(\Omega)$. For $i=1,\ldots,n$,
+\[
+    \int_\Omega(\partial_i u)\varphi\,dm
+    =-\int_\Omega u\,\partial_i\varphi\,dm.
+\]
+\end{proposition}
+
+\begin{proof}
+Set $w=u\varphi$ on $\Omega$ and $w=0$ off $\Omega$.
+Since $\varphi$ has compact support in $\Omega$,
+$w\in\mathcal{C}_c^1(\mathbb{R}^n)$. Fix all coordinates except $x^i$
+and set
+\[
+    h(t):=w(x^1,\ldots,x^{i-1},t,x^{i+1},\ldots,x^n).
+\]
+Then $\operatorname{supp}h\subseteq[-M,M]$ for some $M>0$. Hence
+\[
+    \int_{\mathbb{R}}h'\,dm_1
+    =\lim_{R\to\infty}\bigl(h(R)-h(-R)\bigr)=0.
+\]
+Thus $\int_{\mathbb{R}}\partial_i w(x)\,dx^i=0$. Integrating over the
+remaining coordinates and applying Fubini's theorem gives
+\[
+    0=\int_{\mathbb{R}^n}\partial_iw\,dm
+    =\int_\Omega\partial_i(u\varphi)\,dm
+    =\int_\Omega(\partial_i u)\varphi\,dm
+      +\int_\Omega u\,\partial_i\varphi\,dm.
+    \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+Since $\partial_i\varphi$ is bounded and has compact support, the integral
+$\int_\Omega u\,\partial_i\varphi\,dm$ still makes sense for
+$u\in L^1_{\mathrm{loc}}(\Omega)$. This motivates weak derivatives.
+\end{remark}
+
+\section{Weak Derivatives}
+
+\begin{definition}[Weak derivatives]
+Let $u,g_i\in L^1_{\mathrm{loc}}(\Omega)$. We say that $g_i$ is the
+\emph{$i$th weak partial derivative} of $u$, denoted by $D_i u$, if
+\[
+    \int_\Omega u\,\partial_i\varphi\,dm
+    =-\int_\Omega g_i\varphi\,dm
+    \qquad\text{for every }\varphi\in\mathcal{C}_c^\infty(\Omega).
+\]
+\end{definition}
+
+\begin{lemma}[Vanishing lemma revisited]
+Let $h\in L^1_{\mathrm{loc}}(\Omega)$. Then $h=0$ a.e. on $\Omega$ if and
+only if $\int_\Omega h\varphi\,dm=0$ for every
+$\varphi\in\mathcal{C}_c^\infty(\Omega)$.
+\end{lemma}
+
+\begin{proof}
+The forward implication is immediate. Conversely, fix a compact
+$K\subseteq\Omega$. For $0<\varepsilon<\operatorname{dist}(K,\Omega^c)$
+and $x\in K$, the function $\varphi(y):=\rho_\varepsilon(x-y)$ belongs
+to $\mathcal{C}_c^\infty(\Omega)$. Testing against $\varphi$ gives
+$h_\varepsilon(x):=(h*\rho_\varepsilon)(x)=0$ on $K$.
+Since $h_\varepsilon\to h$ in $L^1(K)$, we have $h=0$ a.e. on $K$.
+Taking a compact exhaustion $K_j\uparrow\Omega$ gives the result.
+\end{proof}
+
+\begin{corollary}[Uniqueness of the weak derivative]
+The weak derivative, if it exists, is unique up to a null set.
+\end{corollary}
+
+\begin{proof}
+Let $v_1,v_2\in L^1_{\mathrm{loc}}(\Omega)$ both be $i$th weak partial
+derivatives of $u$. Then, for every $\varphi\in\mathcal{C}_c^\infty(\Omega)$,
+\[
+    \int_\Omega(v_1-v_2)\varphi\,dm
+    =-\int_\Omega u\,\partial_i\varphi\,dm
+      +\int_\Omega u\,\partial_i\varphi\,dm=0.
+\]
+The vanishing lemma gives $v_1=v_2$ a.e. on $\Omega$.
+\end{proof}
+
+\begin{example}
+\begin{itemize}
+    \item Let $u(x)=|x|$ on $(-1,1)$. For $\varphi\in\mathcal{C}_c^\infty(-1,1)$,
+    integration by parts on each side of zero gives
+    \begin{align*}
+        \int_{-1}^0(-x)\varphi'(x)\,dx
+        &=[-x\varphi(x)]_{-1}^0+\int_{-1}^0\varphi(x)\,dx
+          =\int_{-1}^0\varphi(x)\,dx,\\
+        \int_0^1 x\varphi'(x)\,dx
+        &=[x\varphi(x)]_0^1-\int_0^1\varphi(x)\,dx
+          =-\int_0^1\varphi(x)\,dx.
+    \end{align*}
+    Adding these identities gives
+    $\int_{-1}^1|x|\varphi'(x)\,dx
+    =-\int_{-1}^1\operatorname{sgn}(x)\varphi(x)\,dx$.
+    Thus $Du=\operatorname{sgn}(x)$ a.e.
+
+    \item Let $u=\chi_{(0,1)}$ on $(-1,1)$. For every
+    $\varphi\in\mathcal{C}_c^\infty(-1,1)$,
+    \[
+        \int_{-1}^1u\varphi'\,dm=\int_0^1\varphi'\,dm
+        =\varphi(1)-\varphi(0)=-\varphi(0).
+    \]
+    Suppose on the contrary that $Du=g$ for some
+    $g\in L^1_{\mathrm{loc}}(-1,1)$. Then $\int_{-1}^1g\varphi\,dm=\varphi(0)$
+    for every test function. Choose $0\leq\varphi\leq1$ with $\varphi(0)=1$
+    and set $\varphi_k(x):=\varphi(kx)$, extending $\varphi$ by zero.
+    For $k\geq2$,
+    \[
+        1=\varphi_k(0)
+        =\left|\int_{-1}^1g\varphi_k\,dm\right|
+        \leq\int_{-1/k}^{1/k}|g|\,dm\longrightarrow0,
+    \]
+    a contradiction. Thus $\chi_{(0,1)}$ has no weak derivative on $(-1,1)$.
+\end{itemize}
+\end{example}
+
+\section{Distributions}
+
+\begin{question}
+What is the meaning of the derivative of $\chi_{(0,1)}$ if we allow
+a larger class of objects than locally integrable functions?
+\end{question}
+
+\begin{definition}[Distributions]
+Set $\mathcal{D}(\Omega):=\mathcal{C}_c^\infty(\Omega)$.
+A \emph{distribution} on $\Omega$ is a linear functional $T$ on
+$\mathcal{D}(\Omega)$ such that for every compact $K\subseteq\Omega$
+there exist $C_K\geq0$ and $\ell\in\mathbb{N}\cup\{0\}$ satisfying
+\[
+    |T(\varphi)|\leq C_K\sum_{|\alpha|\leq\ell}
+    \|\partial^\alpha\varphi\|_\infty
+    \qquad\text{whenever }\varphi\in\mathcal{D}(\Omega),\
+    \operatorname{supp}\varphi\subseteq K.
+\]
+We denote the space of distributions by $\mathcal{D}'(\Omega)$.
+\end{definition}
+
+\begin{example}
+\begin{itemize}
+    \item For $u\in L^1_{\mathrm{loc}}(\Omega)$, define
+    $T_u(\varphi):=\int_\Omega u\varphi\,dm$.
+    Taking $C_K=\int_K|u|\,dm$ and $\ell=0$ gives $T_u\in\mathcal{D}'(\Omega)$.
+    By the vanishing lemma, $u\mapsto T_u$ is injective on equivalence classes.
+    \item For $z\in\Omega$, the \emph{Dirac distribution} is defined
+    by $\delta_z(\varphi):=\varphi(z)$. Here $C_K=1$ and $\ell=0$.
+\end{itemize}
+\end{example}
+
+\begin{definition}[Distributional derivatives]
+For $T\in\mathcal{D}'(\Omega)$, define
+\[
+    (D_iT)(\varphi):=-T(\partial_i\varphi),
+    \qquad \varphi\in\mathcal{D}(\Omega).
+\]
+\end{definition}
+
+\begin{remark}
+The estimate for $T$ with $C_K$ and $\ell$ gives the estimate for
+$D_iT$ with $C_K$ and $\ell+1$. Thus $D_iT\in\mathcal{D}'(\Omega)$.
+By induction,
+\[
+    (D^\alpha T)(\varphi)=(-1)^{|\alpha|}T(\partial^\alpha\varphi).
+\]
+\end{remark}
+
+\begin{proposition}[Characterization of weak derivatives]
+Let $u,g_i\in L^1_{\mathrm{loc}}(\Omega)$. Then $g_i$ is the $i$th
+weak partial derivative of $u$ if and only if $D_iT_u=T_{g_i}$.
+\end{proposition}
+
+\begin{proof}
+The identity $D_iT_u=T_{g_i}$ holds if and only if
+$-T_u(\partial_i\varphi)=T_{g_i}(\varphi)$ for every
+$\varphi\in\mathcal{D}(\Omega)$, that is,
+\[
+    -\int_\Omega u\,\partial_i\varphi\,dm
+    =\int_\Omega g_i\varphi\,dm
+    \qquad\text{for every }\varphi\in\mathcal{D}(\Omega).
+\]
+This is the definition of the $i$th weak partial derivative.
+\end{proof}
+
+\begin{example}
+For every $\varphi\in\mathcal{C}_c^\infty(-1,1)$,
+\[
+    (DT_{\chi_{(0,1)}})(\varphi)
+    =-T_{\chi_{(0,1)}}(\varphi')
+    =-\int_0^1\varphi'\,dm=\varphi(0)=\delta_0(\varphi).
+\]
+Hence $DT_{\chi_{(0,1)}}=\delta_0$ in $\mathcal{D}'(-1,1)$.
+From now on, write $Du$ for $DT_u$. Since
+$\operatorname{sgn}(x)=2\chi_{(0,1)}(x)-1$ a.e. on $(-1,1)$,
+\[
+    D^2|x|=D(\operatorname{sgn}x)=2D\chi_{(0,1)}-D1=2\delta_0.
+\]
+Differentiating once more gives
+\[
+    (D^3|x|)(\varphi)=D(2\delta_0)(\varphi)
+    =-2\delta_0(\varphi')=-2\varphi'(0).
+\]
+\end{example}
+
+\begin{proposition}[Jump formula]
+Let $a\in I=(\alpha,\beta)$, and let
+\[
+    u(x)=
+    \begin{cases}
+        u_-(x), & x\in(\alpha,a),\\
+        u_+(x), & x\in(a,\beta),
+    \end{cases}
+\]
+where $u_-\in\mathcal{C}^1(\alpha,a)$ and $u_+\in\mathcal{C}^1(a,\beta)$.
+Assume that the one-sided limits $u(a-)$ and $u(a+)$ are finite and
+that the ordinary derivative $v$ of $u$ on $I\setminus\{a\}$ belongs
+to $L^1_{\mathrm{loc}}(I)$ after assigning it any value at $a$. Then
+\[
+    Du=T_v+\bigl(u(a+)-u(a-)\bigr)\delta_a.
+\]
+\end{proposition}
+
+\begin{proof}
+For $\varphi\in\mathcal{C}_c^\infty(I)$,
+\[
+    Du(\varphi)=-T_u(\varphi')
+    =-\int_\alpha^a u_-\varphi'\,dm-\int_a^\beta u_+\varphi'\,dm.
+\]
+Integrating by parts on each side and taking the one-sided limits gives
+\begin{align*}
+    -\int_\alpha^a u_-\varphi'\,dm
+    &=-u(a-)\varphi(a)+\int_\alpha^a v\varphi\,dm,\\
+    -\int_a^\beta u_+\varphi'\,dm
+    &=u(a+)\varphi(a)+\int_a^\beta v\varphi\,dm.
+\end{align*}
+Adding the identities gives the formula.
+\end{proof}
+
+\begin{proposition}[Jump across a hyperplane]
+Let $\mathbb{H}:=\{x\in\mathbb{R}^n:x^n>0\}$ and $u:=\chi_{\mathbb{H}}$.
+Write $x'=(x^1,\ldots,x^{n-1})$. For every
+$\varphi\in\mathcal{D}(\mathbb{R}^n)$,
+\[
+    (D_i u)(\varphi)=
+    \begin{cases}
+        \displaystyle\int_{\mathbb{R}^{n-1}}\varphi(x',0)\,dx', & i=n,\\
+        0, & i<n.
+    \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+For $i=n$, Fubini's theorem and the fundamental theorem of calculus give
+\begin{align*}
+    (D_nu)(\varphi)
+    &=-\int_{\mathbb{R}^n}u\,\partial_n\varphi\,dm\\
+    &=-\int_{\mathbb{R}^{n-1}}
+      \left(\int_0^\infty\partial_t\varphi(x',t)\,dt\right)dx'
+      =\int_{\mathbb{R}^{n-1}}\varphi(x',0)\,dx'.
+\end{align*}
+For $i<n$, the integral in $x^i$ runs over the whole real line.
+Since $\varphi$ has compact support, integrating $\partial_i\varphi$
+in that coordinate gives zero. Thus $D_i u=0$.
+\end{proof}
+
+\begin{corollary}[Singularity of the normal derivative]
+Let $u=\chi_{\mathbb{H}}$ on $\mathbb{R}^n$. Then $D_nu\perp m_n$.
+Consequently, there is no $g\in L^1_{\mathrm{loc}}(\mathbb{R}^n)$
+such that $D_nu=T_g$. In particular, $u$ has no weak derivative in
+the $x^n$-direction.
+\end{corollary}
+
+\begin{proposition}[Product rule]
+Let $T\in\mathcal{D}'(\Omega)$ and $a\in\mathcal{C}^\infty(\Omega)$.
+Define $(aT)(\varphi):=T(a\varphi)$. Then $aT\in\mathcal{D}'(\Omega)$ and
+\[
+    D_i(aT)=aD_iT+(\partial_i a)T.
+\]
+\end{proposition}
+
+\begin{proof}
+For $\varphi,\psi\in\mathcal{D}(\Omega)$ and $\lambda,\mu\in\mathbb{R}$,
+\[
+    (aT)(\lambda\varphi+\mu\psi)
+    =\lambda T(a\varphi)+\mu T(a\psi)
+    =\lambda(aT)(\varphi)+\mu(aT)(\psi).
+\]
+Thus $aT$ is linear. For a compact $K\subseteq\Omega$, take $C_K,\ell$
+from the distribution estimate for $T$. If
+$\operatorname{supp}\varphi\subseteq K$, then
+$\operatorname{supp}(a\varphi)\subseteq K$, so
+\begin{equation}
+    |(aT)(\varphi)|\leq C_K\sum_{|\alpha|\leq\ell}
+    \|\partial^\alpha(a\varphi)\|_\infty.
+    \tag{*}\label{eq:wd-product-estimate}
+\end{equation}
+By Leibniz's rule,
+\begin{equation}
+    \partial^\alpha(a\varphi)=\sum_{\beta\leq\alpha}
+    \binom{\alpha}{\beta}(\partial^\beta a)(\partial^{\alpha-\beta}\varphi).
+    \tag{**}\label{eq:wd-leibniz}
+\end{equation}
+Since $M_K:=\max_{|\beta|\leq\ell}\sup_{x\in K}|\partial^\beta a(x)|$
+is finite, \eqref{eq:wd-product-estimate} and \eqref{eq:wd-leibniz} give
+\[
+    |(aT)(\varphi)|\leq C'_K\sum_{|\alpha|\leq\ell}
+    \|\partial^\alpha\varphi\|_\infty,
+    \qquad
+    C'_K:=C_K M_K\sum_{|\alpha|\leq\ell}
+    \sum_{\beta\leq\alpha}\binom{\alpha}{\beta}.
+\]
+Thus $aT\in\mathcal{D}'(\Omega)$. Finally,
+\begin{align*}
+    (D_i(aT))(\varphi)
+    &=-T(a\,\partial_i\varphi)
+      =-T\bigl(\partial_i(a\varphi)-(\partial_i a)\varphi\bigr)\\
+    &=(D_iT)(a\varphi)+T((\partial_i a)\varphi)
+      =\bigl(aD_iT+(\partial_i a)T\bigr)(\varphi).
+    \qedhere
+\end{align*}
+\end{proof}

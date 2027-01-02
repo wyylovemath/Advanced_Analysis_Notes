@@ -1,0 +1,1734 @@
+\chapter{Sobolev Spaces}
+
+\section{Definition and Basic Properties}
+
+\begin{lemma}
+Let $I=(a,b)$ with $-\infty<a<b<\infty$. If
+$h\in L^1_{\mathrm{loc}}(I)$ and $Dh=0$, then $h$ is a.e. constant.
+\end{lemma}
+
+\begin{proof}
+Let $\psi\in\mathcal{C}_c^\infty(I)$ with $\int_I\psi\,dm=0$ and set
+$\varphi(x):=\int_a^x\psi\,dm$. Then $\varphi$ vanishes near $a$ and $b$,
+so $\varphi\in\mathcal{C}_c^\infty(I)$ and $\varphi'=\psi$.
+Since $Dh=0$, we have $\int_Ih\psi\,dm=0$.
+
+Now fix $\eta\in\mathcal{C}_c^\infty(I)$ with $\int_I\eta\,dm=1$.
+For arbitrary $\psi\in\mathcal{C}_c^\infty(I)$, the function
+$\psi-(\int_I\psi\,dm)\eta$ has integral zero. Hence
+\[
+    0=\int_I h\left(\psi-\left(\int_I\psi\,dm\right)\eta\right)dm
+    =\int_I h\psi\,dm
+     -\left(\int_I h\eta\,dm\right)\left(\int_I\psi\,dm\right).
+\]
+Setting $c:=\int_Ih\eta\,dm$ gives $\int_I(h-c)\psi\,dm=0$ for every
+$\psi$. By the vanishing lemma, $h=c$ a.e.
+\end{proof}
+
+\begin{theorem}
+Let $u,g\in L^1(I)$, where $I=(a,b)$ and $-\infty<a<b<\infty$.
+Then $Du=g$ if and only if $u$ has an absolutely continuous
+representative $U$ on $[a,b]$ such that
+\[
+    U(y)-U(x)=\int_x^y g\,dm
+    \qquad\text{for all }x,y\in[a,b].
+\]
+\end{theorem}
+
+\begin{proof}
+$(\Rightarrow)$ Set $G(x):=\int_a^x g\,dm$. By the fundamental theorem
+of calculus, $G$ is absolutely continuous and $G'=g$ a.e.
+For $\varphi\in\mathcal{C}_c^\infty(I)$, $\varphi'$ is bounded, so
+$\varphi$ is Lipschitz and hence absolutely continuous. Thus $G\varphi$
+is absolutely continuous with $(G\varphi)'=g\varphi+G\varphi'$ a.e.
+It follows that
+\[
+    0=G(b)\varphi(b)-G(a)\varphi(a)
+    =\int_a^b(G\varphi)'\,dm
+    =\int_a^b g\varphi\,dm+\int_a^b G\varphi'\,dm.
+\]
+Therefore $DG=g$ and $D(u-G)=0$. By the lemma, $u=G+c$ a.e. for some
+constant $c$. Take $U:=G+c$.
+
+$(\Leftarrow)$ The formula gives $U'=g$ a.e. For every
+$\varphi\in\mathcal{C}_c^\infty(I)$, the product $U\varphi$ is absolutely
+continuous with $(U\varphi)'=g\varphi+U\varphi'$ a.e. The same argument
+gives $\int_I U\varphi'\,dm=-\int_I g\varphi\,dm$. Since $U=u$ a.e.,
+we obtain $Du=g$.
+\end{proof}
+
+\begin{example}
+Let $\varphi$ be the Cantor--Lebesgue function on $[0,1]$.
+Suppose on the contrary that $D\varphi=g$ for some
+$g\in L^1_{\mathrm{loc}}(0,1)$. Choose $[a,b]\subset(0,1)$ with
+$\varphi(a)\neq\varphi(b)$. Since $\varphi,g\in L^1(a,b)$, the theorem
+gives an absolutely continuous representative $U$ on $[a,b]$.
+Both $U$ and $\varphi$ are continuous, so equality a.e. gives equality
+everywhere on $[a,b]$. But $\varphi'=0$ a.e., so
+$\varphi(b)-\varphi(a)=\int_a^b U'\,dm=0$, a contradiction.
+Thus $\varphi$ has no locally integrable weak derivative.
+\end{example}
+
+\begin{theorem}[Absolute continuity on almost all lines]
+Let $Q=V\times I$ be a bounded open rectangle, where
+$V\subseteq\mathbb{R}^{n-1}$ and $I=(a,b)\subseteq\mathbb{R}$, and let
+$u,g\in L^1(Q)$. Then $D_nu=g$ if and only if, for a.e. $x'\in V$,
+the function $u(x',\cdot)$ has an absolutely continuous representative
+on $[a,b]$ whose derivative equals $g(x',\cdot)$ a.e. on $I$.
+\end{theorem}
+
+\begin{proof}
+$(\Rightarrow)$ Let $\eta\in\mathcal{C}_c^\infty(V)$ and
+$\psi\in\mathcal{C}_c^\infty(I)$. Set $\varphi(x',t):=\eta(x')\psi(t)$.
+By Fubini's theorem,
+\begin{align*}
+    0&=\int_Q u\,\partial_n\varphi\,dm+\int_Q g\varphi\,dm\\
+     &=\int_V\eta(x')\left(\int_I
+       \bigl(u(x',t)\psi'(t)+g(x',t)\psi(t)\bigr)\,dt\right)dx'.
+\end{align*}
+For fixed $\psi$, denote the inner integral by $h_\psi(x')$. Then
+\[
+    \int_V|h_\psi|\,dx'
+    \leq \|\psi'\|_\infty\|u\|_{L^1(Q)}
+        +\|\psi\|_\infty\|g\|_{L^1(Q)}<\infty.
+\]
+By the vanishing lemma, $h_\psi=0$ outside a null set $N_\psi$ in $V$.
+We need a single null set that works for every $\psi$.
+
+Equip $\mathcal{C}_c^\infty(I)$ with the norm
+$\|\psi\|_\infty+\|\psi'\|_\infty$. The map
+\[
+    J:\mathcal{C}_c^\infty(I)\longrightarrow
+       \mathcal{C}([a,b])\times\mathcal{C}([a,b]),
+    \qquad \psi\longmapsto(\psi,\psi')
+\]
+is a linear isometry for the sum norm. Since the product space is
+separable, so is $\operatorname{im}J$. Choose a countable dense subset
+$\{\psi_j\}_{j=1}^\infty$ of $\mathcal{C}_c^\infty(I)$.
+Let $N$ be the union of the $N_{\psi_j}$ and the null set where either
+$u(x',\cdot)$ or $g(x',\cdot)$ fails to be in $L^1(I)$.
+
+Fix $x'\in V\setminus N$ and put $f(t):=u(x',t)$ and $h(t):=g(x',t)$.
+The map $\psi\mapsto\int_I(f\psi'+h\psi)\,dt$ is continuous in the
+chosen norm and vanishes on every $\psi_j$. Hence
+\[
+    \int_I f\psi'\,dt=-\int_I h\psi\,dt
+    \qquad\text{for every }\psi\in\mathcal{C}_c^\infty(I).
+\]
+Thus $Df=h$. By the one-dimensional theorem, there exists an absolutely
+continuous $U_{x'}$ on $[a,b]$ such that $U_{x'}(t)=u(x',t)$ and
+$U_{x'}'(t)=g(x',t)$ for a.e. $t\in I$.
+
+$(\Leftarrow)$ For a.e. $x'\in V$, let $U_{x'}$ be the given absolutely
+continuous representative. Fix $\varphi\in\mathcal{C}_c^\infty(Q)$.
+Since $t\mapsto\varphi(x',t)$ belongs to $\mathcal{C}_c^\infty(I)$,
+integration by parts gives, for a.e. $x'\in V$,
+\begin{align*}
+    \int_I u(x',t)\partial_t\varphi(x',t)\,dt
+    &=\int_I U_{x'}(t)\partial_t\varphi(x',t)\,dt\\
+    &=[U_{x'}(t)\varphi(x',t)]_a^b
+      -\int_I U_{x'}'(t)\varphi(x',t)\,dt\\
+    &=-\int_I g(x',t)\varphi(x',t)\,dt.
+\end{align*}
+Integrating in $x'$ and applying Fubini's theorem gives
+$\int_Q u\,\partial_n\varphi\,dm=-\int_Q g\varphi\,dm$. Hence $D_nu=g$.
+\end{proof}
+
+\begin{remark}
+Interchanging coordinates gives the assertion in any coordinate direction.
+\end{remark}
+
+\begin{definition}[Sobolev spaces]
+For $k\in\mathbb{N}_+$ and $1\leq p\leq\infty$, define
+\[
+    W^{k,p}(\Omega):=
+    \{u\in L^p(\Omega):D^\alpha u\in L^p(\Omega)
+      \text{ for every }|\alpha|\leq k\},
+\]
+where the derivatives are taken in the sense of distributions and
+$D^0u=u$. For $p<\infty$, define
+\[
+    \|u\|_{W^{k,p}}:=
+    \left(\sum_{|\alpha|\leq k}\|D^\alpha u\|_p^p\right)^{1/p}.
+\]
+For $p=\infty$, define
+\[
+    \|u\|_{W^{k,\infty}}:=\max_{|\alpha|\leq k}\|D^\alpha u\|_\infty.
+\]
+\end{definition}
+
+\begin{remark}
+\begin{itemize}
+    \item For $k=1$, the norm $\|u\|_{W^{1,p}}$ is equivalent to
+    $\|u\|_p+\|\nabla u\|_p$, where $\nabla u:=(D_1u,\ldots,D_nu)$
+    is the \emph{weak gradient} of $u$. For $p<\infty$,
+    \[
+        \|\nabla u\|_p:=
+        \left(\int_\Omega\left(\sum_{i=1}^n|D_i u|^2\right)^{p/2}dm
+        \right)^{1/p}.
+    \]
+    For $p=\infty$, take the essential supremum of $|\nabla u|$.
+    Equivalence means that there exist $c_1,c_2>0$ such that
+    \[
+        c_1\|u\|_{W^{1,p}}\leq\|u\|_p+\|\nabla u\|_p
+        \leq c_2\|u\|_{W^{1,p}}.
+    \]
+    \item For $p=2$, $W^{k,2}(\Omega)$ is a Hilbert space.
+    We write $H^k(\Omega):=W^{k,2}(\Omega)$.
+    \item The local Sobolev space is
+    \[
+        W^{k,p}_{\mathrm{loc}}(\Omega):=
+        \{u\in L^p_{\mathrm{loc}}(\Omega):u|_V\in W^{k,p}(V)
+          \text{ for every open }V\Subset\Omega\},
+    \]
+    where $V\Subset\Omega$ means that $\overline V$ is a compact subset of $\Omega$.
+\end{itemize}
+\end{remark}
+
+\begin{theorem}[Completeness of Sobolev spaces]
+The space $W^{k,p}(\Omega)$ is a Banach space. In particular,
+$H^k(\Omega)$ is a Hilbert space with inner product
+\[
+    \langle u,v\rangle_{H^k}
+    =\sum_{|\alpha|\leq k}\int_\Omega D^\alpha u\,D^\alpha v\,dm
+\]
+for real-valued functions.
+\end{theorem}
+
+\begin{proof}
+Let $\{u_j\}_{j=1}^\infty$ be Cauchy in $W^{k,p}(\Omega)$.
+For $p<\infty$ and $|\alpha|\leq k$,
+\[
+    \|D^\alpha u_j-D^\alpha u_\ell\|_p
+    \leq\left(\sum_{|\beta|\leq k}\|D^\beta(u_j-u_\ell)\|_p^p\right)^{1/p}
+    =\|u_j-u_\ell\|_{W^{k,p}}\longrightarrow0.
+\]
+For $p=\infty$,
+\[
+    \|D^\alpha u_j-D^\alpha u_\ell\|_\infty
+    \leq\max_{|\beta|\leq k}\|D^\beta(u_j-u_\ell)\|_\infty
+    =\|u_j-u_\ell\|_{W^{k,\infty}}\longrightarrow0.
+\]
+Thus, for each $\alpha$, $\{D^\alpha u_j\}$ is Cauchy in $L^p$.
+By completeness of $L^p$, there exists $g_\alpha\in L^p(\Omega)$
+such that $D^\alpha u_j\to g_\alpha$ in $L^p$. Set $u:=g_0$.
+For fixed $\varphi\in\mathcal{C}_c^\infty(\Omega)$, both $\varphi$
+and $\partial^\alpha\varphi$ belong to $L^q(\Omega)$ for the conjugate
+exponent $q$. Hence, by H\"older's inequality,
+\begin{align*}
+    \int_\Omega g_\alpha\varphi\,dm
+    &=\lim_{j\to\infty}\int_\Omega(D^\alpha u_j)\varphi\,dm\\
+    &=(-1)^{|\alpha|}\lim_{j\to\infty}\int_\Omega u_j\partial^\alpha\varphi\,dm
+      =(-1)^{|\alpha|}\int_\Omega u\,\partial^\alpha\varphi\,dm.
+\end{align*}
+Therefore $D^\alpha u=g_\alpha$ and $u\in W^{k,p}(\Omega)$.
+Since only finitely many terms occur in the norm, $u_j\to u$ in
+$W^{k,p}(\Omega)$.
+\end{proof}
+
+\begin{proposition}[Weak sequential compactness in Sobolev spaces]
+For $1<p<\infty$, every bounded sequence in $W^{k,p}(\Omega)$ has a
+weakly convergent subsequence.
+\end{proposition}
+
+\begin{proof}
+Let $\{u_j\}_{j=1}^\infty$ be bounded in $W^{k,p}(\Omega)$, with
+$\|u_j\|_{W^{k,p}}\leq M$ for every $j$. For each $|\alpha|\leq k$,
+\[
+    \|D^\alpha u_j\|_p
+    \leq\left(\sum_{|\beta|\leq k}\|D^\beta u_j\|_p^p\right)^{1/p}
+    =\|u_j\|_{W^{k,p}}\leq M.
+\]
+Apply the $L^p$ consequence of Helly's theorem successively to the
+finitely many multi-indices. We obtain a common subsequence such that
+\[
+    D^\alpha u_{j_\ell}\rightharpoonup g_\alpha
+    \quad\text{in }L^p(\Omega)\quad\text{for every }|\alpha|\leq k.
+\]
+Set $u:=g_0$. Testing against $\varphi$ and $\partial^\alpha\varphi$
+as in the preceding proof gives $D^\alpha u=g_\alpha$.
+Thus $u\in W^{k,p}(\Omega)$.
+
+To prove weak convergence in $W^{k,p}(\Omega)$, consider
+\[
+    J:W^{k,p}(\Omega)\longrightarrow\prod_{|\alpha|\leq k}L^p(\Omega),
+    \qquad J(v):=(D^\alpha v)_{|\alpha|\leq k}.
+\]
+Equip the product with the norm
+\[
+    \|(f_\alpha)_{|\alpha|\leq k}\|
+    :=\left(\sum_{|\alpha|\leq k}\|f_\alpha\|_{L^p(\Omega)}^p\right)^{1/p}.
+\]
+Then $J$ is a linear isometry onto its image. Each
+$F\in(W^{k,p}(\Omega))^*$ induces $\widetilde F\in(\operatorname{im}J)^*$
+with $\widetilde F\circ J=F$. By Hahn--Banach, extend $\widetilde F$
+to the whole product. Restricting this extension to each coordinate
+gives $F_\alpha\in(L^p(\Omega))^*$ such that
+\[
+    F(v)=\sum_{|\alpha|\leq k}F_\alpha(D^\alpha v)
+    \qquad\text{for every }v\in W^{k,p}(\Omega).
+\]
+Each summand converges along $\{u_{j_\ell}\}$, so
+$F(u_{j_\ell})\to F(u)$. Hence $u_{j_\ell}\rightharpoonup u$ in
+$W^{k,p}(\Omega)$.
+\end{proof}
+
+\section{Chain Rule}
+
+\begin{theorem}[Chain rule]
+Let $1\leq p\leq\infty$, $u\in W^{1,p}(\Omega)$, and
+$F\in\mathcal{C}^1(\mathbb{R})$ with $F(0)=0$ and $|F'|\leq M$.
+Then $F(u)\in W^{1,p}(\Omega)$ and
+\[
+    D_iF(u)=F'(u)D_i u
+    \qquad\text{a.e. on }\Omega,\quad i=1,\ldots,n.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $F(0)=0$ and $|F'|\leq M$, the mean value theorem gives
+\[
+    |F(u)|\leq M|u|,
+    \qquad |F'(u)D_i u|\leq M|D_i u|.
+\]
+Thus $F(u)$ and $F'(u)D_i u$ belong to $L^p(\Omega)$.
+
+Fix $i$ and let $Q\Subset\Omega$ be an open rectangle. Write
+$t=x^i$ and let $x'$ denote the remaining coordinates, so that
+$Q=V\times I$ after reordering the coordinates. By absolute continuity
+on almost all lines, for a.e. $x'\in V$ there is an absolutely
+continuous representative $U_{x'}$ of $u(x',\cdot)$ such that
+$U_{x'}'(t)=D_i u(x',t)$ for a.e. $t\in I$. Since $F$ is Lipschitz,
+$F\circ U_{x'}$ is absolutely continuous. At every point where
+$U_{x'}$ is differentiable, the ordinary chain rule gives
+\[
+    (F\circ U_{x'})'(t)=F'(U_{x'}(t))U_{x'}'(t).
+\]
+Thus the derivative equals $F'(u(x',t))D_i u(x',t)$ for a.e. $t\in I$.
+By the converse part of the same theorem,
+$D_iF(u)=F'(u)D_i u$ on $Q$.
+
+Now let $\varphi\in\mathcal{C}_c^\infty(\Omega)$. Cover
+$\operatorname{supp}\varphi$ by finitely many open rectangles
+$Q_j\Subset R_j\Subset\Omega$, where each $R_j$ is also a rectangle.
+Choose $\eta_j\in\mathcal{C}_c^\infty(R_j)$ with $0\leq\eta_j\leq1$
+and $\eta_j=1$ on $Q_j$, and extend each $\eta_j$ by zero. Set
+\[
+    \varphi_j:=\frac{\varphi\eta_j}{\sum_\ell\eta_\ell}
+\]
+where the denominator is positive, and set $\varphi_j=0$ elsewhere.
+The denominator is at least $1$ on a neighborhood of
+$\operatorname{supp}\varphi$. Hence $\varphi_j\in\mathcal{C}_c^\infty(R_j)$
+and $\sum_j\varphi_j=\varphi$. Testing the identity on each $R_j$
+against $\varphi_j$ and summing gives
+\[
+    \int_\Omega F(u)\,\partial_i\varphi\,dm
+    =-\int_\Omega F'(u)D_i u\,\varphi\,dm.
+\]
+Therefore $F(u)\in W^{1,p}(\Omega)$ and $D_iF(u)=F'(u)D_i u$ a.e.
+\end{proof}
+
+\begin{corollary}
+Let $u\in W^{1,p}(\Omega)$, where $1\leq p\leq\infty$.
+Then $\max\{u,0\}\in W^{1,p}(\Omega)$ and, for each $i=1,\ldots,n$,
+\[
+    D_i\max\{u,0\}=\chi_{\{u>0\}}D_i u
+    \qquad\text{a.e. on }\Omega.
+\]
+Moreover, for every $c\in\mathbb{R}$, $D_i u=0$ a.e. on $\{u=c\}$.
+\end{corollary}
+
+\begin{proof}
+For $\varepsilon>0$, define
+\[
+    F_\varepsilon(t):=
+    \begin{cases}
+        0,                              & t\leq0,\\
+        \dfrac{t^2}{2\varepsilon},       & 0<t<\varepsilon,\\
+        t-\dfrac{\varepsilon}{2},        & t\geq\varepsilon.
+    \end{cases}
+    \qquad
+    F_\varepsilon'(t)=
+    \begin{cases}
+        0,                         & t\leq0,\\
+        \dfrac{t}{\varepsilon},     & 0<t<\varepsilon,\\
+        1,                         & t\geq\varepsilon.
+    \end{cases}
+\]
+Then $F_\varepsilon\in\mathcal{C}^1(\mathbb{R})$,
+$F_\varepsilon(0)=0$, and $0\leq F_\varepsilon'\leq1$.
+For every $t\in\mathbb{R}$, as $\varepsilon\to0^+$,
+\[
+    F_\varepsilon(t)\to\max\{t,0\},
+    \qquad F_\varepsilon'(t)\to\chi_{(0,\infty)}(t).
+\]
+By the chain rule, $F_\varepsilon(u)\in W^{1,p}(\Omega)$ and
+$D_iF_\varepsilon(u)=F_\varepsilon'(u)D_i u$. Thus, for every
+$\varphi\in\mathcal{C}_c^\infty(\Omega)$,
+\[
+    \int_\Omega F_\varepsilon(u)\,\partial_i\varphi\,dm
+    =-\int_\Omega F_\varepsilon'(u)D_i u\,\varphi\,dm.
+\]
+Since $|F_\varepsilon(u)|\leq|u|$ and $|F_\varepsilon'(u)|\leq1$,
+dominated convergence on the support of $\varphi$ gives
+\[
+    \int_\Omega\max\{u,0\}\,\partial_i\varphi\,dm
+    =-\int_\Omega\chi_{\{u>0\}}D_i u\,\varphi\,dm.
+\]
+This proves the first assertion.
+
+For the second assertion, first take $c=0$. Applying the first
+assertion to $-u$ gives
+\[
+    D_i\max\{-u,0\}=-\chi_{\{u<0\}}D_i u.
+\]
+Since $u=\max\{u,0\}-\max\{-u,0\}$, it follows that
+\[
+    D_i u=\chi_{\{u>0\}}D_i u+\chi_{\{u<0\}}D_i u
+    \qquad\text{a.e.}
+\]
+Hence $\chi_{\{u=0\}}D_i u=0$ a.e.
+
+For general $c\in\mathbb{R}$, choose open rectangles
+$Q_j\Subset\Omega$ with $\Omega=\bigcup_{j=1}^\infty Q_j$.
+Since $m(Q_j)<\infty$, we have $u-c\in W^{1,p}(Q_j)$.
+Applying the case $c=0$ to $u-c$ on each $Q_j$ gives
+\[
+    D_i u=D_i(u-c)=0
+    \qquad\text{a.e. on }Q_j\cap\{u=c\}.
+\]
+Taking the countable union gives $D_i u=0$ a.e. on $\{u=c\}$.
+\end{proof}
+
+% Source pp. 1--3
+\section{Functions of Bounded Variation in Higher Dimensions}
+
+\begin{definition}[Total variation]
+Let $\Omega\subseteq\mathbb{R}^n$ be open and $u\in L^1(\Omega)$. Define
+\[
+ \operatorname{TV}(u):=\sup\left\{\int_\Omega u\,\operatorname{div}\Phi\,dm:
+ \Phi\in\mathcal{C}_c^1(\Omega;\mathbb{R}^n),\
+ \|\Phi\|_\infty\leq1\right\}.
+\]
+Here $\Phi=(\Phi_1,\ldots,\Phi_n)$ is a continuously differentiable
+vector field with compact support in $\Omega$, and
+\[
+ \operatorname{div}\Phi:=\sum_{i=1}^n\partial_i\Phi_i,\qquad
+ \|\Phi\|_\infty:=\sup_{x\in\Omega}
+ \left(\sum_{i=1}^n|\Phi_i(x)|^2\right)^{1/2}.
+\]
+\end{definition}
+
+\begin{definition}[Functions of bounded variation]
+A function $u\in L^1(\Omega)$ is of \emph{bounded variation}, written
+$u\in BV(\Omega)$, if $\operatorname{TV}(u)<\infty$.
+\end{definition}
+
+\begin{remark}
+Since $-\Phi$ is admissible whenever $\Phi$ is, equivalently
+\[
+ \operatorname{TV}(u)=\sup\left\{\left|\int_\Omega u\,\operatorname{div}\Phi\,dm\right|:
+ \Phi\in\mathcal{C}_c^1(\Omega;\mathbb{R}^n),\
+ \|\Phi\|_\infty\leq1\right\}.
+\]
+\end{remark}
+
+\begin{proposition}[Total variation estimate for Sobolev functions]
+If $u\in W^{1,1}(\Omega)$, then
+$\operatorname{TV}(u)\leq\int_\Omega|\nabla u|\,dm=\|\nabla u\|_{L^1(\Omega)}$.
+\end{proposition}
+\begin{proof}
+For every admissible $\Phi$, integration by parts and Cauchy--Schwarz give
+\begin{align*}
+ \left|\int_\Omega u\,\operatorname{div}\Phi\,dm\right|
+ &=\left|\sum_{i=1}^n\int_\Omega u\,\partial_i\Phi_i\,dm\right|
+ =\left|-\sum_{i=1}^n\int_\Omega D_i u\,\Phi_i\,dm\right|\\
+ &=\left|\int_\Omega\nabla u\cdot\Phi\,dm\right|
+ \leq\int_\Omega|\nabla u||\Phi|\,dm
+ \leq\int_\Omega|\nabla u|\,dm.
+\end{align*}
+Take the supremum over $\Phi$.
+\end{proof}
+
+\begin{corollary}
+$W^{1,1}(\Omega)\subseteq BV(\Omega)\subseteq L^1(\Omega)$.
+\end{corollary}
+
+\begin{proposition}[Total variation of smooth functions]
+If $u\in\mathcal{C}^\infty(\Omega)\cap W^{1,1}(\Omega)$, then
+$\operatorname{TV}(u)=\int_\Omega|\nabla u|\,dm$.
+\end{proposition}
+\begin{proof}
+It remains to prove the lower bound. Let $K_j\uparrow\Omega$ be a compact
+exhaustion. Choose $\eta_j\in\mathcal{C}_c^\infty(\Omega)$ with
+$0\leq\eta_j\leq1$ and $\eta_j=1$ on $K_j$. Then $\eta_j(x)\to1$ on $\Omega$.
+The test field
+\[
+ \Phi_j:=-\eta_j\frac{\nabla u}{\sqrt{|\nabla u|^2+1/j}}
+\]
+belongs to $\mathcal{C}_c^1(\Omega;\mathbb{R}^n)$, and
+\[
+ |\Phi_j|=\eta_j\frac{|\nabla u|}{\sqrt{|\nabla u|^2+1/j}}\le1 .
+\]
+Thus $\Phi_j$ is admissible. Integration by parts gives
+\[
+ \operatorname{TV}(u)\geq\int_\Omega u\,\operatorname{div}\Phi_j\,dm
+ =-\int_\Omega\nabla u\cdot\Phi_j\,dm
+ =\int_\Omega\eta_j\frac{|\nabla u|^2}{\sqrt{|\nabla u|^2+1/j}}\,dm
+ \longrightarrow\int_\Omega|\nabla u|\,dm
+\]
+by dominated convergence, with dominating function $|\nabla u|$.
+\end{proof}
+
+% Source pp. 3--7
+\section{Smooth Approximation}
+
+\begin{definition}[Local mollification]
+Let $u\in W^{1,p}_{\mathrm{loc}}(\Omega)$, let $V\Subset\Omega$ be open,
+and let $\rho_\varepsilon$ be the standard mollifier. For
+$0<\varepsilon<\operatorname{dist}(\overline V,\Omega^c)$, define on $V$
+\[
+ u_\varepsilon(x):=(\rho_\varepsilon*u)(x)
+ =\int_\Omega\rho_\varepsilon(x-y)u(y)\,dy.
+\]
+\end{definition}
+
+\begin{remark}
+For fixed $x\in V$, the support of $\rho_\varepsilon(x-\cdot)$ lies in
+$\overline{B_\varepsilon(x)}\subset\Omega$. Hence
+$y\mapsto\rho_\varepsilon(x-y)$ belongs to $\mathcal{C}_c^\infty(\Omega)$.
+\end{remark}
+
+\begin{proposition}[Commutation of mollification and weak differentiation]
+Under these assumptions $u_\varepsilon\in\mathcal{C}^\infty(V)$ and, for $1\leq i\leq n$,
+\[
+ \partial_i(\rho_\varepsilon*u)=(\partial_i\rho_\varepsilon)*u
+ =\rho_\varepsilon*(D_i u)=(D_i u)_\varepsilon\quad\text{on }V.
+\]
+\end{proposition}
+\begin{proof}
+Smoothness follows from mollification. For fixed $x\in V$,
+\begin{align*}
+ \partial_i u_\varepsilon(x)
+ &=\int_\Omega\partial_{x_i}[\rho_\varepsilon(x-y)]u(y)\,dy
+ =-\int_\Omega\partial_{y_i}[\rho_\varepsilon(x-y)]u(y)\,dy\\
+ &=\int_\Omega\rho_\varepsilon(x-y)D_i u(y)\,dy=(D_i u)_\varepsilon(x).
+ \qedhere
+\end{align*}
+\end{proof}
+
+\begin{theorem}[Local approximation by mollification in Sobolev spaces]
+Let $u\in W^{1,p}_{\mathrm{loc}}(\Omega)$, $1\leq p<\infty$. For every
+open $V\Subset\Omega$, $u_\varepsilon\to u$ in $W^{1,p}(V)$ as
+$\varepsilon\to0^+$. Equivalently, the convergence holds in
+$W^{1,p}_{\mathrm{loc}}(\Omega)$.
+\end{theorem}
+\begin{proof}
+Choose $V\Subset U\Subset\Omega$. The functions $u,D_1u,\ldots,D_nu$
+belong to $L^p(U)$. Extend each one by zero from $U$ to $\mathbb{R}^n$:
+\[
+ \widetilde u(x)=\begin{cases}u(x),&x\in U,\\0,&x\notin U,\end{cases}
+ \qquad
+ \widetilde g_i(x)=\begin{cases}D_i u(x),&x\in U,\\0,&x\notin U.\end{cases}
+\]
+All these extensions belong to $L^p(\mathbb{R}^n)$. For
+$0<\varepsilon<\operatorname{dist}(\overline V,U^c)$, on $V$ we have
+$u_\varepsilon=\rho_\varepsilon*\widetilde u$ and
+$(D_i u)_\varepsilon=\rho_\varepsilon*\widetilde g_i$. Convergence of
+mollifications in $L^p$ therefore gives
+\[
+ \|u_\varepsilon-u\|_{W^{1,p}(V)}^p
+ =\|u_\varepsilon-u\|_{L^p(V)}^p+
+ \sum_{i=1}^n\|\partial_i u_\varepsilon-D_i u\|_{L^p(V)}^p\longrightarrow0.
+ \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+Why extend $u$ and its derivatives separately? Zero extension can
+introduce a jump across $\partial U$. For example, take $\Omega=(-1,2)$,
+$U=(0,1)$, $V=(1/4,3/4)$ and $u\equiv1$ in $\Omega$.
+Then $Du=0$ and $\widetilde{Du}=0$ on $\mathbb{R}$, whereas
+$\widetilde u=\chi_{(0,1)}$. By the jump formula,
+$D\widetilde u=\delta_0-\delta_1\neq\widetilde{Du}$.
+\end{remark}
+
+\begin{theorem}[Density theorem]
+For $1\leq p<\infty$, $\mathcal{C}_c^\infty(\mathbb{R}^n)$ is dense in
+$W^{1,p}(\mathbb{R}^n)$.
+\end{theorem}
+\begin{proof}
+Let $u\in W^{1,p}(\mathbb{R}^n)$. Choose $\eta\in\mathcal{C}_c^\infty(B_2(0))$
+with $0\leq\eta\leq1$ and $\eta=1$ on $B_1(0)$. Set $\eta_k(x)=\eta(x/k)$.
+Then $\eta_k=1$ on $|x|\leq k$, $\eta_k=0$ on $|x|\geq2k$, and
+$\eta_k(x)\to1$ for every $x$. Also
+\[
+ \partial_i\eta_k(x)=k^{-1}(\partial_i\eta)(x/k),\qquad
+ \|\partial_i\eta_k\|_\infty=k^{-1}\|\partial_i\eta\|_\infty\to0.
+\]
+By the product rule $D_i(\eta_k u)=\eta_kD_i u+u\partial_i\eta_k$.
+Dominated convergence gives $\eta_k u\to u$ and $\eta_kD_i u\to D_i u$
+in $L^p$, while $\|u\partial_i\eta_k\|_p\leq\|u\|_p\|\partial_i\eta_k\|_\infty\to0$.
+Thus $w_k:=\eta_k u\to u$ in $W^{1,p}(\mathbb{R}^n)$, and $w_k$ has compact
+support. Choose $0<\varepsilon_k<1$ so that
+$\|\rho_{\varepsilon_k}*w_k-w_k\|_{W^{1,p}}<1/k$.
+Then $u_k:=\rho_{\varepsilon_k}*w_k$ is smooth with compact support contained in
+$\operatorname{supp}\rho_{\varepsilon_k}+\operatorname{supp}w_k$.
+The triangle inequality gives $u_k\to u$ in $W^{1,p}$.
+\end{proof}
+
+\begin{theorem}[Meyers--Serrin]
+Let $\Omega\subseteq\mathbb{R}^n$ be open and $1\leq p<\infty$.
+Then $\mathcal{C}^\infty(\Omega)\cap W^{1,p}(\Omega)$ is dense in $W^{1,p}(\Omega)$.
+\end{theorem}
+\begin{proof}
+\textbf{Step 1. A locally finite decomposition.}
+Set $K_0=\varnothing$ and, for $j\geq1$, let
+\[
+ K_j=\{x\in\Omega:|x|\leq j,\ \operatorname{dist}(x,\Omega^c)\geq1/j\}.
+\]
+Then $K_j\subseteq\operatorname{int}K_{j+1}$ and $\bigcup_j K_j=\Omega$.
+Choose $\eta_j\in\mathcal{C}_c^\infty(\Omega)$ between $0$ and $1$, equal
+to $1$ near $K_j$. Set $\theta_j=\eta_j\prod_{i<j}(1-\eta_i)$. Since
+\[
+ \sum_{j=1}^N\theta_j=1-\prod_{i=1}^N(1-\eta_i),
+\]
+the finite sum is $1$ near $K_N$, and every $\theta_j$ with $j>N$
+vanishes there. Thus $\sum_{j=1}^\infty\theta_j=1$ locally finitely on $\Omega$.
+
+\textbf{Step 2. Approximation of each summand.}
+For $u\in W^{1,p}(\Omega)$ set $w_j=\theta_j u$, extended by zero.
+For $\varphi\in\mathcal{C}_c^\infty(\mathbb{R}^n)$ we have
+$\theta_j\varphi\in\mathcal{C}_c^\infty(\Omega)$ and
+\begin{align*}
+ \int_{\mathbb{R}^n}w_j\partial_i\varphi\,dm
+ &=\int_\Omega u\,\partial_i(\theta_j\varphi)\,dm
+   -\int_\Omega u(\partial_i\theta_j)\varphi\,dm\\
+ &=-\int_\Omega(\theta_jD_i u+u\partial_i\theta_j)\varphi\,dm.
+\end{align*}
+Thus $D_i w_j$ is the zero extension of $\theta_jD_i u+u\partial_i\theta_j$,
+and $w_j\in W^{1,p}(\mathbb{R}^n)$. Given $\varepsilon>0$, choose $r_j>0$
+so small that $v_j:=\rho_{r_j}*w_j$ has compact support in $\Omega$,
+vanishes near $K_{j-1}$, and satisfies
+$\|v_j-w_j\|_{W^{1,p}(\mathbb{R}^n)}<2^{-j}\varepsilon$.
+
+\textbf{Step 3. Summation.}
+Define $v=\sum_{j=1}^\infty v_j$. On $\operatorname{int}K_N$ all $v_j$
+with $j>N$ vanish, so the sum is locally finite and $v\in\mathcal{C}^\infty(\Omega)$.
+Since
+\[
+ \sum_{j=1}^\infty\|v_j-w_j\|_{W^{1,p}(\Omega)}
+ <\sum_{j=1}^\infty 2^{-j}\varepsilon=\varepsilon ,
+\]
+completeness gives $\sum_j(v_j-w_j)=g$ in $W^{1,p}(\Omega)$ with
+$\|g\|_{W^{1,p}(\Omega)}\le\sum_j\|v_j-w_j\|_{W^{1,p}(\Omega)}<\varepsilon$.
+On $\operatorname{int}K_N$ we have $v=\sum_{j=1}^Nv_j$ and
+$u=\sum_{j=1}^Nw_j$ a.e. Thus for $m\geq N$,
+\[
+ \sum_{j=1}^m(v_j-w_j)=v-u\quad\text{on }\operatorname{int}K_N.
+\]
+Passing to the limit and exhausting $\Omega$ gives $g=v-u$ a.e.
+Hence $v\in W^{1,p}(\Omega)$ and $\|v-u\|_{W^{1,p}(\Omega)}<\varepsilon$.
+\end{proof}
+
+% Source pp. 7--11
+\section{Translations and Difference Quotients}
+
+\begin{definition}[Difference quotients]
+Let $e_i$ be the $i$th standard coordinate vector of $\mathbb{R}^n$ and
+$u:\Omega\to\mathbb{R}$. For $h\neq0$, define
+\[
+ \delta_h^i u(x):=\frac{u(x+he_i)-u(x)}h
+ \qquad(x,x+he_i\in\Omega).
+\]
+\end{definition}
+
+\begin{remark}
+For $u\in\mathcal{C}^1(\Omega)$, $\partial_i u(x)=\lim_{h\to0}\delta_h^i u(x)$.
+In Sobolev spaces we seek convergence to $D_i u$ in norm.
+\end{remark}
+
+\begin{proposition}[Translation estimate and convergence of difference quotients]
+Let $1\leq p<\infty$ and $u\in W^{1,p}(\mathbb{R}^n)$. Then
+\[
+ \|u(\cdot+y)-u\|_p\leq |y|\|\nabla u\|_p\quad(y\in\mathbb{R}^n),
+ \qquad \delta_h^i u\to D_i u\text{ in }L^p\quad(h\to0).
+\]
+\end{proposition}
+\begin{proof}
+First take $v\in\mathcal{C}_c^\infty(\mathbb{R}^n)$. For fixed $x,y$ set
+$f(t)=v(x+ty)$ on $[0,1]$. The chain rule and the fundamental theorem of calculus give
+\[
+ v(x+y)-v(x)=\int_0^1\nabla v(x+ty)\cdot y\,dt.
+\]
+Jensen's inequality followed by Cauchy--Schwarz gives
+$|v(x+y)-v(x)|^p\leq |y|^p\int_0^1|\nabla v(x+ty)|^p\,dt$. By Tonelli,
+\[
+ \|v(\cdot+y)-v\|_p^p\leq |y|^p\int_0^1\int_{\mathbb{R}^n}
+ |\nabla v(x+ty)|^p\,dx\,dt=|y|^p\|\nabla v\|_p^p .
+\]
+By density and translation invariance of the norm, the estimate holds for $u$.
+
+With $y=he_i$, the same integral formula gives
+\[
+ \delta_h^i v(x)=\int_0^1\partial_i v(x+the_i)\,dt,\qquad
+ \|\delta_h^i v\|_p\leq\|\partial_i v\|_p.
+\]
+Choose $v_k\in\mathcal{C}_c^\infty(\mathbb{R}^n)$ tending to $u$ in $W^{1,p}$.
+Then $v_k\to u$ and $\nabla v_k\to\nabla u$ in $L^p$, and for fixed $y$,
+$\|v_k(\cdot+y)-u(\cdot+y)\|_p=\|v_k-u\|_p\to0$. Thus, for each $h\neq0$,
+$\|\delta_h^i u\|_p\leq\|D_i u\|_p$.
+
+For a smooth compactly supported $v$,
+\[
+ |\delta_h^i v(x)-\partial_i v(x)|
+ \leq\sup_{0\leq t\leq1}|\partial_i v(x+the_i)-\partial_i v(x)|.
+\]
+Uniform continuity gives convergence to zero uniformly in $x$.
+If $\operatorname{supp}v\subset B_R$ and $|h|\leq1$, the difference
+is supported in $\overline B_{R+1}$. Thus its $L^p$ norm is bounded by
+$m(B_{R+1})^{1/p}\|\delta_h^i v-\partial_i v\|_\infty\to0$. Finally,
+\[
+ \|\delta_h^i u-D_i u\|_p\leq\|\delta_h^i(u-v)\|_p+
+ \|\delta_h^i v-\partial_i v\|_p+\|D_i(v-u)\|_p .
+\]
+Choose $v$ close to $u$ in $W^{1,p}$ and then let $h\to0$.
+\end{proof}
+
+\begin{corollary}
+For open $V\Subset U\subseteq\Omega$, $u\in W^{1,p}(U)$ and
+$0<|h|<\operatorname{dist}(\overline V,U^c)$,
+$\|\delta_h^i u\|_{L^p(V)}\leq\|D_i u\|_{L^p(U)}$.
+\end{corollary}
+
+\begin{lemma}[Integration by parts for difference quotients]
+Let $u\in L^1_{\mathrm{loc}}(\Omega)$, let $V\Subset\Omega$ be open, and let
+$\varphi\in\mathcal{C}_c^\infty(V)$. For all sufficiently small $|h|>0$,
+\[
+ \int_V(\delta_h^i u)\varphi\,dm=-\int_Vu\,\delta_{-h}^i\varphi\,dm .
+\]
+\end{lemma}
+\begin{proof}
+Extend $\varphi$ by zero. For small $|h|$, the translated support remains
+in $V$. Changing variables $y=x+he_i$ gives
+\begin{align*}
+ \int_V(\delta_h^i u)\varphi\,dm
+ &=\frac1h\int_{V+he_i}u(y)\varphi(y-he_i)\,dy
+   -\frac1h\int_Vu(x)\varphi(x)\,dx\\
+ &=\int_V u(x)\frac{\varphi(x-he_i)-\varphi(x)}h\,dx
+ =-\int_Vu\,\delta_{-h}^i\varphi\,dm. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{remark}
+Compare the two integration-by-parts formulas:
+\[
+ \int_V(D_i u)\varphi\,dm=-\int_Vu\,\partial_i\varphi\,dm,\qquad
+ \int_V(\delta_h^i u)\varphi\,dm=-\int_Vu\,\delta_{-h}^i\varphi\,dm.
+\]
+\end{remark}
+
+\begin{theorem}[Difference quotient criterion]
+Let $1<p<\infty$ and $u\in L^p_{\mathrm{loc}}(\Omega)$. Suppose that for
+every open $V\Subset\Omega$ there exist $M_V<\infty$ and $h_V>0$ such that
+$\|\delta_h^i u\|_{L^p(V)}\leq M_V$ for $0<|h|<h_V$. Then
+$D_i u\in L^p_{\mathrm{loc}}(\Omega)$ and $\|D_i u\|_{L^p(V)}\leq M_V$.
+\end{theorem}
+\begin{proof}
+Fix $V$ and choose $h_j\to0$ with $0<|h_j|<h_V$ sufficiently small.
+By weak sequential compactness in $L^p(V)$, a subsequence satisfies
+$\delta_{h_{j_k}}^i u\rightharpoonup g$ in $L^p(V)$.
+Let $\varphi\in\mathcal{C}_c^\infty(V)$ and $1/p+1/q=1$.
+The left side of the integration-by-parts formula tends to $\int_Vg\varphi\,dm$.
+On the right, $\delta_{-h_{j_k}}^i\varphi\to\partial_i\varphi$ uniformly
+with supports in a common compact subset of $V$, hence also in $L^q(V)$.
+H\"older's inequality gives
+\[
+ \left|\int_Vu\bigl(\delta_{-h_{j_k}}^i\varphi-\partial_i\varphi\bigr)\,dm\right|
+ \leq\|u\|_{L^p(V)}
+ \|\delta_{-h_{j_k}}^i\varphi-\partial_i\varphi\|_{L^q(V)}\to0.
+\]
+Thus $\int_Vg\varphi\,dm=-\int_Vu\,\partial_i\varphi\,dm$, so $g=D_i u$ on
+$V$. Uniqueness on overlaps gives the local derivative throughout $\Omega$.
+By weak lower semicontinuity,
+$\|D_i u\|_{L^p(V)}\leq\liminf_k\|\delta_{h_{j_k}}^i u\|_{L^p(V)}\leq M_V$.
+\end{proof}
+
+% Source pp. 11--15
+\section{Traces and Boundary Values}
+\subsection{Traces}
+
+Let $Q=(0,1)^n$, $Q'=(0,1)^{n-1}$ and $1\leq p<\infty$. Write
+$x=(x',t)\in Q'\times(0,1)$, with $x'=(x^1,\ldots,x^{n-1})$, $t=x^n$.
+The bottom and top faces are $\Gamma_0=Q'\times\{0\}$ and $\Gamma_1=Q'\times\{1\}$.
+
+\paragraph{Motivation.} Boundary values of Sobolev functions. If $u,v\in W^{1,p}(Q)$ and $u=v$ a.e., then
+$D_i u=D_i v$ a.e. for all $i$. Changing values on a null set preserves
+the Sobolev element. Yet $m_n(\partial Q)=0$, and $u$ is defined only on $Q$.
+In what sense can we prescribe its boundary values?
+
+\begin{definition}[Trace operators]
+Let $u\in W^{1,p}(Q)$. Since $m_n(Q)<\infty$, $u\in W^{1,1}(Q)$.
+By absolute continuity on almost all lines, for a.e. $x'\in Q'$ there is a unique
+$U(x',\cdot)\in AC([0,1])$ such that
+\[
+ U(x',t)=u(x',t),\qquad \partial_t U(x',t)=D_nu(x',t)
+ \quad\text{for a.e. }t\in(0,1).
+\]
+Define the bottom and top traces by $T_0u(x'):=U(x',0)$ and
+$T_1u(x'):=U(x',1)$ for a.e. $x'\in Q'$.
+\end{definition}
+
+\begin{proposition}[Integral representation of the trace]
+For $u\in W^{1,p}(Q)$ and a.e. $x'\in Q'$,
+\[
+ T_0u(x')=\int_0^1u(x',t)\,dt-\int_0^1(1-s)D_nu(x',s)\,ds.
+\]
+\end{proposition}
+\begin{proof}
+For an absolutely continuous slice, the fundamental theorem gives
+$U(x',t)-U(x',0)=\int_0^t D_nu(x',s)\,ds$. Integrate in $t$ from $0$
+to $1$. The first integral of $U$ equals that of $u$, and Fubini gives
+\[
+ \int_0^1\int_0^tD_nu(x',s)\,ds\,dt
+ =\int_0^1\int_s^1D_nu(x',s)\,dt\,ds
+ =\int_0^1(1-s)D_nu(x',s)\,ds. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Well-definedness of the trace]
+If $u,v\in W^{1,p}(Q)$ and $u=v$ a.e. on $Q$, then $T_0u=T_0v$ a.e.
+on $Q'$. Moreover, $T_0u$ is measurable.
+\end{corollary}
+\begin{proof}
+The two integrals in the representation are measurable in $x'$ by Fubini.
+Since $u=v$ and $D_nu=D_nv$ a.e., for a.e.\ $x'$,
+\begin{align*}
+ T_0u(x')
+ &=\int_0^1u(x',t)\,dt-\int_0^1(1-s)D_nu(x',s)\,ds\\
+ &=\int_0^1v(x',t)\,dt-\int_0^1(1-s)D_nv(x',s)\,ds=T_0v(x').
+\end{align*}
+\end{proof}
+
+\begin{theorem}[Trace inequality on a cube]
+$T_0:W^{1,p}(Q)\to L^p(Q')$ is a bounded linear operator satisfying
+\[
+ \|T_0u\|_{L^p(Q')}\leq\|u\|_{L^p(Q)}+\|D_nu\|_{L^p(Q)}
+ \leq C_p\|u\|_{W^{1,p}(Q)} .
+\]
+\end{theorem}
+\begin{proof}
+By the integral representation, for a.e.\ $x'\in Q'$,
+\begin{align*}
+ T_0(\alpha u+\beta v)(x')
+ &=\int_0^1(\alpha u+\beta v)(x',t)\,dt
+   -\int_0^1(1-s)D_n(\alpha u+\beta v)(x',s)\,ds\\
+ &=\alpha T_0u(x')+\beta T_0v(x').
+\end{align*}
+Since $0\leq1-s\leq1$, H\"older's inequality on the unit interval gives
+\[
+ |T_0u(x')|\leq\int_0^1|u(x',t)|\,dt+\int_0^1|D_nu(x',s)|\,ds
+ \leq\|u(x',\cdot)\|_{L^p(0,1)}+\|D_nu(x',\cdot)\|_{L^p(0,1)}.
+\]
+Taking the $L^p(Q')$ norm and applying Minkowski's inequality and Fubini gives
+\begin{align*}
+ \|T_0u\|_{L^p(Q')}
+ &\leq\left(\int_{Q'}\int_0^1|u(x',t)|^p\,dt\,dx'\right)^{1/p}
+   +\left(\int_{Q'}\int_0^1|D_nu(x',t)|^p\,dt\,dx'\right)^{1/p}\\
+ &=\|u\|_{L^p(Q)}+\|D_nu\|_{L^p(Q)} .
+\end{align*}
+Finally $a+b\leq2^{1-1/p}(a^p+b^p)^{1/p}$ gives the second bound with
+$C_p=2^{1-1/p}$.
+\end{proof}
+
+\begin{corollary}[Continuity of the trace operator]
+If $u_k\to u$ in $W^{1,p}(Q)$, then $T_0u_k\to T_0u$ in $L^p(Q')$.
+\end{corollary}
+
+\begin{remark}
+For $u\in\mathcal{C}^1(\overline Q)$ each slice is its own absolutely
+continuous representative, so $T_0u=u|_{\Gamma_0}$. For $1\leq i\leq n$
+and $a\in\{0,1\}$ set
+\[
+ \Gamma_{i,a}=\{x\in\overline Q:x^i=a,\ 0<x^j<1\ (j\neq i)\}.
+\]
+Changing coordinates defines $T_{i,a}:W^{1,p}(Q)\to L^p(\Gamma_{i,a})$.
+\end{remark}
+
+\begin{proposition}[Convergence to the trace]
+For the absolutely continuous slice representative $U$ in the $x^n$-direction,
+$U(\cdot,t)\to T_0u$ in $L^p(Q')$ as $t\to0^+$.
+\end{proposition}
+\begin{proof}
+Off a null set $N\subseteq Q'$, set
+$U(x',t)=T_0u(x')+\int_0^tD_nu(x',s)\,ds$, and set $U=0$ for $x'\in N$.
+For $0\leq a<b\leq1$, H\"older's inequality and Fubini give
+\[
+ \|U(\cdot,b)-U(\cdot,a)\|_{L^p(Q')}^p
+ \leq (b-a)^{p-1}\int_{Q'\times(a,b)}|D_nu|^p\,dm .
+\]
+Take $a=0,b=t$. If $p=1$, use absolute continuity of the integral.
+If $p>1$, the factor $t^{p-1}$ tends to zero.
+\end{proof}
+
+% Source pp. 15--20
+\subsection{Three Descriptions of Zero Boundary Values}
+
+\begin{definition}[Sobolev spaces with zero boundary values]
+For open $\Omega\subseteq\mathbb{R}^n$, $1\leq p<\infty$, set
+\[
+ W^{1,p}_0(\Omega):=\overline{\mathcal{C}_c^\infty(\Omega)}^{\,W^{1,p}(\Omega)}.
+\]
+Equivalently, $u\in W^{1,p}_0(\Omega)$ if and only if $u\in W^{1,p}(\Omega)$
+and some $\varphi_j\in\mathcal{C}_c^\infty(\Omega)$ satisfy
+$\|\varphi_j-u\|_{W^{1,p}(\Omega)}\to0$. Write $H_0^1(\Omega)=W_0^{1,2}(\Omega)$.
+\end{definition}
+
+\begin{remark}
+As a closed linear subspace of $W^{1,p}(\Omega)$, $W_0^{1,p}(\Omega)$ is
+Banach. In particular $H_0^1(\Omega)$ is Hilbert. Recall that Meyers--Serrin gives
+\[
+ \overline{\mathcal{C}^\infty(\Omega)\cap W^{1,p}(\Omega)}^{\,W^{1,p}(\Omega)}
+ =W^{1,p}(\Omega),\qquad
+ \overline{\mathcal{C}_c^\infty(\Omega)}^{\,W^{1,p}(\Omega)}
+ =W_0^{1,p}(\Omega)\subseteq W^{1,p}(\Omega).
+\]
+\end{remark}
+
+\begin{definition}[Zero extension]
+For measurable $u:\Omega\to\mathbb{R}$ define
+\[
+ E_0u(x):=\begin{cases}
+ u(x),&x\in\Omega,\\
+ 0,&x\in\mathbb{R}^n\setminus\Omega .
+ \end{cases}
+\]
+\end{definition}
+
+\begin{remark}
+$\|E_0u\|_{L^p(\mathbb{R}^n)}=\|u\|_{L^p(\Omega)}$, so $E_0$ is a linear
+isometry in $L^p$. For general $u\in W^{1,p}(\Omega)$ its zero extension
+may have a jump at the boundary.
+\end{remark}
+
+\begin{proposition}[Zero extension of Sobolev functions]
+For $u\in W_0^{1,p}(\Omega)$, $E_0u\in W^{1,p}(\mathbb{R}^n)$ and
+$D_i(E_0u)=E_0(D_i u)$ for every $i$. In particular,
+$\|E_0u\|_{W^{1,p}(\mathbb{R}^n)}=\|u\|_{W^{1,p}(\Omega)}$.
+\end{proposition}
+\begin{proof}
+Take $\varphi_j\in\mathcal{C}_c^\infty(\Omega)$ tending to $u$ in $W^{1,p}$.
+Since $\varphi_j$ vanishes near $\partial\Omega$,
+$E_0\varphi_j\in\mathcal{C}_c^\infty(\mathbb{R}^n)$ and
+$D_i(E_0\varphi_j)=E_0(D_i\varphi_j)$. The isometry in $L^p$ gives
+$E_0\varphi_j\to E_0u$ and $E_0(D_i\varphi_j)\to E_0(D_i u)$ in $L^p(\mathbb{R}^n)$.
+For $\psi\in\mathcal{C}_c^\infty(\mathbb{R}^n)$, integration by parts gives
+\[
+ \int_{\mathbb{R}^n}(E_0u)\partial_i\psi\,dm
+ =\lim_j\int_{\mathbb{R}^n}(E_0\varphi_j)\partial_i\psi\,dm
+ =-\lim_j\int_{\mathbb{R}^n}E_0(D_i\varphi_j)\psi\,dm
+ =-\int_{\mathbb{R}^n}E_0(D_i u)\psi\,dm.
+\]
+Thus $D_i(E_0u)=E_0(D_i u)$, and
+$\|E_0u\|_{W^{1,p}(\mathbb{R}^n)}^p=\|u\|_{L^p(\Omega)}^p+
+\sum_i\|D_i u\|_{L^p(\Omega)}^p=\|u\|_{W^{1,p}(\Omega)}^p$.
+\end{proof}
+
+\begin{theorem}[Characterizations of zero boundary values]
+For $Q=(0,1)^n$, $1\leq p<\infty$, and $u\in W^{1,p}(Q)$, the following
+are equivalent:
+\begin{enumerate}
+ \item $u\in W_0^{1,p}(Q)$.
+ \item The trace of $u$ is zero on each face.
+ \item $E_0u\in W^{1,p}(\mathbb{R}^n)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$(1)\Rightarrow(2)$. Take $\varphi_j\in\mathcal{C}_c^\infty(Q)$ tending
+to $u$ in $W^{1,p}(Q)$. Every face trace of $\varphi_j$ vanishes, so
+$\|T_{i,a}u\|_{L^p(\Gamma_{i,a})}\leq C_p\|u-\varphi_j\|_{W^{1,p}(Q)}\to0$.
+
+$(2)\Rightarrow(3)$. Consider the $x^n$-direction. For a.e. $x'\in Q'$,
+$f(t):=U(x',t)$ is absolutely continuous on $[0,1]$, $f(0)=f(1)=0$,
+and $f'=g:=D_nu(x',\cdot)$ a.e. Let $\widetilde f,\widetilde g$ denote
+their zero extensions. Then $f(t)=\int_0^t g(s)\,ds$ and $\int_0^1g=0$, so
+\[
+ \int_{-\infty}^t\widetilde g(s)\,ds=
+ \begin{cases}0,&t\leq0,\\f(t),&0<t<1,\\0,&t\geq1\end{cases}
+ =\widetilde f(t).
+\]
+Thus $\widetilde f\in AC_{\mathrm{loc}}(\mathbb{R})$ with
+$\widetilde f'=\widetilde g$ a.e. Slices outside $Q'$ are zero.
+The converse of absolute continuity on almost all lines gives
+$D_n(E_0u)=E_0(D_nu)$. The other directions follow in the same way.
+These derivatives and $E_0u$ belong to $L^p(\mathbb{R}^n)$.
+
+$(3)\Rightarrow(1)$. Let $c=(1/2,\ldots,1/2)$, $w=E_0u$, and, for $0<s<1$,
+set $w_s(x)=w(c+(x-c)/s)$. Its essential support is contained in
+$c+s(\overline Q-c)=[(1-s)/2,(1+s)/2]^n\Subset Q$. For a test function
+$\varphi$, write $y=c+(x-c)/s$, $\psi(y)=\varphi(c+s(y-c))$.
+Then $dx=s^n\,dy$ and $\partial_i\psi(y)=s(\partial_i\varphi)(c+s(y-c))$, so
+\begin{align*}
+ \int_{\mathbb{R}^n}w_s\partial_i\varphi\,dx
+ &=s^{n-1}\int_{\mathbb{R}^n}w\,\partial_i\psi\,dy
+ =-s^{n-1}\int_{\mathbb{R}^n}D_iw\,\psi\,dy\\
+ &=-\int_{\mathbb{R}^n}s^{-1}(D_iw)_s\,\varphi\,dx .
+\end{align*}
+Hence $D_iw_s=s^{-1}(D_iw)_s$.
+
+\begin{lemma}
+If $f\in L^p(\mathbb{R}^n)$, $1\leq p<\infty$, and
+$f_s(x)=f(c+(x-c)/s)$, then $\|f_s\|_p=s^{n/p}\|f\|_p$ and $f_s\to f$ in $L^p$
+as $s\to1^-$.
+\end{lemma}
+\emph{Proof of the lemma.} A change of variables gives
+$\|f_s\|_p^p=s^n\|f\|_p^p$. For $g\in\mathcal{C}_c^\infty$, $g_s\to g$
+pointwise, and for $1/2<s<1$ all the supports lie in one compact set $K$.
+Dominated convergence with $|g_s-g|^p\leq2^p\|g\|_\infty^p\chi_K$ gives
+$\|g_s-g\|_p\to0$. For general $f$,
+\[
+ \|f_s-f\|_p\leq(s^{n/p}+1)\|f-g\|_p+\|g_s-g\|_p.
+\]
+Choose $g$ by density and let $s\to1^-$ to prove the lemma.
+
+Applying the lemma to $w,D_iw$ gives $w_s\to w$ in $L^p$ and
+\[
+ \|D_iw_s-D_iw\|_p\leq s^{-1}\|(D_iw)_s-D_iw\|_p+
+ |s^{-1}-1|\|D_iw\|_p\to0 .
+\]
+Given $\varepsilon>0$, choose $s$ with $\|w_s-w\|_{W^{1,p}(\mathbb{R}^n)}<\varepsilon/2$.
+Since $\operatorname{dist}(\operatorname{supp}w_s,Q^c)\geq(1-s)/2$,
+choose $0<r<(1-s)/2$ such that $\varphi=\rho_r*w_s\in\mathcal{C}_c^\infty(Q)$
+and $\|\varphi-w_s\|_{W^{1,p}(\mathbb{R}^n)}<\varepsilon/2$. Now
+\[
+ \|\varphi-u\|_{W^{1,p}(Q)}
+ \leq\|\varphi-w_s\|_{W^{1,p}(\mathbb{R}^n)}+
+      \|w_s-w\|_{W^{1,p}(\mathbb{R}^n)}<\varepsilon.
+\]
+Thus $u\in W_0^{1,p}(Q)$.
+\end{proof}
+
+% Source pp. 20--24
+\section{Poincar\'e Inequalities}
+\subsection{Poincar\'e Inequality for Zero Boundary Values}
+
+\begin{theorem}[Poincar\'e inequality for zero boundary values]
+Suppose that $\Omega\subseteq\{x\in\mathbb{R}^n:a<x^1<b\}$ is open and that
+$\ell:=b-a<\infty$. If $1\le p<\infty$ and $u\in W^{1,p}_0(\Omega)$, then
+\[
+  \|u\|_p\le\ell\|D_1u\|_p\le\ell\|\nabla u\|_p.
+\]
+\end{theorem}
+\begin{proof}
+Let $\varphi\in\mathcal{C}_c^\infty(\Omega)$ and extend it by zero. Fix
+$x'=(x^2,\ldots,x^n)$. By the fundamental theorem of calculus and
+H\"older's inequality, for $a<t<b$,
+\[
+ |\varphi(t,x')|^p
+ =\left|\int_a^t\partial_1\varphi(s,x')\,ds\right|^p
+ \le\ell^{p-1}\int_a^b|\partial_1\varphi(s,x')|^p\,ds .
+\]
+Integrating in $t$ gives
+\[
+ \int_a^b|\varphi(t,x')|^p\,dt
+ \le\ell^p\int_a^b|\partial_1\varphi(s,x')|^p\,ds .
+\]
+Hence, by Fubini's theorem,
+\[
+ \|\varphi\|_{L^p(\Omega)}^p
+ \le\ell^p\int_{\mathbb{R}^{n-1}}\int_a^b
+             |\partial_1\varphi(s,x')|^p\,ds\,dx'
+ =\ell^p\|\partial_1\varphi\|_{L^p(\Omega)}^p .
+\]
+By the definition of $W^{1,p}_0(\Omega)$, choose
+$\varphi_j\in\mathcal{C}_c^\infty(\Omega)$ with $\varphi_j\to u$ in $W^{1,p}(\Omega)$.
+In particular, $\varphi_j\to u$ and $\partial_1\varphi_j\to D_1u$ in
+$L^p(\Omega)$. Apply the estimate to $\varphi_j$ and let $j\to\infty$.
+The second inequality follows from $|D_1u|\le|\nabla u|$.
+\end{proof}
+
+\begin{corollary}[Equivalence of norms on $W^{1,p}_0$]
+Let $\Omega\subseteq\mathbb{R}^n$ be a bounded open set and $1\le p<\infty$.
+Then $N(u):=\|\nabla u\|_{L^p(\Omega)}$ is a norm on $W^{1,p}_0(\Omega)$
+equivalent to the usual Sobolev norm. That is, there exist $C_1,C_2>0$ such that
+\[
+ C_1\|u\|_{W^{1,p}(\Omega)}\le\|\nabla u\|_{L^p(\Omega)}
+ \le C_2\|u\|_{W^{1,p}(\Omega)}
+ \qquad\text{for all }u\in W^{1,p}_0(\Omega).
+\]
+In particular, $H^1_0(\Omega):=W^{1,2}_0(\Omega)$ is a Hilbert space with
+inner product
+\[
+ \langle u,v\rangle_{H^1_0(\Omega)}:=\int_\Omega\nabla u\cdot\nabla v\,dm .
+\]
+\end{corollary}
+\begin{proof}
+Clearly $N(u)\ge0$. If $N(u)=0$, the Poincar\'e inequality gives
+$\|u\|_p\le\ell\|\nabla u\|_p=0$, so $u=0$ a.e. For $\lambda\in\mathbb{R}$,
+\[
+ N(\lambda u)=\|\lambda\nabla u\|_p=|\lambda|N(u),\qquad
+ N(u+v)=\|\nabla u+\nabla v\|_p\le N(u)+N(v).
+\]
+For equivalence, recall that $\|u\|_{W^{1,p}(\Omega)}$ is equivalent to
+$\|u\|_p+\|\nabla u\|_p$. Thus
+\[
+ \|\nabla u\|_p\le\|u\|_p+\|\nabla u\|_p\le C_2\|u\|_{W^{1,p}(\Omega)}.
+\]
+Conversely, by the Poincar\'e inequality,
+\[
+ \|u\|_{W^{1,p}(\Omega)}
+ \le C(\|u\|_p+\|\nabla u\|_p)\le C(1+\ell)\|\nabla u\|_p .
+\]
+When $p=2$, the displayed inner product induces $N$, which is complete by
+equivalence with the Sobolev norm.
+\end{proof}
+
+\subsection{Poincar\'e Inequality with Mean Subtraction}
+
+\begin{definition}[Integral mean]
+Let $Q=\prod_{i=1}^n(a_i,a_i+\ell)$ and $u\in L^1(Q)$. The integral mean
+of $u$ over $Q$ is
+\[
+ u_Q:=\frac{1}{m(Q)}\int_Q u\,dm=\frac{1}{\ell^n}\int_Q u\,dm .
+\]
+In particular, $\int_Q(u-u_Q)\,dm=\int_Q u\,dm-m(Q)u_Q=0$.
+\end{definition}
+
+\begin{remark}
+For $u\in W^{1,p}_0(Q)$, we have $\|u\|_p\le\ell\|\nabla u\|_p$.
+For general $u\in W^{1,p}(Q)$ this can fail. Take $u\equiv c\ne0$.
+Then $\|\nabla u\|_p=0$ while $\|u\|_p=|c|m(Q)^{1/p}>0$.
+Subtracting $u_Q$ preserves the gradient, since $\nabla(u-u_Q)=\nabla u$.
+\end{remark}
+
+\begin{theorem}[Poincar\'e inequality with mean subtraction]
+Let $1\le p<\infty$, $Q=\prod_{i=1}^n(a_i,a_i+\ell)$, and $u\in W^{1,p}(Q)$.
+Then
+\[
+ \|u-u_Q\|_{L^p(Q)}\le n\ell\|\nabla u\|_{L^p(Q)} .
+\]
+\end{theorem}
+\begin{proof}
+For $i=1,\ldots,n$, define $A_i:L^p(Q)\to L^p(Q)$ by
+\[
+ (A_i u)(x):=\frac1\ell\int_{a_i}^{a_i+\ell}
+    u(x^1,\ldots,x^{i-1},s,x^{i+1},\ldots,x^n)\,ds .
+\]
+By Fubini's theorem, $A_1\cdots A_nu=u_Q$. Write $I_i=(a_i,a_i+\ell)$,
+$\widehat Q_i=\prod_{j\ne i}I_j$, and $\widehat x_i$ for $x$ with its
+$i$-th coordinate omitted. Write $u(\widehat x_i,t)$ when that coordinate
+is $t$.
+
+\emph{Claim 1.} $\|A_i u\|_p\le\|u\|_p$.
+Since $z\mapsto|z|^p$ is convex, Jensen's inequality gives
+\[
+ |A_i u(\widehat x_i,t)|^p
+ \le\frac1\ell\int_{I_i}|u(\widehat x_i,s)|^p\,ds .
+\]
+Integrating first in $t$ cancels the factor $1/\ell$. Integrating in
+$\widehat x_i$ then gives $\|A_i u\|_p^p\le\|u\|_p^p$.
+
+\emph{Claim 2.} $\|u-A_i u\|_p\le\ell\|D_i u\|_p$.
+Since $m(Q)<\infty$, $W^{1,p}(Q)\subseteq W^{1,1}(Q)$. By absolute
+continuity on almost all lines, for a.e.\ $\widehat x_i\in\widehat Q_i$
+the slice has an absolutely continuous representative $U$ on
+$[a_i,a_i+\ell]$, with $U'(t)=D_i u(\widehat x_i,t)$ a.e. Thus
+\[
+ |U(t)-U(s)|=\left|\int_s^t D_i u(\widehat x_i,r)\,dr\right|
+ \le\int_{I_i}|D_i u(\widehat x_i,r)|\,dr .
+\]
+Averaging this estimate in $s$ gives
+\[
+ |U(t)-A_i u(\widehat x_i,t)|
+ \le\frac1\ell\int_{I_i}|U(t)-U(s)|\,ds
+ \le\int_{I_i}|D_i u(\widehat x_i,r)|\,dr .
+\]
+By H\"older's inequality,
+\[
+ \int_{I_i}|U(t)-A_i u(\widehat x_i,t)|^p\,dt
+ \le\int_{I_i}\ell^{p-1}\int_{I_i}|D_i u(\widehat x_i,r)|^p\,dr\,dt
+ =\ell^p\int_{I_i}|D_i u(\widehat x_i,r)|^p\,dr .
+\]
+Since $U(t)=u(\widehat x_i,t)$ a.e., integrating over $\widehat Q_i$
+proves Claim 2.
+
+Finally, telescope:
+\[
+ u-u_Q=(u-A_1u)+A_1(u-A_2u)+\cdots+A_1\cdots A_{n-1}(u-A_nu).
+\]
+By the triangle inequality, Claim 1, and then Claim 2,
+\[
+ \|u-u_Q\|_p\le\sum_{i=1}^n\|u-A_i u\|_p
+ \le\ell\sum_{i=1}^n\|D_i u\|_p\le n\ell\|\nabla u\|_p .
+\]
+\end{proof}
+
+\begin{corollary}[Poincar\'e inequality for functions with zero mean]
+If $u\in W^{1,p}(Q)$ and $\int_Q u\,dm=0$, then
+$\|u\|_{L^p(Q)}\le n\ell\|\nabla u\|_{L^p(Q)}$.
+\end{corollary}
+
+% Source pp. 25--28
+\section{Sobolev Embeddings}
+
+\begin{definition}[Continuous embeddings]
+Let $X,Y$ be normed linear spaces with $X\subseteq Y$. We say that $X$
+is continuously embedded in $Y$, written $X\hookrightarrow Y$, if there
+exists $C>0$ such that $\|u\|_Y\le C\|u\|_X$ for every $u\in X$.
+\end{definition}
+
+\subsection[Subcritical Case]{Subcritical Case ($1\le p<n$)}
+
+\begin{proposition}[Scaling and necessary condition]
+Let $1\le p,r<\infty$. Suppose that there exists $C>0$ such that
+\[
+ \|u\|_{L^r(\mathbb{R}^n)}\le C\|\nabla u\|_{L^p(\mathbb{R}^n)}
+ \qquad\text{for all }u\in\mathcal{C}_c^\infty(\mathbb{R}^n).
+\]
+Then necessarily $p<n$ and $1/r=1/p-1/n$.
+\end{proposition}
+\begin{proof}
+Fix $0\ne u\in\mathcal{C}_c^\infty(\mathbb{R}^n)$. For $s>0$, let $u_s(x):=u(sx)$.
+By the chain rule, $\nabla u_s(x)=s\nabla u(sx)$. Changing variables gives
+\[
+ \|u_s\|_r^r=s^{-n}\|u\|_r^r,\qquad
+ \|\nabla u_s\|_p^p=s^{p-n}\|\nabla u\|_p^p.
+\]
+Applying the assumed inequality to $u_s$ gives
+$s^{-n/r}\|u\|_r\le Cs^{1-n/p}\|\nabla u\|_p$.
+Write $a:=1-n/p+n/r$. If $a>0$, letting $s\to0$ gives $\|u\|_r=0$.
+If $a<0$, letting $s\to\infty$ gives the same contradiction. Thus
+$a=0$, and $1/r>0$ gives $p<n$.
+\end{proof}
+
+\begin{definition}[Sobolev conjugate]
+For $1\le p<n$, the Sobolev conjugate is $p^*:=np/(n-p)$.
+Equivalently, $1/p^*=1/p-1/n$.
+\end{definition}
+
+\begin{remark}
+Scaling shows that $r=p^*$ is necessary. We now prove sufficiency.
+\end{remark}
+
+\begin{lemma}[Functional Loomis--Whitney inequality]
+Let $n\ge2$ and let $F_i\in L^1(\mathbb{R}^{n-1})$ be nonnegative for
+$i=1,\ldots,n$. With $\widehat x_i$ denoting $x$ with $x^i$ omitted,
+\[
+ \int_{\mathbb{R}^n}\prod_{i=1}^n F_i(\widehat x_i)^{1/(n-1)}\,dx
+ \le\prod_{i=1}^n
+     \left(\int_{\mathbb{R}^{n-1}}F_i\,dm_{n-1}\right)^{1/(n-1)}.
+\]
+\end{lemma}
+\begin{proof}
+We use induction on $n$. For $n=2$, Tonelli's theorem gives
+\[
+ \int_{\mathbb{R}^2} F_1(x^2)F_2(x^1)\,dx
+ =\left(\int_{\mathbb{R}}F_1(x^2)\,dx^2\right)
+  \left(\int_{\mathbb{R}}F_2(x^1)\,dx^1\right).
+\]
+Now suppose the inequality holds in dimension $n-1$, where $n\ge3$.
+Write $x'=(x^1,\ldots,x^{n-1})$ and, for $i<n$, define
+$G_i(\widehat{x'}_i):=\int_{\mathbb{R}}F_i(\widehat x_i)\,dx^n$.
+Apply H\"older's inequality first in $x^n$, then in $x'$:
+\begin{align*}
+ \int_{\mathbb{R}^n}\prod_{i=1}^n F_i(\widehat x_i)^{1/(n-1)}\,dx
+ &\le \int_{\mathbb{R}^{n-1}} F_n(x')^{1/(n-1)}
+                   \prod_{i<n}G_i(\widehat{x'}_i)^{1/(n-1)}\,dx'\\
+ &\le \left(\int_{\mathbb{R}^{n-1}}F_n\,dx'\right)^{1/(n-1)}
+       \left(\int_{\mathbb{R}^{n-1}}
+         \prod_{i<n}G_i(\widehat{x'}_i)^{1/(n-2)}\,dx'\right)^{(n-2)/(n-1)}\\
+ &\le \left(\int_{\mathbb{R}^{n-1}}F_n\,dx'\right)^{1/(n-1)}
+       \prod_{i<n}\left(\int_{\mathbb{R}^{n-2}}G_i\,dm_{n-2}\right)^{1/(n-1)} .
+\end{align*}
+The last step uses the induction hypothesis. Tonelli's theorem gives
+\[
+ \int_{\mathbb{R}^{n-2}}G_i\,dm_{n-2}
+ =\int_{\mathbb{R}^{n-1}}F_i\,dm_{n-1}. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Sobolev's inequality]
+Let $1\le p<n$ and $p^*=np/(n-p)$. There exists $C_{n,p}>0$ such that
+\begin{enumerate}
+ \item For every $u\in W^{1,p}(\mathbb{R}^n)$,
+ $\|u\|_{L^{p^*}(\mathbb{R}^n)}\le C_{n,p}\|\nabla u\|_{L^p(\mathbb{R}^n)}$.
+ \item For every open $\Omega\subseteq\mathbb{R}^n$ and $u\in W^{1,p}_0(\Omega)$,
+ $\|u\|_{L^{p^*}(\Omega)}\le C_{n,p}\|\nabla u\|_{L^p(\Omega)}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+First take $p=1$ and $u\in\mathcal{C}_c^1(\mathbb{R}^n)$. By compact support and the
+fundamental theorem of calculus, for every $i$,
+\[
+ |u(x)|=\left|\int_{-\infty}^{x^i}\partial_i u(\widehat x_i,t)\,dt\right|
+ \le\int_{\mathbb{R}}|\partial_i u(\widehat x_i,t)|\,dt=:F_i(\widehat x_i).
+\]
+Here $t$ occupies the $i$-th coordinate. The functional Loomis--Whitney
+inequality gives
+\begin{align*}
+ \int_{\mathbb{R}^n}|u|^{n/(n-1)}\,dm
+ &\le\int_{\mathbb{R}^n}\prod_{i=1}^n F_i(\widehat x_i)^{1/(n-1)}\,dm\\
+ &\le\prod_{i=1}^n\|\partial_i u\|_1^{1/(n-1)}
+ \le\|\nabla u\|_1^{n/(n-1)} .
+\end{align*}
+
+For $1<p<n$ and $u\in\mathcal{C}_c^1(\mathbb{R}^n)$, put
+$v:=|u|^\gamma$, where $\gamma:=p(n-1)/(n-p)>1$.
+Then $v\in\mathcal{C}_c^1(\mathbb{R}^n)$ and $|\nabla v|=\gamma|u|^{\gamma-1}|\nabla u|$.
+Since $\gamma n/(n-1)=p^*$, the case $p=1$ gives
+\[
+ \|u\|_{p^*}^{\gamma}=\|v\|_{n/(n-1)}
+ \le\|\nabla v\|_1=\gamma\int_{\mathbb{R}^n}|u|^{\gamma-1}|\nabla u|\,dm.
+\]
+For $q=p/(p-1)$, we have $(\gamma-1)q=np/(n-p)=p^*$. H\"older's inequality
+therefore gives
+\[
+ \|u\|_{p^*}^\gamma
+ \le\gamma\left(\int_{\mathbb{R}^n}|u|^{(\gamma-1)q}\,dm\right)^{1/q}
+       \|\nabla u\|_p
+ =\gamma\|u\|_{p^*}^{\gamma-1}\|\nabla u\|_p .
+\]
+If $\|u\|_{p^*}>0$, divide by $\|u\|_{p^*}^{\gamma-1}$ to obtain
+\[
+ \|u\|_{p^*}\le\gamma\|\nabla u\|_p=\frac{p(n-1)}{n-p}\|\nabla u\|_p .
+\]
+If $\|u\|_{p^*}=0$, it is immediate.
+
+Now let $u\in W^{1,p}(\mathbb{R}^n)$ and take $u_j\in\mathcal{C}_c^\infty(\mathbb{R}^n)$
+converging to $u$ in $W^{1,p}(\mathbb{R}^n)$. Applying the estimate to
+$u_j-u_k$ gives
+\[
+ \|u_j-u_k\|_{p^*}\le C_{n,p}\|\nabla u_j-\nabla u_k\|_p\longrightarrow0 .
+\]
+By completeness, $u_j\to v$ in $L^{p^*}$ for some $v$. Since $u_j\to u$ in
+$L^p$, both convergences imply convergence in measure, so $v=u$ a.e.
+Passing to the limit proves the first assertion. For $u\in W^{1,p}_0(\Omega)$,
+the zero extension satisfies $E_0u\in W^{1,p}(\mathbb{R}^n)$ and
+$D_i(E_0u)=E_0(D_i u)$. Therefore
+\[
+ \|u\|_{L^{p^*}(\Omega)}=\|E_0u\|_{L^{p^*}(\mathbb{R}^n)}
+ \le C_{n,p}\|\nabla(E_0u)\|_{L^p(\mathbb{R}^n)}
+ =C_{n,p}\|\nabla u\|_{L^p(\Omega)} .
+\]
+\end{proof}
+
+\begin{corollary}[Subcritical Sobolev embeddings]
+For $1\le p<n$,
+$W^{1,p}(\mathbb{R}^n)\hookrightarrow L^{p^*}(\mathbb{R}^n)$.
+For any open $\Omega$, $W^{1,p}_0(\Omega)\hookrightarrow L^{p^*}(\Omega)$.
+\end{corollary}
+
+% Source pp. 28--31
+\subsection[Critical Case]{Critical Case ($p=n$)}
+
+\begin{proposition}[Critical Sobolev embedding]
+Let $n\ge2$, let $\Omega$ be open with $m(\Omega)<\infty$, and let
+$u\in W^{1,n}_0(\Omega)$. For every $1\le r<\infty$, there is a constant
+$C_{n,r}>0$ such that
+\[
+ \|u\|_{L^r(\Omega)}\le C_{n,r}m(\Omega)^{1/r}\|\nabla u\|_{L^n(\Omega)} .
+\]
+In particular, $W^{1,n}_0(\Omega)\hookrightarrow L^r(\Omega)$ for each such $r$.
+\end{proposition}
+\begin{proof}
+Fix $r$ and choose $1\le s<n$ close enough to $n$ that $s^*:=ns/(n-s)\ge r$.
+By H\"older's inequality,
+$\|f\|_s\le m(\Omega)^{1/s-1/n}\|f\|_n$ for all $f\in L^n(\Omega)$.
+Choose $u_j\in\mathcal{C}_c^\infty(\Omega)$ converging to $u$ in $W^{1,n}(\Omega)$.
+Applying the estimate to $u_j-u$ and $D_i u_j-D_i u$ shows that
+$u_j\to u$ in $W^{1,s}(\Omega)$. Thus $u\in W^{1,s}_0(\Omega)$.
+By H\"older's inequality and the subcritical Sobolev inequality,
+\begin{align*}
+ \|u\|_r
+ &\le m(\Omega)^{1/r-1/s^*}\|u\|_{s^*}
+ \le C_{n,s}m(\Omega)^{1/r-1/s^*}\|\nabla u\|_s\\
+ &\le C_{n,s}m(\Omega)^{1/r-1/s^*+1/s-1/n}\|\nabla u\|_n .
+\end{align*}
+Since $1/s^*=1/s-1/n$, the exponent is $1/r$.
+\end{proof}
+
+\begin{remark}
+Can we take $r=\infty$? In fact,
+$W^{1,n}_0(B_1(0))\not\subseteq L^\infty(B_1(0))$ for $n\ge2$.
+\end{remark}
+\begin{proof}
+Let $\eta\in\mathcal{C}_c^\infty(B_1(0))$ be equal to $1$ on $B_{1/2}(0)$, and set
+\[
+ u(x):=\begin{cases}
+ \eta(x)\log\log(e/|x|),&x\ne0,\\
+ 0,&x=0.
+ \end{cases}
+\]
+Since $u(x)\to\infty$ as $|x|\to0$, $u\notin L^\infty(B_1(0))$.
+Away from the origin $u$ is smooth and compactly supported in the ball.
+For the $L^n$ integrals near the origin, set $t=\log(e/r)$. Then
+\[
+ \int_0^{1/2}\bigl(\log\log(e/r)\bigr)^n r^{n-1}\,dr
+ =e^n\int_{\log(2e)}^\infty(\log t)^n e^{-nt}\,dt<\infty .
+\]
+For $0<|x|<1/2$ we have $|\nabla u(x)|=1/(|x|\log(e/|x|))$, and
+\[
+ \int_0^{1/2}\frac{dr}{r(\log(e/r))^n}
+ =\int_{\log(2e)}^\infty t^{-n}\,dt<\infty
+\]
+since $n>1$. This classical gradient is also the weak gradient: in integration
+by parts outside $B_\varepsilon(0)$, the inner boundary term is bounded by
+$C\varepsilon^{n-1}\log\log(e/\varepsilon)\to0$. Thus $u\in W^{1,n}(B_1(0))$,
+and mollifying its compactly supported zero extension gives $u\in W^{1,n}_0(B_1(0))$.
+\end{proof}
+
+\subsection[Supercritical Case]{Supercritical Case ($n<p<\infty$)}
+
+\begin{definition}[H\"older continuity and seminorm]
+Let $0<\alpha\le1$. A function $u:\Omega\to\mathbb{R}$ is H\"older continuous
+with exponent $\alpha$ if there is $C>0$ such that
+$|u(x)-u(y)|\le C|x-y|^\alpha$ for all $x,y\in\Omega$.
+Its H\"older seminorm is
+\[
+ [u]_\alpha:=\sup_{\substack{x,y\in\Omega\\x\ne y}}
+                    \frac{|u(x)-u(y)|}{|x-y|^\alpha}.
+\]
+\end{definition}
+
+\begin{theorem}[Morrey's inequality]
+Let $n<p<\infty$ and $\alpha:=1-n/p$. Every $u\in W^{1,p}(\mathbb{R}^n)$
+has a unique continuous representative $U$, and
+\[
+ |U(x)-U(y)|\le C_{n,p}|x-y|^\alpha\|\nabla u\|_p
+ \qquad\text{for all }x,y\in\mathbb{R}^n .
+\]
+Equivalently, $[U]_\alpha\le C_{n,p}\|\nabla u\|_p$.
+\end{theorem}
+\begin{proof}
+Let $u\in\mathcal{C}_c^\infty(\mathbb{R}^n)$, $\theta\in\mathbb{S}^{n-1}$, and $r>0$.
+By the fundamental theorem of calculus and the chain rule,
+\[
+ |u(x)-u(x+r\theta)|
+ =\left|\int_0^r\nabla u(x+t\theta)\cdot\theta\,dt\right|
+ \le\int_0^r|\nabla u(x+t\theta)|\,dt .
+\]
+Let $q=p/(p-1)$ and $\omega_n=m(B_1(0))$. Write $\operatorname{Avg}_B$
+for the integral mean over $B$. Polar integration, Tonelli's theorem, and
+H\"older's inequality give
+\begin{align*}
+ \operatorname{Avg}_{B_R(x)}|u(x)-u(\cdot)|
+ &\le\frac{1}{n\omega_n}\int_{B_R(x)}
+                     \frac{|\nabla u(z)|}{|x-z|^{n-1}}\,dz\\
+ &\le\frac{\|\nabla u\|_{L^p(B_R(x))}}{n\omega_n}
+       \left(\int_{B_R(x)}|x-z|^{-(n-1)q}\,dz\right)^{1/q}\\
+ &=K_{n,p}R^\alpha\|\nabla u\|_{L^p(B_R(x))},\qquad
+ K_{n,p}:=\frac{1}{n\omega_n}
+             \left(\frac{n\omega_n}{n-(n-1)q}\right)^{1/q}.
+\end{align*}
+Here $n-(n-1)q>0$ since $p>n$.
+
+For $x\ne y$, put $d=|x-y|$ and $B=B_{d/2}((x+y)/2)$.
+Then $B\subseteq B_d(x)\cap B_d(y)$, and both larger balls have measure
+$2^n m(B)$. The triangle inequality and the preceding estimate give
+\begin{align*}
+ |u(x)-u(y)|
+ &\le\operatorname{Avg}_B|u(x)-u(\cdot)|
+       +\operatorname{Avg}_B|u(y)-u(\cdot)|\\
+ &\le 2^{n+1}K_{n,p}d^\alpha\|\nabla u\|_p .
+\end{align*}
+Now take $u_j\in\mathcal{C}_c^\infty(\mathbb{R}^n)$ converging to $u$ in
+$W^{1,p}(\mathbb{R}^n)$. Taking $R=1$ in the ball estimate and using
+H\"older's inequality for the mean of $|u_j-u_k|$ gives
+\[
+ \|u_j-u_k\|_\infty
+ \le K_{n,p}\|\nabla u_j-\nabla u_k\|_p
+       +\omega_n^{-1/p}\|u_j-u_k\|_p\longrightarrow0 .
+\]
+Thus $u_j$ has a uniform limit $U$. Since $u_j\to u$ in $L^p$, a subsequence
+converges to $u$ a.e., hence $U=u$ a.e. Passing to the limit in the
+two-point estimate proves the assertion. Two continuous representatives
+agreeing a.e.\ agree everywhere.
+\end{proof}
+
+% Source pp. 31--34
+\section{Compactness}
+
+\paragraph{Motivation.}
+In the previous section we studied continuous embeddings $X\hookrightarrow Y$.
+We now study compact embeddings, denoted by $X\Subset Y$. Every bounded
+sequence $\{u_j\}\subseteq X$ then has a subsequence $\{u_{j_k}\}$ such
+that $u_{j_k}\to u$ strongly in $Y$ for some $u\in Y$.
+
+\subsection{Finite-Dimensional Approximation}
+
+\begin{definition}[Relative compactness and total boundedness]
+Let $X$ be a metric space and $A\subseteq X$.
+\begin{itemize}
+ \item $A$ is relatively compact in $X$ if its closure $\overline A$ is compact in $X$.
+ \item $A$ is totally bounded in $X$ if for every $\varepsilon>0$ there are
+ $x_1,\ldots,x_N\in X$ such that $A\subseteq\bigcup_{i=1}^N B_\varepsilon(x_i)$.
+\end{itemize}
+\end{definition}
+
+\begin{proposition}[Compactness criterion]
+If $X$ is a complete metric space, then $A$ is relatively compact in $X$
+if and only if $A$ is totally bounded in $X$.
+\end{proposition}
+
+\begin{theorem}[Compactness by finite-dimensional approximation]
+Let $\Omega\subseteq\mathbb{R}^n$ be bounded and open, and let $1\le p<\infty$.
+Then $W^{1,p}_0(\Omega)\Subset L^p(\Omega)$.
+\end{theorem}
+\begin{proof}
+Let $\{u_j\}$ be bounded in $W^{1,p}_0(\Omega)$ and choose $M$ with
+$\|u_j\|_p+\|\nabla u_j\|_p\le M$. Choose a cube $Q$ of side $L$
+containing $\overline\Omega$. By the zero extension proposition,
+$E_0u_j\in W^{1,p}(\mathbb{R}^n)$ and $D_i(E_0u_j)=E_0(D_i u_j)$. Thus
+\[
+ \|E_0u_j\|_{L^p(Q)}^p=\int_\Omega |u_j|^p\,dm=\|u_j\|_{L^p(\Omega)}^p,
+ \qquad \|\nabla(E_0u_j)\|_{L^p(Q)}=\|\nabla u_j\|_{L^p(\Omega)} .
+\]
+In the following estimates on $Q$ we write $u_j$ for $E_0u_j$.
+
+Fix $m\in\mathbb{N}_+$. Divide each edge of $Q$ into $m$ equal parts to
+obtain $m^n$ small cubes $Q_1,\ldots,Q_{m^n}$ of side $\ell=L/m$.
+Their boundaries form a null set. For $w\in L^p(Q)$ define
+\[
+ w_{Q_i}:=\frac{1}{m_n(Q_i)}\int_{Q_i}w(x)\,dx,\qquad
+ P_mw:=\sum_{i=1}^{m^n}w_{Q_i}\chi_{Q_i}.
+\]
+By Jensen's inequality, $|w_{Q_i}|^p\le m_n(Q_i)^{-1}\int_{Q_i}|w|^p\,dm_n$.
+Consequently,
+\[
+ \|P_mw\|_{L^p(Q)}^p=\sum_{i=1}^{m^n}m_n(Q_i)|w_{Q_i}|^p
+ \le\sum_{i=1}^{m^n}\int_{Q_i}|w|^p\,dm_n=\|w\|_{L^p(Q)}^p .
+\]
+In particular $\|P_m u_j\|_{L^p(Q)}\le M$. Applying the Poincar\'e
+inequality with mean subtraction on each $Q_i$ gives
+\begin{align*}
+ \|u_j-P_m u_j\|_{L^p(Q)}^p
+ &=\sum_{i=1}^{m^n}\int_{Q_i}|u_j-(u_j)_{Q_i}|^p\,dm_n\\
+ &\le (n\ell)^p\sum_{i=1}^{m^n}\int_{Q_i}|\nabla u_j|^p\,dm_n
+ =(n\ell)^p\|\nabla u_j\|_{L^p(Q)}^p .
+\end{align*}
+Thus $\sup_j\|u_j-P_m u_j\|_{L^p(Q)}\le nLM/m\to0$ as $m\to\infty$.
+
+For fixed $m$, $V_m:=\operatorname{span}\{\chi_{Q_1},\ldots,\chi_{Q_{m^n}}\}$
+has dimension $m^n$. The family $\{P_m u_j\}$ is bounded in $V_m$, hence
+its closure is compact and it is totally bounded. Given $\varepsilon>0$,
+choose $m$ so that the uniform approximation error is $<\varepsilon/2$.
+Choose $g_1,\ldots,g_N\in V_m$ such that for each $j$ some $g_k$ satisfies
+$\|P_m u_j-g_k\|_p<\varepsilon/2$. Then
+\[
+ \|u_j-g_k\|_p\le\|u_j-P_m u_j\|_p+\|P_m u_j-g_k\|_p<\varepsilon .
+\]
+Thus $\{u_j\}$ is totally bounded in the complete space $L^p(Q)$.
+A subsequence tends to some $w$ in $L^p(Q)$. Restricting to $\Omega$ gives
+$u_{j_k}\to w|_\Omega$ strongly in $L^p(\Omega)$.
+\end{proof}
+
+% Source pp. 34--37
+\subsection{Rellich Compactness Theorem}
+
+\begin{theorem}[Rellich compactness theorem]
+Let $\Omega\subseteq\mathbb{R}^n$ be bounded and open.
+\begin{enumerate}
+ \item If $1\le p<n$, then $W^{1,p}_0(\Omega)\Subset L^r(\Omega)$
+ for $1\le r<p^*=np/(n-p)$.
+ \item If $p=n$, then $W^{1,n}_0(\Omega)\Subset L^r(\Omega)$
+ for $1\le r<\infty$.
+ \item If $n<p<\infty$, then $W^{1,p}_0(\Omega)\Subset L^r(\Omega)$
+ for $1\le r<\infty$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $\{u_j\}$ be bounded in $W^{1,p}_0(\Omega)$, with
+$\|u_j\|_p+\|\nabla u_j\|_p\le M$. By finite-dimensional approximation,
+there is a subsequence $u_{j_k}\to u$ strongly in $L^p(\Omega)$.
+This proves the result when $r=p$. If $1\le r<p$, H\"older's inequality gives
+$\|w\|_r\le m(\Omega)^{1/r-1/p}\|w\|_p$. Taking $w=u_{j_k}-u$ gives
+strong convergence in $L^r(\Omega)$.
+
+For $p<r$ in the stated range, we find a finite $s>r$ such that the same
+subsequence is bounded in $L^s(\Omega)$.
+\begin{enumerate}
+ \item \emph{Subcritical case ($1\le p<n$).}
+ Here $p<r<p^*$. By Sobolev's inequality,
+ $\|u_{j_k}\|_{p^*}\le C_{n,p}\|\nabla u_{j_k}\|_p\le C_{n,p}M$,
+ so take $s=p^*$.
+
+ \item \emph{Critical and supercritical cases ($2\le n\le p<\infty$).}
+ Choose $1\le a<n$ sufficiently close to $n$ that $a^*:=na/(n-a)>r$.
+ By H\"older's inequality,
+ \[
+  \|u_{j_k}\|_a+\|\nabla u_{j_k}\|_a
+  \le m(\Omega)^{1/a-1/p}\bigl(\|u_{j_k}\|_p+\|\nabla u_{j_k}\|_p\bigr)
+  \le m(\Omega)^{1/a-1/p}M .
+ \]
+ For each $k$, take $\varphi_t\in\mathcal{C}_c^\infty(\Omega)$ converging to
+ $u_{j_k}$ in $W^{1,p}(\Omega)$. Applying the same estimate to the
+ differences gives convergence in $W^{1,a}(\Omega)$. Thus $u_{j_k}\in
+ W^{1,a}_0(\Omega)$, and Sobolev's inequality gives the uniform bound
+ in $L^{a^*}(\Omega)$. Take $s=a^*$.
+
+ \item \emph{One-dimensional case ($n=1$).}
+ Choose a bounded open interval $I=(A,B)$ containing $\overline\Omega$.
+ By zero extension,
+ $E_0u_{j_k}\in W^{1,p}(\mathbb{R})$ and $D(E_0u_{j_k})=E_0(Du_{j_k})$.
+ Its restriction lies in $W^{1,p}(I)\subseteq W^{1,1}(I)$. Let $U_{j_k}$
+ be its absolutely continuous representative on $[A,B]$. It vanishes
+ near $A$, so $U_{j_k}(A)=0$. The fundamental theorem of calculus gives
+ \[
+  |U_{j_k}(x)|=\left|\int_A^x D(E_0u_{j_k})(t)\,dt\right|
+  \le\int_A^B|D(E_0u_{j_k})(t)|\,dt=\|Du_{j_k}\|_{L^1(\Omega)} .
+ \]
+ Thus $\|u_{j_k}\|_\infty\le \|Du_{j_k}\|_1
+ \le m(\Omega)^{1-1/p}\|Du_{j_k}\|_p$.
+ The subsequence is bounded in $L^\infty(\Omega)$, hence in $L^s(\Omega)$
+ for any finite $s>r$.
+\end{enumerate}
+
+\begin{lemma}[Interpolation inequality]
+Let $1\le p<r<s<\infty$ and $w\in L^p(\Omega)\cap L^s(\Omega)$. Choose
+$0<\theta<1$ with $1/r=\theta/p+(1-\theta)/s$. Then
+$\|w\|_r\le\|w\|_p^\theta\|w\|_s^{1-\theta}$.
+\end{lemma}
+
+\emph{Proof of the lemma.}
+Write $|w|^r=|w|^{\theta r}|w|^{(1-\theta)r}$ and set
+$A=p/(\theta r)$, $B=s/((1-\theta)r)$. Since $1/A+1/B=1$,
+H\"older's inequality gives
+\[
+ \int_\Omega|w|^r\,dm
+ \le\left(\int_\Omega|w|^p\,dm\right)^{\theta r/p}
+     \left(\int_\Omega|w|^s\,dm\right)^{(1-\theta)r/s}
+ =\|w\|_p^{\theta r}\|w\|_s^{(1-\theta)r}.
+\]
+Taking $r$-th roots proves the lemma.
+
+Returning to the theorem, apply the lemma to $u_{j_k}-u_{j_l}$:
+\[
+ \|u_{j_k}-u_{j_l}\|_r
+ \le\|u_{j_k}-u_{j_l}\|_p^\theta\|u_{j_k}-u_{j_l}\|_s^{1-\theta}.
+\]
+Since $u_{j_k}\to u$ in $L^p(\Omega)$,
+\[
+ \|u_{j_k}-u_{j_l}\|_p\le\|u_{j_k}-u\|_p+\|u_{j_l}-u\|_p\longrightarrow0 .
+\]
+The second norm on the right of the interpolation estimate is bounded by
+$2\sup_k\|u_{j_k}\|_s$. Thus $\{u_{j_k}\}$ is
+Cauchy in $L^r(\Omega)$. By completeness it converges there. Since
+$\Omega$ has finite measure and $r>p$, its $L^r$ limit equals its $L^p$ limit $u$.
+\end{proof}
+
+% Source pp. 37--38
+\subsection{Concentration, Oscillation and Translation}
+
+The following three examples illustrate the restrictions in the Rellich
+compactness theorem.
+\begin{example}
+\begin{itemize}
+ \item \emph{Concentration.} Let $1\le p<n$, $0\in\Omega$, and choose
+ $0\ne\eta\in\mathcal{C}_c^\infty(B_1(0))$. For sufficiently large $k$,
+ $u_k(x)=k^{n/p-1}\eta(kx)$ belongs to $\mathcal{C}_c^\infty(\Omega)$. Then
+ \[
+  \|u_k\|_p=k^{-1}\|\eta\|_p,\qquad
+  \|\nabla u_k\|_p=\|\nabla\eta\|_p,\qquad
+  \|u_k\|_{p^*}=\|\eta\|_{p^*}.
+ \]
+ Yet $u_k\to0$ a.e. Any strongly convergent subsequence in $L^{p^*}$
+ would have a further subsequence converging a.e.\ to its norm limit,
+ which must therefore be zero. The last norm equality rules this out.
+
+ \item \emph{Oscillation.} On $(0,\pi)$, take $u_k(x)=k^{-1}\sin(kx)\in H^1_0(0,\pi)$.
+ Then $u_k\to0$ uniformly, whereas $Du_k=\cos(kx)$.
+ For $k\ne j$, orthogonality gives $\|Du_k-Du_j\|_2^2=\pi$.
+ Thus the derivatives have no strongly convergent subsequence in $L^2(0,\pi)$.
+
+ \item \emph{Translation.} On $\mathbb{R}^n$ take $u_k(x)=\eta(x-3ke_1)$
+ with $\eta$ as in the first example. All $W^{1,p}$ norms are the same,
+ but the supports are disjoint, so
+ $\|u_k-u_j\|_p^p=2\|\eta\|_p^p$ for $j\ne k$.
+ Here the boundedness of the domain has been lost.
+\end{itemize}
+\end{example}
+
+% Source pp. 38--41
+\subsection{Fr\'echet--Kolmogorov Compactness Criterion}
+
+\begin{theorem}[Fr\'echet--Kolmogorov]
+Let $1\le p<\infty$ and let $\mathcal A$ be bounded in $L^p(\mathbb{R}^n)$.
+Then $\mathcal A$ is relatively compact if and only if both conditions hold:
+\[
+ \lim_{R\to\infty}\sup_{f\in\mathcal A}\|f\chi_{\mathbb{R}^n\setminus B_R(0)}\|_p=0,
+ \qquad
+ \lim_{h\to0}\sup_{f\in\mathcal A}\|\tau_hf-f\|_p=0 ,
+\]
+where $\tau_hf(x)=f(x-h)$.
+\end{theorem}
+\begin{proof}
+$(\Rightarrow)$. Given $\varepsilon>0$, choose a finite
+$\varepsilon/4$-net $g_1,\ldots,g_N$ for $\mathcal A$ in $L^p(\mathbb{R}^n)$.
+For each $i$, dominated convergence gives
+\[
+ \|g_i\chi_{\mathbb{R}^n\setminus B_R(0)}\|_p^p
+ =\int_{\mathbb{R}^n}|g_i(x)|^p\chi_{\mathbb{R}^n\setminus B_R(0)}(x)\,dx
+ \longrightarrow0.
+\]
+Choose $R$ large enough that all $N$ tail norms are $<\varepsilon/2$.
+For $f\in\mathcal A$, choose $g_i$ with $\|f-g_i\|_p<\varepsilon/4$.
+The triangle inequality gives the first condition uniformly in $f$.
+For the second, continuity of translations gives $\delta_i>0$ such that
+$\|\tau_hg_i-g_i\|_p<\varepsilon/2$ whenever $|h|<\delta_i$. For
+$|h|<\min_i\delta_i$, the translation isometry and the triangle inequality give
+\[
+ \|\tau_h f-f\|_p\le 2\|f-g_i\|_p+\|\tau_hg_i-g_i\|_p<\varepsilon .
+\]
+
+$(\Leftarrow)$. By completeness of $L^p$, it suffices to prove total
+boundedness. Given $\varepsilon>0$, choose a cube $Q$ of side $L$ large
+enough that $\|f\chi_{Q^c}\|_p<\varepsilon/4$ for every $f\in\mathcal A$.
+Partition $Q$ into $m^n$ cubes $Q_i$ of side $\ell=L/m$ and set
+\[
+ f_i:=\frac1{m_n(Q_i)}\int_{Q_i}f\,dm_n,\qquad
+ P_m f:=\sum_{i=1}^{m^n}f_i\chi_{Q_i}.
+\]
+By Jensen's inequality,
+\[
+ \int_{Q_i}|f-f_i|^p\,dm_n
+ \le\ell^{-n}\int_{Q_i}\int_{Q_i}|f(x)-f(y)|^p\,dy\,dx .
+\]
+For $x,y\in Q_i$, $h=y-x\in[-\ell,\ell]^n$. Thus for fixed $x\in Q_i$,
+\[
+ \int_{Q_i}|f(x)-f(y)|^p\,dy
+ =\int_{Q_i-x}|f(x)-f(x+h)|^p\,dh
+ \le\int_{[-\ell,\ell]^n}|f(x)-f(x+h)|^p\,dh .
+\]
+Summing in $i$ and applying Tonelli's theorem gives
+\begin{align*}
+ \|f-P_mf\|_{L^p(Q)}^p
+ &=\sum_{i=1}^{m^n}\int_{Q_i}|f-f_i|^p\,dm_n\\
+ &\le\ell^{-n}\int_{[-\ell,\ell]^n}\int_Q|f(x)-f(x+h)|^p\,dx\,dh\\
+ &\le\ell^{-n}\int_{[-\ell,\ell]^n}\|f-\tau_{-h}f\|_p^p\,dh
+ =\ell^{-n}\int_{[-\ell,\ell]^n}\|f-\tau_h f\|_p^p\,dh .
+\end{align*}
+The last equality follows by symmetry of the cube. Since $|h|\le\sqrt n\,\ell$
+there and $m_n([-\ell,\ell]^n)=(2\ell)^n$,
+\[
+ \|f-P_mf\|_{L^p(Q)}^p\le
+ 2^n\sup_{|z|\le\sqrt n\,L/m}\|f-\tau_z f\|_p^p .
+\]
+By uniform translation continuity the right-hand side tends to zero
+uniformly for $f\in\mathcal A$. Choose $m$ so that the error in $L^p(Q)$
+is $<\varepsilon/4$ for every $f\in\mathcal A$. Since $P_mf=0$ off $Q$,
+\[
+ \|f-P_m f\|_{L^p(\mathbb{R}^n)}
+ \le\|f-P_m f\|_{L^p(Q)}+\|f\chi_{Q^c}\|_p<\varepsilon/2.
+\]
+Now $P_m\mathcal A\subseteq V_m:=\operatorname{span}
+\{\chi_{Q_1},\ldots,\chi_{Q_{m^n}}\}$, of dimension $m^n$.
+Take $M$ such that $\|f\|_p\le M$ on $\mathcal A$. Jensen's inequality gives
+\[
+ \|P_mf\|_p^p=\sum_{i=1}^{m^n}m_n(Q_i)|f_i|^p
+ \le\sum_{i=1}^{m^n}\int_{Q_i}|f|^p\,dm_n
+ =\int_Q|f|^p\,dm_n\le M^p .
+\]
+Thus $P_m\mathcal A$ is a bounded subset of a finite-dimensional space
+and has a finite $\varepsilon/2$-net $g_1,\ldots,g_N$. By the triangle
+inequality, $\mathcal A\subseteq\bigcup_{i=1}^N B_\varepsilon(g_i)$.
+\end{proof}
