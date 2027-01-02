@@ -1,14 +1,16 @@
 # Advanced Analysis
 
-**[Read the Notes (PDF)](./Advanced_Analysis.pdf)** · Wang Yuyao · 13 Chapters · 166 Pages
+**[Read the Notes (PDF)](./Advanced_Analysis.pdf)** · Wang Yuyao · 15 Chapters · 201 Pages
 
 ## Overview
 
-These notes present a systematic introduction to Lebesgue measure theory, integration, and functional analysis.
+These notes present a systematic introduction to Lebesgue measure theory, integration, functional analysis, and Sobolev spaces.
 
-Beginning with the extension of length from intervals to measurable sets, the notes develop Lebesgue integration on $\mathbb{R}$ and $\mathbb{R}^n$, explore the relationship between differentiation and integration, and progress toward the theory of Banach and Hilbert spaces.
+Beginning with the extension of length from intervals to measurable sets, the notes develop Lebesgue integration on $\mathbb{R}$ and $\mathbb{R}^n$, explore the relationship between differentiation and integration, and progress toward the abstract theory of Banach and Hilbert spaces.
 
-Particular emphasis is placed on mathematical intuition, rigorous proofs, counterexamples, and the connections between measure theory and functional analysis.
+The final chapters introduce distributions, weak derivatives, Sobolev spaces, embedding theorems, and compactness, laying the analytical foundations for the study of partial differential equations.
+
+Particular emphasis is placed on mathematical intuition, rigorous proofs, motivating questions, counterexamples, and the connections between different areas of analysis.
 
 ## Contents
 
@@ -16,29 +18,31 @@ Particular emphasis is placed on mathematical intuition, rigorous proofs, counte
 
 | Chapter | Topics | PDF Pages |
 | :--- | :--- | :---: |
-| 1. Lebesgue Measure | Outer measure, measurability, approximation of measurable sets, Borel–Cantelli lemma, Vitali sets, Cantor sets and functions | 6–28 |
-| 2. Measurable Functions | Simple function approximation, Littlewood’s principles, Egoroff’s theorem, Lusin’s theorem | 29–42 |
-| 3. Lebesgue Integration | Fatou’s lemma, monotone convergence, dominated convergence, equi-integrability, Vitali convergence theorem, convergence in measure | 43–71 |
-| 4. Differentiation and the Fundamental Theorem of Calculus | Monotone functions, bounded variation, absolute continuity, Lebesgue decomposition, convexity, Jensen’s inequality | 72–89 |
+| 1. Lebesgue Measure | Outer measure, measurability, approximation of measurable sets, Borel–Cantelli lemma, Vitali sets, Cantor sets and functions | 8–30 |
+| 2. Measurable Functions | Simple function approximation, Littlewood’s principles, Egoroff’s theorem, Lusin’s theorem | 31–44 |
+| 3. Lebesgue Integration | Fatou’s lemma, monotone convergence, dominated convergence, equi-integrability, Vitali convergence theorem, convergence in measure | 45–73 |
+| 4. Differentiation and the Fundamental Theorem of Calculus | Monotone functions, bounded variation, absolute continuity, Lebesgue decomposition, convexity, Jensen’s inequality | 74–91 |
 
 ### Part II — Lebesgue Theory in $\mathbb{R}^n$
 
 | Chapter | Topics | PDF Pages |
 | :--- | :--- | :---: |
-| 5. Lebesgue Measure on $\mathbb{R}^n$ | Higher-dimensional measure and integration, measurable sections, Tonelli’s theorem, Fubini’s theorem | 91–101 |
-| 6. Change of Variables | Linear transformations, Jacobians, polar coordinates, radial integration, Gaussian integrals | 102–108 |
-| 7. Distribution Functions and Equi-integrability | Layer cake representation, Chebyshev’s inequality, weak $L^p$ spaces, equi-integrability and tightness | 109–112 |
-| 8. Differentiation of Integrals | Hardy–Littlewood maximal function, weak and strong type estimates, approximation by continuous functions, Lebesgue differentiation theorem | 113–118 |
+| 5. Lebesgue Measure on $\mathbb{R}^n$ | Higher-dimensional measure and integration, measurable sections, Tonelli’s theorem, Fubini’s theorem | 93–103 |
+| 6. Change of Variables | Linear transformations, Jacobians, polar coordinates, radial integration, Gaussian integrals | 104–110 |
+| 7. Distribution Functions and Equi-integrability | Layer cake representation, Chebyshev’s inequality, weak $L^p$ spaces, equi-integrability and tightness | 111–114 |
+| 8. Differentiation of Integrals | Hardy–Littlewood maximal function, weak and strong type estimates, approximation by continuous functions, Lebesgue differentiation theorem | 115–120 |
 
 ### Part III — Prospect of Functional Analysis
 
 | Chapter | Topics | PDF Pages |
 | :--- | :--- | :---: |
-| 9. $L^p$ Spaces on $\mathbb{R}$ | Hölder’s and Minkowski’s inequalities, completeness, separability, duality, weak convergence and weak sequential compactness | 120–140 |
-| 10. Convolution | Continuity of translation, standard mollifiers, smooth approximation, cutoff functions, density theorems, Young’s convolution inequality | 141–148 |
-| 11. Fundamental Theorems of Functional Analysis | Hahn–Banach theorem, Baire category theorem, uniform boundedness principle, open mapping theorem, bounded inverse theorem, closed graph theorem | 149–154 |
-| 12. Hilbert Spaces | Projection theorem, orthogonal decomposition, Riesz representation theorem, orthogonal series, Bessel’s inequality, Parseval’s identity | 155–159 |
-| 13. $L^p$ Revisited | Radon–Nikodym theorem, representation theorem, weak and weak-star convergence, reflexivity, Helly’s theorem, Mazur’s lemma in Hilbert spaces | 160–166 |
+| 9. $L^p$ Spaces on $\mathbb{R}$ | Hölder’s and Minkowski’s inequalities, completeness, separability, duality, weak convergence and weak sequential compactness | 122–142 |
+| 10. Convolution | Continuity of translation, standard mollifiers, smooth approximation, cutoff functions, density theorems, Young’s convolution inequality | 143–150 |
+| 11. Fundamental Theorems of Functional Analysis | Hahn–Banach theorem, Baire category theorem, uniform boundedness principle, open mapping theorem, bounded inverse theorem, closed graph theorem | 151–156 |
+| 12. Hilbert Spaces | Projection theorem, orthogonal decomposition, Riesz representation theorem, orthogonal series, Bessel’s inequality, Parseval’s identity | 157–161 |
+| 13. $L^p$ Revisited | Radon–Nikodym theorem, representation theorem, weak and weak-star convergence, reflexivity, Helly’s theorem, Mazur’s lemma in Hilbert spaces | 162–168 |
+| 14. Weak Derivatives | Integration by parts, weak derivatives, test functions, distributions, Dirac distributions, jump formulas, distributional product rule | 169–174 |
+| 15. Sobolev Spaces | Chain rule, bounded variation, smooth approximation, difference quotients, traces, Poincaré inequalities, Sobolev embeddings and compactness | 175–201 |
 
 *Page numbers refer to the PDF, counting the cover as page 1.*
 
@@ -54,9 +58,9 @@ A recurring theme throughout these notes is the relationship between different n
 - Weak convergence
 - Weak-star convergence
 
-Particular attention is given to the existence of convergent subsequences and the roles of finite measure, separability, and reflexivity.
+Particular attention is given to the existence of convergent subsequences and the roles of finite measure, separability, reflexivity, and compactness.
 
-Chapter 9 concludes with comparison tables and counterexamples illustrating the relationships between different modes of convergence. Chapter 13 revisits these questions from a more abstract functional-analytic perspective.
+Chapter 9 concludes with comparison tables and counterexamples illustrating the relationships between different modes of convergence. Chapter 13 revisits these questions from a more abstract functional-analytic perspective, while Chapter 15 explores the additional compactness provided by Sobolev regularity.
 
 ### 2. The Role of Counterexamples
 
@@ -85,6 +89,7 @@ This simple example connects several fundamental concepts throughout the notes.
 - **Chapter 3:** Strict inequality in Fatou’s lemma and the failure of interchanging limits and integrals.
 - **Chapter 7:** Concentration of mass and the necessity of uniform control over small measurable sets.
 - **Chapter 9:** Failure of weak sequential compactness for bounded sequences in $L^1$.
+- **Chapter 15:** Related concentration phenomena and the failure of compactness at the critical Sobolev exponent.
 
 ### 3. From Lebesgue Differentiation to Smooth Approximation
 
@@ -109,15 +114,16 @@ $$
 
 as $\varepsilon\to0^+$, with pointwise convergence at every Lebesgue point of $f$.
 
-The construction of cutoff functions further leads to the density theorem
+The theory extends naturally to Sobolev spaces through the commutation of mollification and weak differentiation,
 
 $$
-\overline{C_c^\infty(\Omega)}^{\|\cdot\|_{L^p(\Omega)}}
-=L^p(\Omega),
-\qquad 1\leq p<\infty,
+D^\alpha(\rho_\varepsilon*u)
+=\rho_\varepsilon*D^\alpha u,
 $$
 
-for every open set $\Omega\subseteq\mathbb{R}^n$.
+wherever the convolution is defined.
+
+This leads to smooth approximation in Sobolev spaces and the Meyers–Serrin density theorem.
 
 ### 4. Duality and Representation Theorems
 
@@ -129,6 +135,7 @@ The notes develop the connections between:
 - The Riesz representation theorem for Hilbert spaces
 - The Radon–Nikodym theorem
 - The duality of $L^p$ spaces
+- Reflexivity and weak compactness
 
 In particular, for $1\leq p<\infty$ and its conjugate exponent $q$ satisfying
 
@@ -194,7 +201,110 @@ x_n\rightharpoonup x
 x_n\to x,
 $$
 
-as well as the relationship between weak convergence and strong approximation through convex combinations in Mazur’s lemma.
+as well as strong approximation through convex combinations in Mazur’s lemma.
+
+### 6. From Classical Derivatives to Distributions
+
+Classical differentiation encounters difficulties when functions have discontinuities or insufficient regularity.
+
+The notion of a weak derivative arises naturally from integration by parts.
+
+For $u,g_i\in L^1_{\mathrm{loc}}(\Omega)$, we say that $g_i$ is the $i$-th weak partial derivative of $u$ if
+
+$$
+\int_\Omega u\,\partial_i\varphi\,dx
+=
+-\int_\Omega g_i\varphi\,dx
+$$
+
+for every $\varphi\in C_c^\infty(\Omega)$.
+
+Allowing derivatives to take values in the space of distributions provides a broader framework.
+
+For example, on $(-1,1)$,
+
+$$
+D\mathbf{1}_{(0,1)}=\delta_0,
+$$
+
+and
+
+$$
+D|x|=\operatorname{sgn}(x),
+\qquad
+D^2|x|=2\delta_0.
+$$
+
+These examples illustrate how distributional derivatives capture singularities that ordinary almost everywhere derivatives fail to detect.
+
+### 7. Sobolev Spaces and Embedding Theorems
+
+For an open set $\Omega\subseteq\mathbb{R}^n$, the Sobolev space $W^{k,p}(\Omega)$ is defined by
+
+$$
+W^{k,p}(\Omega)
+=
+\left\{
+u\in L^p(\Omega):
+D^\alpha u\in L^p(\Omega)
+\text{ for all }|\alpha|\leq k
+\right\}.
+$$
+
+Chapter 15 develops the fundamental properties of Sobolev spaces, including:
+
+- Completeness and weak sequential compactness
+- Chain rules and functions of bounded variation
+- Smooth approximation and density theorems
+- Translations and difference quotients
+- Trace operators and boundary values
+- Poincaré inequalities
+- Sobolev and Morrey inequalities
+- Compact embedding theorems
+
+For $1\leq p<n$, the Sobolev conjugate exponent is
+
+$$
+p^*=\frac{np}{n-p}.
+$$
+
+The Sobolev inequality gives the continuous embedding
+
+$$
+W^{1,p}(\mathbb{R}^n)
+\hookrightarrow
+L^{p^*}(\mathbb{R}^n).
+$$
+
+The notes examine the three fundamental regimes of Sobolev embeddings.
+
+| Regime | Condition | Main Phenomenon |
+| :--- | :---: | :--- |
+| Subcritical | $1\leq p<n$ | Improved integrability |
+| Critical | $p=n$ | Embeddings into finite-exponent Lebesgue spaces under suitable domain and boundary assumptions |
+| Supercritical | $n<p<\infty$ | Hölder regularity through Morrey’s inequality |
+
+### 8. Compactness and Its Limitations
+
+The Rellich compactness theorem establishes that, for a bounded open set $\Omega\subseteq\mathbb{R}^n$ and $1\leq p<n$,
+
+$$
+W_0^{1,p}(\Omega)
+\hookrightarrow\hookrightarrow
+L^r(\Omega),
+\qquad
+1\leq r<p^*.
+$$
+
+The notes investigate three fundamental mechanisms responsible for the loss of compactness.
+
+| Mechanism | Example | Phenomenon |
+| :--- | :--- | :--- |
+| Concentration | $u_k(x)=k^{n/p-1}\eta(kx)$ | Loss of compactness at the critical exponent |
+| Oscillation | $u_k(x)=k^{-1}\sin(kx)$ | Failure of strong convergence of derivatives |
+| Translation | $u_k(x)=\eta(x-3ke_1)$ | Escape of mass to infinity |
+
+The final section develops the Fréchet–Kolmogorov compactness criterion, connecting relative compactness in $L^p(\mathbb{R}^n)$ with uniform control of tails and uniform continuity under translations.
 
 ## Prerequisites
 
@@ -209,9 +319,9 @@ Readers are expected to be familiar with:
 
 ## About These Notes
 
-These notes are part of my ongoing study of real analysis and functional analysis.
+These notes are part of my study of real analysis and functional analysis.
 
-They aim to develop a deeper understanding of the subject through detailed proofs, motivating questions, carefully selected counterexamples, and connections between classical analysis and abstract functional analysis.
+They aim to develop a deeper understanding of mathematical analysis through detailed proofs, motivating questions, carefully selected counterexamples, and connections between classical analysis, abstract functional analysis, and the analytical foundations of partial differential equations.
 
 ## Feedback
 
